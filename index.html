@@ -39,6 +39,34 @@ h1 span{color:var(--pink)}
 .progress-label{display:flex;justify-content:space-between;margin-top:23px;font-size:13px;font-weight:900;letter-spacing:1px}
 .bar{height:12px;border-radius:20px;background:#303044;margin-top:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),#9c5bff,var(--cyan));border-radius:20px}
+.bar i{background-size:220% 100%;animation:barFlow 4.5s linear infinite;box-shadow:0 0 12px #36e6d055;position:relative}
+.bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffff66 50%,transparent 75%);background-size:200% 100%;animation:barShine 3.2s ease-in-out infinite}
+@keyframes barFlow{0%{background-position:0% 50%;filter:hue-rotate(0deg)}50%{background-position:100% 50%;filter:hue-rotate(18deg)}100%{background-position:0% 50%;filter:hue-rotate(0deg)}}
+@keyframes barShine{0%,100%{transform:translateX(-70%);opacity:0}35%{opacity:.55}65%{opacity:.2} }
+.project{animation:cardBreathe 8s ease-in-out infinite;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.project:nth-child(2){animation-delay:-2s}.project:nth-child(3){animation-delay:-4s}.project:nth-child(4){animation-delay:-6s}
+.project:hover{transform:translateY(-4px);border-color:#6d7196;box-shadow:0 12px 35px #0007}
+@keyframes cardBreathe{0%,100%{box-shadow:0 0 0 #36e6d000}50%{box-shadow:0 0 22px #36e6d012}}
+.live{animation:livePulse 2.8s ease-in-out infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 #ff3b9d00}50%{box-shadow:0 0 18px #ff3b9d33}}
+.kicker{animation:kickerGlow 5s ease-in-out infinite}
+@keyframes kickerGlow{0%,100%{text-shadow:0 0 0 #36e6d000}50%{text-shadow:0 0 15px #36e6d088}}
+.milestones{overflow:hidden;display:flex;flex-direction:column}
+#events{overflow:hidden;min-height:0}
+.activity-item{padding:10px 0 11px;border-top:1px solid #ffffff15;animation:activityIn .5s ease both}
+.activity-item:first-child{border-top:0}
+.activity-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.activity-head b{font-size:13px;line-height:1.25}
+.activity-kind{font-size:9px;letter-spacing:.8px;color:var(--cyan);border:1px solid #36e6d044;border-radius:20px;padding:4px 7px;white-space:nowrap}
+.activity-repo{font-size:10px;color:var(--gold);margin-top:4px}
+.activity-item p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.35}
+.activity-item time{font-size:10px;color:#7e86a5;display:block;margin-top:5px}
+.activity-files{font-size:10px;color:#b9c6e8;margin-top:4px;line-height:1.3}
+.activity-item a{color:inherit;text-decoration:none}
+.activity-item a:hover{color:var(--cyan)}
+@keyframes activityIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 .evidence{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.45}
 .right{display:flex;flex-direction:column;gap:16px;min-height:0}
 .goals{background:#121322cc;border:1px solid var(--line);border-radius:17px;padding:17px 19px}
@@ -106,7 +134,7 @@ h1 span{color:var(--pink)}
         <div id="goals"></div>
       </section>
       <section class="milestones">
-        <h3>⚡ ÚLTIMOS HITOS CONFIRMADOS</h3>
+        <h3>⚡ ACTIVIDAD RECIENTE DE GITHUB</h3>
         <div id="events"><div class="empty">Esperando evidencias verificadas.</div></div>
       </section>
       <section class="command-hint">
@@ -115,7 +143,7 @@ h1 span{color:var(--pink)}
       </section>
     </aside>
   </main>
-  <div class="bottom"><strong>GTA VI PC RACE</strong><span>SEGUIMIENTO INDEPENDIENTE · SIN AFILIACIÓN CON ROCKSTAR GAMES</span><span id="clock">--:--:--</span></div>
+  <div class="bottom"><strong>GTA VI PC RACE</strong><span><a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">PUNTUACIONES Y METODOLOGÍA: PORTWATCH VI</a> · SEGUIMIENTO INDEPENDIENTE</span><span id="clock">--:--:--</span></div>
   <div id="toast"><div class="avatar" id="toastAvatar">?</div><div><div class="toast-user" id="toastUser">USUARIO</div><div class="toast-msg" id="toastMessage">Notificación</div></div><div class="toast-type">RACE BOT</div></div>
   <div id="scene"><div><small id="sceneKicker">HITO VERIFICADO</small><h2 id="sceneTitle">LA CARRERA<br>CAMBIA</h2><p id="sceneDesc">NUEVA ETAPA</p></div></div>
 </div>
@@ -210,10 +238,28 @@ function render(s){
    $("#goals").classList.add("goal-pop");
  }
 
- const events=(s.events||[]).filter(e=>e.verified===true||e.priority==='epic').slice(0,4);
- $('#events').innerHTML=events.length?events.map(e=>`<div class="milestone"><b>${esc(e.title)}</b><p>${esc(e.description)}</p><time>${ago(e.createdAt)}</time></div>`).join(''):'<div class="empty">Todavía no hay hitos confirmados. La actividad normal de GitHub no se presenta como un logro.</div>';
+ const events=(s.events||[]).slice(0,7);
+ $('#events').innerHTML=events.length?events.map((e,i)=>`<article class="activity-item" style="animation-delay:${i*70}ms"><div class="activity-head"><b><a href="${esc(e.url||'#')}" target="_blank" rel="noopener">${esc(e.title||'Actividad GitHub')}</a></b><span class="activity-kind">${esc((e.category||'actividad').toUpperCase())}</span></div><div class="activity-repo">${esc(e.repo||'Repositorio')}</div><p>${esc(e.description||'Actividad pública detectada.')}</p>${e.detail?'<div class="activity-files">'+esc(e.detail)+'</div>':''}<time data-date="${esc(e.createdAt)}">${ago(e.createdAt)}</time></article>`).join(''):'<div class="empty">Esperando actividad pública de los repositorios…</div>';
+ trackGithubActivity(events);
  $('#updated').textContent=s.lastUpdated?'ACTUALIZADO '+new Date(s.lastUpdated).toLocaleTimeString('es-ES'):'Esperando datos';
  $('#raceState').textContent=ps.length?`${ps.length} PROYECTOS EN SEGUIMIENTO`:'LA CARRERA ESTÁ EN MARCHA';
+}
+let seenGithubIds = null;
+const githubSeenKey = "gta6-pc-race-seen-github-events-v1";
+try { const stored=localStorage.getItem(githubSeenKey); if(stored) seenGithubIds=new Set(JSON.parse(stored)); } catch (_) {}
+function trackGithubActivity(events){
+ const ids=events.map(e=>e.id).filter(Boolean);
+ if(seenGithubIds===null){seenGithubIds=new Set(ids);try{localStorage.setItem(githubSeenKey,JSON.stringify(ids.slice(0,100)))}catch(_){};return;}
+ const fresh=events.filter(e=>e.id&&!seenGithubIds.has(e.id));
+ for(const event of fresh){seenGithubIds.add(event.id);}
+ if(fresh.length){
+   const latest=fresh[0];
+   notify(latest.repo||'GITHUB',latest.title||'Nueva actividad',String(latest.category||'GITHUB').toUpperCase());
+ }
+ try{localStorage.setItem(githubSeenKey,JSON.stringify([...seenGithubIds].slice(-100)))}catch(_){}
+}
+function updateActivityTimes(){
+ document.querySelectorAll('.activity-item time[data-date]').forEach(t=>{t.textContent=ago(t.dataset.date)});
 }
 async function poll(){try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);render(await r.json())}catch(e){$('#updated').textContent='DATOS TEMPORALMENTE NO DISPONIBLES';$('#projects').innerHTML='<div class="project"><div class="empty">No se han podido actualizar los datos. No mostraremos cifras inventadas.</div></div>'}}
 let toastTimer;
@@ -233,6 +279,6 @@ window.RACE_NOTIFY=notify;
 window.RACE_COMMAND=handleCommand;
 addEventListener('message',e=>{if(e.data?.type==='RACE_NOTIFY')notify(e.data.user,e.data.message,e.data.label);if(e.data?.type==='RACE_COMMAND')handleCommand(e.data.user,e.data.command);if(e.data?.type==='RACE_SCENE'){ $('#sceneKicker').textContent=e.data.kicker||'HITO VERIFICADO';$('#sceneTitle').innerHTML=esc(e.data.title||'LA CARRERA CAMBIA').replace(/\\n/g,'<br>');$('#sceneDesc').textContent=e.data.description||'';$('#scene').classList.add('show');setTimeout(()=>$('#scene').classList.remove('show'),8500)}});
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('es-ES'),1000);
-poll();setInterval(poll,120000);
+poll();setInterval(poll,60000);setInterval(updateActivityTimes,30000);
 </script>
 </body></html>
