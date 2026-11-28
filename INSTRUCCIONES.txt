@@ -1,0 +1,15 @@
+GTA VI PC RACE — CÓMO ABRIR
+
+1. Descarga GTA_VI_PC_RACE_v2_ES.zip.
+2. En Windows, haz clic derecho sobre el ZIP.
+3. Selecciona «Extraer todo».
+4. Entra en la carpeta GTA_VI_PC_RACE_v2.
+5. Abre index.html para ver la pantalla pública.
+6. Abre admin.html para entrar en administración.
+
+IMPORTANTE
+- Abre los archivos con Chrome o Edge.
+- No abras admin.html dentro del ZIP: primero debes extraerlo.
+- La pantalla pública y el panel de administración son páginas separadas.
+- Esta entrega es una maqueta frontend. El panel todavía no puede guardar cambios en un servidor remoto porque falta desarrollar y desplegar el backend.
+- No hay conexión real con YouTube ni con GitHub todavía.
