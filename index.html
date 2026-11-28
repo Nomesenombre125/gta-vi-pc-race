@@ -167,7 +167,7 @@ h1 span{color:var(--pink)}
       </section>
     </aside>
   </main>
-  <div class="bottom"><strong>GTA VI PC RACE</strong><div class="music-strip"><div class="music-disc">♫</div><div class="music-meta"><b id="musicTitle">MÚSICA AMBIENTAL</b><span id="musicSubtitle">Playlist relajada · 20 pistas</span></div><div class="music-controls"><button class="music-btn primary" id="musicToggle" type="button">▶ ACTIVAR</button><button class="music-btn" id="musicNext" type="button">SIGUIENTE</button><input class="music-volume" id="musicVolume" type="range" min="0" max="100" value="28" aria-label="Volumen"><span class="music-status" id="musicStatus">EN PAUSA</span></div></div><span><a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">PORTWATCH VI</a> · <span id="clock">--:--:--</span></span></div>
+  <div class="bottom"><strong>GTA VI PC RACE</strong><span><a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">PORTWATCH VI</a> · <span id="clock">--:--:--</span></span></div>
   <div id="toast"><div class="avatar" id="toastAvatar">?</div><div><div class="toast-user" id="toastUser">USUARIO</div><div class="toast-msg" id="toastMessage">Notificación</div></div><div class="toast-type">RACE BOT</div></div>
   <div id="scene"><div><small id="sceneKicker">HITO VERIFICADO</small><h2 id="sceneTitle">LA CARRERA<br>CAMBIA</h2><p id="sceneDesc">NUEVA ETAPA</p></div></div>
 </div>
@@ -303,7 +303,8 @@ window.RACE_NOTIFY=notify;
 window.RACE_COMMAND=handleCommand;
 addEventListener('message',e=>{if(e.data?.type==='RACE_NOTIFY')notify(e.data.user,e.data.message,e.data.label);if(e.data?.type==='RACE_COMMAND')handleCommand(e.data.user,e.data.command);if(e.data?.type==='RACE_SCENE'){ $('#sceneKicker').textContent=e.data.kicker||'HITO VERIFICADO';$('#sceneTitle').innerHTML=esc(e.data.title||'LA CARRERA CAMBIA').replace(/\\n/g,'<br>');$('#sceneDesc').textContent=e.data.description||'';$('#scene').classList.add('show');setTimeout(()=>$('#scene').classList.remove('show'),8500)}});
 
-/* Reproductor ambiental: los MP3 se alojan en /music/ para que GitHub Pages los sirva. */
+/* Música ambiental oculta: se activa automáticamente cuando el navegador lo permite.
+   Si el navegador bloquea el autoplay, el primer clic en cualquier parte de la página la inicia. */
 const MUSIC_TRACKS = [
   {title:"Barren Gates - Devil [NCS Release]",src:"Barren%20Gates%20-%20Devil%20%5BNCS%20Release%5D.mp3"},
   {title:"Cartoon, Jéja - On & On (feat. Daniel Levi) [NCS Release]",src:"Cartoon%2C%20J%C3%A9ja%20-%20On%20%26%20On%20(feat.%20Daniel%20Levi)%20%5BNCS%20Release%5D.mp3"},
@@ -332,11 +333,12 @@ let musicActive = false;
 let musicCurrent = new Audio();
 let musicNextAudio = new Audio();
 let musicFadeTimer = null;
-let musicMissing = false;
-musicCurrent.preload = "none";
-musicNextAudio.preload = "none";
-musicCurrent.volume = 0.28;
+const MUSIC_VOLUME = 0.28;
+musicCurrent.preload = "auto";
+musicNextAudio.preload = "auto";
+musicCurrent.volume = MUSIC_VOLUME;
 musicNextAudio.volume = 0;
+
 function shuffleMusic(){
   musicOrder = MUSIC_TRACKS.map((_,i)=>i);
   for(let i=musicOrder.length-1;i>0;i--){
@@ -345,21 +347,67 @@ function shuffleMusic(){
   }
   musicPosition=0;
 }
-function musicSetStatus(text){$("#musicStatus").textContent=text;}
-function musicSetTrackLabel(){
-  const track=MUSIC_TRACKS[musicOrder[musicPosition]];
-  $("#musicTitle").textContent=track.title.toUpperCase();
-  $("#musicSubtitle").textContent="Ambient · Chill · Synthwave suave";
-}
-function musicLoadAndPlay(audio, index, volume){
+function musicLoadAndPlay(audio,index,volume){
   const track=MUSIC_TRACKS[musicOrder[index]];
-  audio.src=track.src;
+  audio.src=new URL(track.src,document.baseURI).href;
   audio.volume=volume;
   audio.loop=false;
+  audio.load();
   return audio.play();
 }
 async function musicStart(){
+  if(musicActive)return;
   if(!musicOrder.length)shuffleMusic();
+  try{
+    await musicLoadAndPlay(musicCurrent,musicPosition,MUSIC_VOLUME);
+    musicActive=true;
+    document.documentElement.dataset.music="playing";
+  }catch(error){
+    musicActive=false;
+    console.warn("La música no pudo iniciarse todavía:",error);
+  }
+}
+function musicCrossfade(){
+  if(!musicActive)return;
+  const nextPosition=musicPosition+1;
+  if(nextPosition>=musicOrder.length)shuffleMusic();
+  else musicPosition=nextPosition;
+  const target=musicNextAudio;
+  const old=musicCurrent;
+  musicLoadAndPlay(target,musicPosition,0).then(()=>{
+    let step=0;
+    clearInterval(musicFadeTimer);
+    musicFadeTimer=setInterval(()=>{
+      step++;
+      const amount=Math.min(1,step/24);
+      target.volume=MUSIC_VOLUME*amount;
+      old.volume=MUSIC_VOLUME*(1-amount);
+      if(amount>=1){
+        clearInterval(musicFadeTimer);
+        old.pause();
+        old.currentTime=0;
+        musicCurrent=target;
+        musicNextAudio=old;
+      }
+    },100);
+  }).catch(error=>console.warn("No se pudo cargar la siguiente canción:",error));
+}
+musicCurrent.addEventListener("ended",musicCrossfade);
+musicNextAudio.addEventListener("ended",musicCrossfade);
+shuffleMusic();
+
+/* Intento de reproducción al abrir. Si el navegador lo bloquea,
+   el primer clic o toque del usuario sirve como autorización. */
+musicStart();
+const startMusicOnInteraction=()=>{
+  if(!musicActive)musicStart();
+  if(musicActive){
+    document.removeEventListener("pointerdown",startMusicOnInteraction,true);
+    document.removeEventListener("keydown",startMusicOnInteraction,true);
+  }
+};
+document.addEventListener("pointerdown",startMusicOnInteraction,true);
+document.addEventListener("keydown",startMusicOnInteraction,true);
   musicSetTrackLabel();
   try{
     await musicLoadAndPlay(musicCurrent,musicPosition,Number($("#musicVolume").value)/100);
