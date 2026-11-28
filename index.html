@@ -46,6 +46,13 @@ h1 span{color:var(--pink)}
 .goal{margin-top:10px}
 .goal-top{display:flex;justify-content:space-between;font-size:12px;font-weight:900}
 .goal .bar{height:6px;margin-top:6px}
+.goal .bar i{transition:width .9s ease}
+.goal.completed .goal-top span:first-child{color:var(--gold)}
+.goal-pop{animation:goalPop .8s ease}
+@keyframes goalPop{0%{filter:brightness(1);transform:scale(1)}35%{filter:brightness(1.8);transform:scale(1.035)}100%{filter:brightness(1);transform:scale(1)}}
+#scene.goal-scene{background:radial-gradient(circle,#55300df5,#05050cfb 72%)}
+#scene.goal-scene h2{color:var(--gold);text-shadow:0 0 35px #ffd36b99}
+
 .milestones{flex:1;background:linear-gradient(145deg,#151629,#0e0f1b);border:1px solid var(--line);border-radius:17px;padding:19px;min-height:0}
 .milestones h3{font-size:16px;letter-spacing:1px;margin:0 0 15px}
 .milestone{padding:14px 0;border-top:1px solid #ffffff18}
@@ -119,11 +126,90 @@ function fit(){const scale=Math.min(innerWidth/1920,innerHeight/1080);$('#stage'
 addEventListener('resize',fit);fit();
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function ago(d){if(!d)return '';let m=Math.max(0,Math.floor((Date.now()-new Date(d))/60000));return m<1?'ahora':m<60?`hace ${m} min`:`hace ${Math.floor(m/60)} h`}
+const GOAL_LADDERS = {
+ likes: [500,1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000],
+ subscribers: [100,250,500,1000,2500,5000,10000,25000,50000,100000],
+ views: [1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000]
+};
+const GOAL_LABELS = {
+ "ME GUSTA": "likes",
+ "SUSCRIPTORES": "subscribers",
+ "VISUALIZACIONES": "views"
+};
+const goalStorageKey = "gta6-pc-race-goal-values-v1";
+let previousGoalValues = null;
+try {
+  const saved = localStorage.getItem(goalStorageKey);
+  if (saved) previousGoalValues = JSON.parse(saved);
+} catch (_) {}
+
+function nextGoalTarget(name, value, fallback) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) {
+    return Number(fallback) || 0;
+  }
+  const key = GOAL_LABELS[String(name || "").toUpperCase()];
+  const ladder = GOAL_LADDERS[key] || [];
+  const current = Number(value);
+  return ladder.find(target => target > current) ||
+    Math.max(Number(fallback) || 0, Math.ceil((current + 1) / 100000) * 100000);
+}
+
+function showGoalCelebration(name, target) {
+  $("#scene").classList.add("goal-scene");
+  $("#sceneKicker").textContent = "META SUPERADA";
+  $("#sceneTitle").textContent = "¡OBJETIVO\nCONSEGUIDO!";
+  $("#sceneDesc").textContent = `${name} · ${Number(target).toLocaleString("es-ES")}`;
+  $("#scene").classList.add("show");
+  clearTimeout(window.goalSceneTimer);
+  window.goalSceneTimer = setTimeout(() => {
+    $("#scene").classList.remove("show", "goal-scene");
+  }, 6500);
+}
+
 function render(s){
  const ps=[...(s.projects||[])].sort((a,b)=>(b.verifiedProgress||0)-(a.verifiedProgress||0));
  $('#projects').innerHTML=ps.length?ps.slice(0,4).map((p,i)=>{const pct=Math.max(0,Math.min(100,Number(p.verifiedProgress)||0));return `<article class="project ${i===0?'leader':''}"><div class="p-head"><span class="rank">${i===0?'★ LÍDER ACTUAL':'#'+(i+1)+' EN CARRERA'}</span><span class="tag">${esc(p.verification==='confirmed'?'HITO CONFIRMADO':p.verification==='reported'?'DECLARADO POR EL EQUIPO':'EN SEGUIMIENTO')}</span></div><h3>${esc(p.name)}</h3><div class="repo">${esc(p.repo||'Repositorio')}</div><div class="stage">${esc(p.stage||'Fase técnica en seguimiento')}</div><div class="progress-label"><span>PROGRESO VERIFICADO</span><b>${pct}%</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="evidence">${esc(p.evidenceSummary||'Aún no hay evidencias técnicas verificadas.')}</div></article>`}).join(''):'<div class="project"><div class="empty">No hay proyectos disponibles. Estamos recuperando los datos de GitHub.</div></div>';
- const goals=(s.goals||[]).slice(0,2);
- $('#goals').innerHTML=goals.map(g=>{const known=g.value!==null&&g.value!==undefined;const pct=known?Math.min(100,Math.round(g.value/g.target*100)):0;return `<div class="goal"><div class="goal-top"><span>${esc(g.name)}</span><span>${known?Number(g.value).toLocaleString('es-ES'):'--'} / ${Number(g.target).toLocaleString('es-ES')}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('')||'<div class="empty">Metas pendientes de configurar.</div>';
+
+ const incomingGoals = s.goals || [];
+ const currentValues = {};
+ const preparedGoals = incomingGoals.map(g => {
+   const name = String(g.name || "META").toUpperCase();
+   const known = g.value !== null && g.value !== undefined && Number.isFinite(Number(g.value));
+   const value = known ? Number(g.value) : null;
+   const target = nextGoalTarget(name, value, g.target);
+   const key = GOAL_LABELS[name] || name.toLowerCase();
+   currentValues[key] = value;
+   return {...g, name, value, target, known, key};
+ });
+
+ // Only celebrate a threshold crossed after the first successful data load.
+ let newlyReached = [];
+ if (previousGoalValues) {
+   for (const g of preparedGoals) {
+     if (!g.known) continue;
+     const previous = previousGoalValues[g.key];
+     if (previous === null || previous === undefined || !Number.isFinite(Number(previous))) continue;
+     const ladder = GOAL_LADDERS[g.key] || [];
+     const crossed = ladder.filter(t => Number(previous) < t && g.value >= t);
+     if (crossed.length) newlyReached.push({name:g.name, target:crossed[crossed.length-1]});
+   }
+ }
+ previousGoalValues = currentValues;
+ try { localStorage.setItem(goalStorageKey, JSON.stringify(currentValues)); } catch (_) {}
+
+ $('#goals').innerHTML=preparedGoals.map(g=>{
+   const pct=g.known&&g.target>0?Math.min(100,Math.round(g.value/g.target*100)):0;
+   return `<div class="goal"><div class="goal-top"><span>${esc(g.name)}</span><span>${g.known?g.value.toLocaleString('es-ES'):'--'} / ${Number(g.target).toLocaleString('es-ES')}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+ }).join('')||'<div class="empty">Metas pendientes de configurar.</div>';
+
+ if (newlyReached.length) {
+   const reached = newlyReached[0];
+   showGoalCelebration(reached.name, reached.target);
+   $("#goals").classList.remove("goal-pop");
+   void $("#goals").offsetWidth;
+   $("#goals").classList.add("goal-pop");
+ }
+
  const events=(s.events||[]).filter(e=>e.verified===true||e.priority==='epic').slice(0,4);
  $('#events').innerHTML=events.length?events.map(e=>`<div class="milestone"><b>${esc(e.title)}</b><p>${esc(e.description)}</p><time>${ago(e.createdAt)}</time></div>`).join(''):'<div class="empty">Todavía no hay hitos confirmados. La actividad normal de GitHub no se presenta como un logro.</div>';
  $('#updated').textContent=s.lastUpdated?'ACTUALIZADO '+new Date(s.lastUpdated).toLocaleTimeString('es-ES'):'Esperando datos';
