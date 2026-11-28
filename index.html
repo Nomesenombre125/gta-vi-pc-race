@@ -304,10 +304,28 @@ window.RACE_COMMAND=handleCommand;
 addEventListener('message',e=>{if(e.data?.type==='RACE_NOTIFY')notify(e.data.user,e.data.message,e.data.label);if(e.data?.type==='RACE_COMMAND')handleCommand(e.data.user,e.data.command);if(e.data?.type==='RACE_SCENE'){ $('#sceneKicker').textContent=e.data.kicker||'HITO VERIFICADO';$('#sceneTitle').innerHTML=esc(e.data.title||'LA CARRERA CAMBIA').replace(/\\n/g,'<br>');$('#sceneDesc').textContent=e.data.description||'';$('#scene').classList.add('show');setTimeout(()=>$('#scene').classList.remove('show'),8500)}});
 
 /* Reproductor ambiental: los MP3 se alojan en /music/ para que GitHub Pages los sirva. */
-const MUSIC_TRACKS = Array.from({length:20},(_,i)=>({
-  title:`Pista ambiental ${String(i+1).padStart(2,"0")}`,
-  src:`music/track-${String(i+1).padStart(2,"0")}.mp3`
-}));
+const MUSIC_TRACKS = [
+  {title:"Barren Gates - Devil [NCS Release]",src:"Barren%20Gates%20-%20Devil%20%5BNCS%20Release%5D.mp3"},
+  {title:"Cartoon, Jéja - On & On (feat. Daniel Levi) [NCS Release]",src:"Cartoon%2C%20J%C3%A9ja%20-%20On%20%26%20On%20(feat.%20Daniel%20Levi)%20%5BNCS%20Release%5D.mp3"},
+  {title:"Clarx - Zig Zag [NCS Release]",src:"Clarx%20-%20Zig%20Zag%20%5BNCS%20Release%5D.mp3"},
+  {title:"DEAF KEV - Invincible [NCS Release]",src:"DEAF%20KEV%20-%20Invincible%20%5BNCS%20Release%5D.mp3"},
+  {title:"Desmeon - Hellcat [NCS Release]",src:"Desmeon%20-%20Hellcat%20%5BNCS%20Release%5D.mp3"},
+  {title:"Different Heaven & EH!DE - My Heart [NCS Release]",src:"Different%20Heaven%20%26%20EH!DE%20-%20My%20Heart%20%5BNCS%20Release%5D.mp3"},
+  {title:"Different Heaven - Nekozilla [NCS Release]",src:"Different%20Heaven%20-%20Nekozilla%20%5BNCS%20Release%5D.mp3"},
+  {title:"Disfigure - Blank [NCS Release]",src:"Disfigure%20-%20Blank%20%5BNCS%20Release%5D.mp3"},
+  {title:"Egzod & Neoni - The Revolution [NCS Release]",src:"Egzod%20%26%20Neoni%20-%20The%20Revolution%20%5BNCS%20Release%5D.mp3"},
+  {title:"Egzod, Maestro Chives, Neoni - Royalty [NCS Release]",src:"Egzod%2C%20Maestro%20Chives%2C%20Neoni%20-%20Royalty%20%5BNCS%20Release%5D.mp3"},
+  {title:"Electro-Light - Symbolism [NCS Release]",src:"Electro-Light%20-%20Symbolism%20%5BNCS%20Release%5D.mp3"},
+  {title:"Elektronomia - Sky High [NCS Release]",src:"Elektronomia%20-%20Sky%20High%20%5BNCS%20Release%5D.mp3"},
+  {title:"Janji - Heroes Tonight (feat. Johnning) [NCS Release]",src:"Janji%20-%20Heroes%20Tonight%20(feat.%20Johnning)%20%5BNCS%20Release%5D.mp3"},
+  {title:"Jim Yosef - Firefly pt. II (ft. STARLYTE) [NCS Release]",src:"Jim%20Yosef%20-%20Firefly%20pt.%20II%20(ft.%20STARLYTE)%20%5BNCS%20Release%5D.mp3"},
+  {title:"Jim Yosef - Link [NCS Release]",src:"Jim%20Yosef%20-%20Link%20%5BNCS%20Release%5D.mp3"},
+  {title:"LFZ - Popsicle [NCS Release]",src:"LFZ%20-%20Popsicle%20%5BNCS%20Release%5D.mp3"},
+  {title:"Lensko - Cetus [NCS Release]",src:"Lensko%20-%20Cetus%20%5BNCS%20Release%5D.mp3"},
+  {title:"Lost Sky - Dreams [NCS Release]",src:"Lost%20Sky%20-%20Dreams%20%5BNCS%20Release%5D.mp3"},
+  {title:"Lost Sky x Chris Linton - Fearless Pt. II [NCS Release]",src:"Lost%20Sky%20x%20Chris%20Linton%20-%20Fearless%20Pt.%20II%20%5BNCS%20Release%5D.mp3"},
+  {title:"Narvent, Axstin - Cloud 9",src:"Narvent%2C%20Axstin%20-%20Cloud%209.mp3"}
+];
 let musicOrder = MUSIC_TRACKS.map((_,i)=>i);
 let musicPosition = 0;
 let musicActive = false;
