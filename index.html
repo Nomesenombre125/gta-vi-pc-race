@@ -408,66 +408,6 @@ const startMusicOnInteraction=()=>{
 };
 document.addEventListener("pointerdown",startMusicOnInteraction,true);
 document.addEventListener("keydown",startMusicOnInteraction,true);
-  musicSetTrackLabel();
-  try{
-    await musicLoadAndPlay(musicCurrent,musicPosition,Number($("#musicVolume").value)/100);
-    musicActive=true;
-    $("#musicToggle").textContent="Ⅱ PAUSAR";
-    musicSetStatus("REPRODUCIENDO");
-  }catch(error){
-    musicActive=false;
-    $("#musicToggle").textContent="▶ ACTIVAR";
-    musicSetStatus("AÑADIR MP3");
-    $("#musicSubtitle").textContent="Falta music/track-01.mp3 (playlist preparada)";
-  }
-}
-function musicPause(){
-  musicCurrent.pause();musicNextAudio.pause();musicActive=false;
-  $("#musicToggle").textContent="▶ ACTIVAR";musicSetStatus("EN PAUSA");
-}
-function musicCrossfade(){
-  if(!musicActive)return;
-  const nextPosition=musicPosition+1;
-  if(nextPosition>=musicOrder.length)shuffleMusic();
-  else musicPosition=nextPosition;
-  musicSetTrackLabel();
-  const target=musicNextAudio;
-  const old=musicCurrent;
-  musicLoadAndPlay(target,musicPosition,0).then(()=>{
-    let step=0;
-    clearInterval(musicFadeTimer);
-    musicFadeTimer=setInterval(()=>{
-      step++;
-      const amount=Math.min(1,step/24);
-      const volume=Number($("#musicVolume").value)/100;
-      target.volume=volume*amount;
-      old.volume=volume*(1-amount);
-      if(amount>=1){
-        clearInterval(musicFadeTimer);old.pause();old.currentTime=0;
-        musicCurrent=target;musicNextAudio=old;
-      }
-    },100);
-  }).catch(()=>{
-    musicSetStatus("AÑADIR MP3");
-    $("#musicSubtitle").textContent="No se encuentra el siguiente archivo de música";
-  });
-}
-function musicNext(){
-  if(!musicActive){musicPosition=(musicPosition+1)%musicOrder.length;musicSetTrackLabel();return;}
-  musicCrossfade();
-}
-$("#musicToggle").addEventListener("click",()=>musicActive?musicPause():musicStart());
-$("#musicNext").addEventListener("click",musicNext);
-$("#musicVolume").addEventListener("input",()=>{
-  const v=Number($("#musicVolume").value)/100;
-  if(musicCurrent)musicCurrent.volume=v;
-});
-musicCurrent.addEventListener("ended",musicCrossfade);
-musicNextAudio.addEventListener("ended",musicCrossfade);
-musicCurrent.addEventListener("error",()=>{
-  if(musicActive){musicSetStatus("AÑADIR MP3");$("#musicSubtitle").textContent="Añade los MP3 a la carpeta /music";}
-});
-shuffleMusic();
 
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('es-ES'),1000);
 poll();setInterval(poll,60000);setInterval(updateActivityTimes,30000);
