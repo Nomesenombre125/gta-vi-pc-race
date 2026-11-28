@@ -397,6 +397,7 @@ $("#musicVolume").addEventListener("input",()=>{
   if(musicCurrent)musicCurrent.volume=v;
 });
 musicCurrent.addEventListener("ended",musicCrossfade);
+musicNextAudio.addEventListener("ended",musicCrossfade);
 musicCurrent.addEventListener("error",()=>{
   if(musicActive){musicSetStatus("AÑADIR MP3");$("#musicSubtitle").textContent="Añade los MP3 a la carpeta /music";}
 });
