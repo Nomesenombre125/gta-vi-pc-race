@@ -39,6 +39,16 @@ h1 span{color:var(--pink)}
 .progress-label{display:flex;justify-content:space-between;margin-top:23px;font-size:13px;font-weight:900;letter-spacing:1px}
 .bar{height:12px;border-radius:20px;background:#303044;margin-top:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),#9c5bff,var(--cyan));border-radius:20px}
+.bar i{position:relative;background-size:220% 100%;animation:barFlow 4.5s ease-in-out infinite;box-shadow:0 0 12px #36e6d055}
+.bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffff66 50%,transparent 75%);transform:translateX(-110%);animation:barShine 5s ease-in-out infinite}
+@keyframes barFlow{0%,100%{background-position:0% 50%;filter:saturate(1)}50%{background-position:100% 50%;filter:saturate(1.35)}}
+@keyframes barShine{0%,35%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
+.project{animation:cardFloat 8s ease-in-out infinite;transition:border-color .35s,box-shadow .35s}
+.project:nth-child(2){animation-delay:-2s}.project:nth-child(3){animation-delay:-4s}.project:nth-child(4){animation-delay:-6s}
+.project:hover{box-shadow:0 0 28px #36e6d022;border-color:#36e6d077}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.live{animation:livePulse 2.4s ease-in-out infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 #ff3b9d00}50%{box-shadow:0 0 20px #ff3b9d30}}
 .bar i{background-size:220% 100%;animation:barFlow 4.5s linear infinite;box-shadow:0 0 12px #36e6d055;position:relative}
 .bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffff66 50%,transparent 75%);background-size:200% 100%;animation:barShine 3.2s ease-in-out infinite}
 @keyframes barFlow{0%{background-position:0% 50%;filter:hue-rotate(0deg)}50%{background-position:100% 50%;filter:hue-rotate(18deg)}100%{background-position:0% 50%;filter:hue-rotate(0deg)}}
@@ -239,7 +249,7 @@ function render(s){
  }
 
  const events=(s.events||[]).slice(0,7);
- $('#events').innerHTML=events.length?events.map((e,i)=>`<article class="activity-item" style="animation-delay:${i*70}ms"><div class="activity-head"><b><a href="${esc(e.url||'#')}" target="_blank" rel="noopener">${esc(e.title||'Actividad GitHub')}</a></b><span class="activity-kind">${esc((e.category||'actividad').toUpperCase())}</span></div><div class="activity-repo">${esc(e.repo||'Repositorio')}</div><p>${esc(e.description||'Actividad pública detectada.')}</p>${e.detail?'<div class="activity-files">'+esc(e.detail)+'</div>':''}<time data-date="${esc(e.createdAt)}">${ago(e.createdAt)}</time></article>`).join(''):'<div class="empty">Esperando actividad pública de los repositorios…</div>';
+ $('#events').innerHTML=events.length?events.map((e,i)=>`<article class="activity-item" style="animation-delay:${i*70}ms"><div class="activity-head"><b><a href="${esc(e.url||'#')}" target="_blank" rel="noopener">${esc(e.title||'Actividad GitHub')}</a></b><span class="activity-kind">${esc((e.category||'actividad').toUpperCase())}</span></div><div class="activity-repo">${esc(e.repo||'Repositorio')} · ${esc(e.actor||'GitHub')}</div><p>${esc(e.description||'Actividad pública detectada.')}</p>${e.detail?'<div class="activity-files">'+esc(e.detail)+'</div>':''}${Array.isArray(e.files)&&e.files.length?'<div class="activity-files">ARCHIVOS: '+e.files.map(esc).join(' · ')+'</div>':''}<time data-date="${esc(e.createdAt)}">${ago(e.createdAt)}</time></article>`).join(''):'<div class="empty">Esperando actividad pública de los repositorios…</div>';
  trackGithubActivity(events);
  $('#updated').textContent=s.lastUpdated?'ACTUALIZADO '+new Date(s.lastUpdated).toLocaleTimeString('es-ES'):'Esperando datos';
  $('#raceState').textContent=ps.length?`${ps.length} PROYECTOS EN SEGUIMIENTO`:'LA CARRERA ESTÁ EN MARCHA';
