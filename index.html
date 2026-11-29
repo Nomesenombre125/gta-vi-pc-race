@@ -1026,15 +1026,19 @@ function videoEmbedFor(p){
 function renderStandingsView(){
  const top=buildList.slice(0,4);
  const leader=top[0];
- const autoFootage=latestPublicState?.gameplay&&leader&&latestPublicState.gameplay.repo===leader.repo?latestPublicState.gameplay:null;
- const video=leader?(videoEmbedFor(leader)||videoEmbedFor({gameplayUrl:autoFootage?.url})):''; 
+ // Automatic YouTube footage may belong to the first ranked project with a repository,
+ // not necessarily the PortWatch #1 project. Keep the ranking untouched and show the
+ // searched project's clip independently, with its unverified status made explicit.
+ const autoFootage=latestPublicState?.gameplay?.status==='found_unverified'&&latestPublicState.gameplay.url?latestPublicState.gameplay:null;
+ const video=autoFootage?videoEmbedFor({gameplayUrl:autoFootage.url}):(leader?videoEmbedFor(leader):'');
+ const footageProject=autoFootage?.projectName||(leader?.name||leader?.id||'TOP BUILD');
  const rows=top.map((p,i)=>'<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>').join('');
  const videoPanel=video
-  ?'<iframe src="'+video+'" title="Community gameplay footage for '+esc(leader.name||leader.id||'leading build')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
-  :'<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO MATCHING VIDEO FOUND</strong><p>Searching public YouTube footage related to the current leading project. The panel will update when a suitable public video is found.</p><small>COMMUNITY FOOTAGE IS NOT AUTOMATICALLY VERIFIED AS A WORKING BUILD</small></div>';
+  ?'<iframe class="community-clip" src="'+video+'" title="Community gameplay footage for '+esc(footageProject)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
+  :'<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO MATCHING VIDEO FOUND</strong><p>Searching public YouTube footage related to tracked projects with available repositories. The panel will update when a suitable public video is found.</p><small>COMMUNITY FOOTAGE IS NOT AUTOMATICALLY VERIFIED AS A WORKING BUILD</small></div>';
  const footageTitle=video?(autoFootage?'GAMEPLAY FOUND · UNVERIFIED':'PROJECT-SUPPLIED GAMEPLAY'):'GAMEPLAY FOOTAGE · SEARCHING YOUTUBE';
  const footageCaption=video
-  ?(autoFootage?'PUBLIC YOUTUBE VIDEO · COMMUNITY SOURCE · NOT BUILD-VERIFIED':'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION')
+  ?(autoFootage?'PUBLIC YOUTUBE VIDEO · '+esc(autoFootage.projectName||'TRACKED PROJECT')+' · NOT BUILD-VERIFIED':'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION')
   :'AUTOMATIC SEARCH · RESULTS CACHED TO REDUCE API QUOTA';
  $('#projects').classList.add('standings-mode');
  $('#projects').innerHTML='<div class="standings-board"><div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH VERIFIED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% PLAYABLE</div></div><div class="gameplay-board"><div class="gameplay-head"><span>🏁 '+footageTitle+'</span><b>'+(video?(leader?esc(leader.name||leader.id||'TOP BUILD'):'AWAITING DATA'):'REFERENCE FOOTAGE · NOT THE CURRENT #1 BUILD')+'</b></div><div class="gameplay-screen">'+videoPanel+'</div><div class="gameplay-caption">'+footageCaption+'</div></div>';
