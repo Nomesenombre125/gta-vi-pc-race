@@ -899,7 +899,7 @@ let buildPage=0,buildRotation=null,buildList=[],buildViewMode='cards';
 function videoEmbedFor(p){
  const raw=String(p.gameplayUrl||p.videoUrl||p.youtube||p.video||p.demoUrl||'').trim();
  if(!raw)return '';
- const match=raw.match(/(?:youtu\\.be\\/|youtube\\.com\\/(?:watch\\?v=|embed\\/|shorts\\/))([A-Za-z0-9_-]{11})/);
+ const match=raw.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
  return match?'https://www.youtube-nocookie.com/embed/'+match[1]+'?autoplay=0&mute=1&controls=1&rel=0':'';
 }
 function renderStandingsView(){
@@ -1122,7 +1122,7 @@ function formatCommandReply(command){
  }
  if(command==='!equipo'||command==='!teams'){
   if(!projects.length)return 'No tracked teams are available at the moment.';
-  return 'TRACKED TEAMS · '+projects.length+' BUILDS\n'+projects.slice(0,5).map(p=>label(p)+'\n'+(p.repo||'No public repository')+' · '+gpu(p)+' · '+status(p)).join('\n');
+  return 'TRACKED TEAMS\n'+projects.slice(0,8).map((p,i)=>(i+1)+'.  '+label(p)).join('\n');
  }
  return 'Command not recognised. Type !help to see the available commands.';
 }
