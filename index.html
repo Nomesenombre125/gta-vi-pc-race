@@ -256,6 +256,8 @@ h1 span{color:var(--pink)}
 </div>
 <script>
 const API='https://gta-vi-pc-race-api.nomesenombre17.workers.dev/api/public-state';
+const PORTWATCH_RAW_URL='https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json';
+let portWatchCache=null,portWatchCacheAt=0;
 const $=s=>document.querySelector(s);
 function fit(){const scale=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${scale})`;$('#stage').style.left=((innerWidth-1920*scale)/2)+'px';$('#stage').style.top=((innerHeight-1080*scale)/2)+'px'}
 addEventListener('resize',fit);fit();
@@ -352,9 +354,9 @@ function launchGoalParticles() {
 
 function showGoalCelebration(name, target) {
   $("#scene").classList.add("goal-scene");
-  $("#sceneKicker").textContent = "META SUPERADA";
-  $("#sceneTitle").textContent = "¡OBJETIVO\nCONSEGUIDO!";
-  $("#sceneDesc").textContent = `${name} · ${Number(target).toLocaleString("es-ES")}`;
+  $("#sceneKicker").textContent = "GOAL REACHED";
+  $("#sceneTitle").textContent = "GOAL\nREACHED";
+  $("#sceneDesc").textContent = `${name} · ${Number(target).toLocaleString("en-GB")}`;
   launchGoalParticles();
   playGoalSound();
   $("#scene").classList.remove("show");
@@ -388,8 +390,8 @@ function showProgressCelebration(project,from,to,stageChanged){
  const name=String(project.name||project.repo||"BUILD");
  $("#scene").classList.remove("goal-scene","activity-scene");
  $("#scene").classList.add("progress-scene");
- $("#sceneKicker").textContent=stageChanged?"NUEVO HITO TÉCNICO":"PROGRESO DE BUILD DETECTADO";
- $("#sceneTitle").textContent=stageChanged?"¡NUEVA FASE!":"LA BUILD AVANZA";
+ $("#sceneKicker").textContent=stageChanged?"NEW TECHNICAL MILESTONE":"BUILD PROGRESS DETECTED";
+ $("#sceneTitle").textContent=stageChanged?"NEW STAGE!":"BUILD PROGRESS";
  $("#sceneDesc").textContent=name+" · "+from.toFixed(1)+"% → "+to.toFixed(1)+"%";
  launchGoalParticles();playProgressSound();
  $("#scene").classList.remove("show");void $("#scene").offsetWidth;$("#scene").classList.add("show");
@@ -405,7 +407,7 @@ function playProgressSound(){
  }catch(_){}
 }
 
-function pctValue(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(100,n*100)):null}
+function pctValue(value){if(value===null||value===undefined||value==='')return null;const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(100,n*100)):null}
 function metricMarkup(label,value){const known=value!==null&&value!==undefined&&Number.isFinite(Number(value));const v=known?Math.max(0,Math.min(100,Number(value))):0;return '<div class="metric '+(known?'':'na')+'"><div class="metric-top"><span>'+esc(label)+'</span><b>'+(known?v.toFixed(0)+'%':'N/A')+'</b></div><div class="metric-track"><i style="width:'+v+'%"></i></div></div>'}
 function projectCard(p,i){
  const score=Math.max(0,Math.min(100,Number(p.verifiedProgress)||0)),g=p.groundwork||{},t=p.gta||{},gpu=Array.isArray(p.gpu)?p.gpu:[];
@@ -540,7 +542,26 @@ function trackGithubActivity(events){
 function updateActivityTimes(){
  document.querySelectorAll('.activity-item time[data-date]').forEach(t=>{t.textContent=ago(t.dataset.date)});
 }
-async function poll(){try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);render(await r.json())}catch(e){$('#updated').textContent='DATA TEMPORARILY UNAVAILABLE';$('#projects').innerHTML='<div class="project"><div class="empty">Unable to refresh data. Unverified figures will not be displayed.</div></div>'}}
+async function enrichPortWatch(state){
+ try{
+  if(!portWatchCache||Date.now()-portWatchCacheAt>180000){
+   const response=await fetch(PORTWATCH_RAW_URL,{cache:'no-store'});
+   if(!response.ok)throw new Error('PortWatch HTTP '+response.status);
+   const raw=await response.json();
+   if(Array.isArray(raw.efforts)){portWatchCache=raw;portWatchCacheAt=Date.now();}
+  }
+  if(!portWatchCache)return state;
+  const efforts=portWatchCache.efforts||[];
+  state.projects=(state.projects||[]).map(p=>{
+   const match=efforts.find(e=>(p.repo&&e.repo&&String(p.repo).toLowerCase()===String(e.repo).toLowerCase())||(p.id&&e.id&&String(p.id).toLowerCase()===String(e.id).toLowerCase()));
+   if(!match)return p;
+   return {...match,...p,groundwork:match.groundwork||p.groundwork,gta:match.gta||p.gta,gpu:p.gpu||match.gpu,approach:p.approach||match.approach,target:p.target||match.target,summary:p.summary||match.summary,highlights:p.highlights||match.highlights,blockers:p.blockers||match.blockers,stats:p.stats||match.stats,assessedAt:p.assessedAt||match.assessedAt};
+  });
+  state.portwatch=state.portwatch||{updated:portWatchCache.updated};
+ }catch(error){console.warn('PortWatch detail feed temporarily unavailable:',error)}
+ return state;
+}
+async function poll(){try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const state=await r.json();render(await enrichPortWatch(state))}catch(e){$('#updated').textContent='DATA TEMPORARILY UNAVAILABLE';$('#projects').innerHTML='<div class="project"><div class="empty">Unable to refresh data. Unverified figures will not be displayed.</div></div>'}}
 let toastTimer;
 let latestPublicState=null;
 let chatId=null;
