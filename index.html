@@ -510,7 +510,7 @@ function formatCommandReply(command){
 }
 
 function handleCommand(user,command){
- const match=String(command||'').trim().match(/^!(ayuda|estado|mejor|porcentaje|equipo)(?:\\s|$)/i);
+ const match=String(command||'').trim().match(/^!(ayuda|estado|mejor|porcentaje|equipo)(?:\s|$)/i);
  if(!match)return;
  const normalized=match[1].toLowerCase();
  const reply=formatCommandReply('!'+normalized);
@@ -539,7 +539,7 @@ async function pollChat(){
    for(const message of messages){
     if(!message.id||seenChatIds.has(message.id))continue;
     seenChatIds.add(message.id);
-    if(/^!(ayuda|estado|mejor|porcentaje|equipo)(?:\\s|$)/i.test(String(message.message||'').trim())){
+    if(/^!(ayuda|estado|mejor|porcentaje|equipo)(?:\s|$)/i.test(String(message.message||'').trim())){
      handleCommand(message.author,message.message);
     }
    }
