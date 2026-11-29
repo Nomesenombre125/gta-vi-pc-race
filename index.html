@@ -1026,15 +1026,16 @@ function videoEmbedFor(p){
 function renderStandingsView(){
  const top=buildList.slice(0,4);
  const leader=top[0];
- const video=leader?videoEmbedFor(leader):'';
+ const autoFootage=latestPublicState?.gameplay&&leader&&latestPublicState.gameplay.repo===leader.repo?latestPublicState.gameplay:null;
+ const video=leader?(videoEmbedFor(leader)||videoEmbedFor({gameplayUrl:autoFootage?.url})):''; 
  const rows=top.map((p,i)=>'<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>').join('');
  const videoPanel=video
-  ?'<iframe src="'+video+'" title="Project-supplied gameplay footage for '+esc(leader.name||leader.id||'leading build')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
-  :'<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO AVAILABLE VIDEO</strong><p>The previous X post is unavailable because its account is suspended. Waiting for an accessible public gameplay source.</p><small>NO CLIP WILL BE PRESENTED AS VERIFIED BUILD FOOTAGE</small></div>';
- const footageTitle=video?'PROJECT GAMEPLAY · '+esc(leader?leader.name||leader.id||'LEADING BUILD':'LEADING BUILD'):'GAMEPLAY FOOTAGE · SOURCE UNAVAILABLE';
+  ?'<iframe src="'+video+'" title="Community gameplay footage for '+esc(leader.name||leader.id||'leading build')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
+  :'<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO MATCHING VIDEO FOUND</strong><p>Searching public YouTube footage related to the current leading project. The panel will update when a suitable public video is found.</p><small>COMMUNITY FOOTAGE IS NOT AUTOMATICALLY VERIFIED AS A WORKING BUILD</small></div>';
+ const footageTitle=video?(autoFootage?'GAMEPLAY FOUND · UNVERIFIED':'PROJECT-SUPPLIED GAMEPLAY'):'GAMEPLAY FOOTAGE · SEARCHING YOUTUBE';
  const footageCaption=video
-  ?'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION'
-  :'PREVIOUS X SOURCE UNAVAILABLE · WAITING FOR ACCESSIBLE PUBLIC FOOTAGE';
+  ?(autoFootage?'PUBLIC YOUTUBE VIDEO · COMMUNITY SOURCE · NOT BUILD-VERIFIED':'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION')
+  :'AUTOMATIC SEARCH · RESULTS CACHED TO REDUCE API QUOTA';
  $('#projects').classList.add('standings-mode');
  $('#projects').innerHTML='<div class="standings-board"><div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH VERIFIED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% PLAYABLE</div></div><div class="gameplay-board"><div class="gameplay-head"><span>🏁 '+footageTitle+'</span><b>'+(video?(leader?esc(leader.name||leader.id||'TOP BUILD'):'AWAITING DATA'):'REFERENCE FOOTAGE · NOT THE CURRENT #1 BUILD')+'</b></div><div class="gameplay-screen">'+videoPanel+'</div><div class="gameplay-caption">'+footageCaption+'</div></div>';
  $('#buildPageLabel').textContent='LIVE STANDINGS + COMMUNITY GAMEPLAY FOOTAGE · AUTO ROTATION';
