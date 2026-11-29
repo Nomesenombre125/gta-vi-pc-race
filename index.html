@@ -712,7 +712,7 @@ const holidayLights=document.getElementById('holidayLights');
 const snowLayer=document.getElementById('snowLayer');
 if(holidayLights&&!holidayLights.children.length){
  const colors=['#ff526f','#ffd36b','#54e5ff','#7dffae','#c28cff'];
- for(let i=0;i<120;i++){const bulb=document.createElement('i');bulb.className='bulb';bulb.style.left=(1+i*98/119)+'%';bulb.style.setProperty('--bulb',colors[i%colors.length]);bulb.style.setProperty('--dur',(1.1+(i%7)*.23)+'s');bulb.style.setProperty('--delay',(-((i*0.37)%4))+'s');holidayLights.appendChild(bulb)}
+ for(let i=0;i<120;i++){const bulb=document.createElement('i');bulb.className='bulb';bulb.style.left=(1+i*98/119)+'%';bulb.style.setProperty('--bulb-top',(10+Math.sin((i/119)*Math.PI*6)*6)+'px');bulb.style.setProperty('--bulb',colors[i%colors.length]);bulb.style.setProperty('--dur',(1.1+(i%7)*.23)+'s');bulb.style.setProperty('--delay',(-((i*0.37)%4))+'s');holidayLights.appendChild(bulb)}
 }
 if(snowLayer&&!snowLayer.children.length){
  for(let i=0;i<160;i++){const flake=document.createElement('i');flake.className='snowflake';flake.textContent=i%5===0?'❄':'·';flake.style.setProperty('--left',((i*37)%100)+'%');flake.style.setProperty('--size',(8+(i%5)*3)+'px');flake.style.setProperty('--opacity',(0.22+(i%6)*.1).toFixed(2));flake.style.setProperty('--duration',(12+(i%13)*1.7)+'s');flake.style.setProperty('--delay',(-((i*1.73)%25))+'s');flake.style.setProperty('--drift',(((i%9)-4)*22)+'px');snowLayer.appendChild(flake)}
