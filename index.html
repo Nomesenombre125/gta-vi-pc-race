@@ -336,10 +336,12 @@ h1 span{color:var(--pink)}
 @media(prefers-reduced-motion:reduce){#stage .project,#stage .big-metric,#stage .card-progress em{animation:none!important;transition:none!important}}
 
 
-/* Requested build-card emphasis and removed-repository state */
-#stage .build-score{width:112px;height:76px;flex:0 0 112px;border-radius:15px;background:linear-gradient(145deg,#ffffff18,#050914bb);border:1px solid color-mix(in srgb,var(--score-color) 65%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--score-color) 24%,transparent),inset 0 0 18px #ffffff0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-#stage .build-score strong{font-size:27px;max-width:106px;white-space:nowrap;color:var(--score-color);text-shadow:0 0 16px color-mix(in srgb,var(--score-color) 55%,transparent)}
-#stage .build-score small{font-size:8px;letter-spacing:1.4px;font-weight:950;color:#dce7fa}
+/* Compact total score: stays inside the original card footprint */
+#stage .build-score{width:66px;height:66px;flex:0 0 66px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#080d18c9;border:2px solid var(--score-color);box-shadow:0 0 16px color-mix(in srgb,var(--score-color) 28%,transparent),inset 0 0 12px color-mix(in srgb,var(--score-color) 13%,transparent);overflow:hidden}
+#stage .build-score strong{font-size:18px;line-height:1;max-width:62px;white-space:nowrap;color:var(--score-color);text-shadow:0 0 12px color-mix(in srgb,var(--score-color) 45%,transparent)}
+#stage .build-score small{font-size:6px;line-height:1;letter-spacing:.7px;margin-top:3px;color:#dce7fa;font-weight:950;white-space:nowrap}
+#stage .build-name-wrap{flex:1;min-width:0}
+#stage .build-title-row{min-width:0;gap:10px}
 #stage .project.is-removed{border-color:#ff354f!important;background:radial-gradient(ellipse at 100% 0%,#a9163038,transparent 55%),linear-gradient(145deg,#29131d,#101321 75%);box-shadow:0 0 22px #ff294522}
 #stage .project.is-removed:before{background:linear-gradient(#ff6577,#c9002e)!important}
 #stage .project.is-removed h3,#stage .project.is-removed .repo{text-decoration:line-through;text-decoration-color:#ff5268;text-decoration-thickness:2px;color:#ff8794!important}
@@ -563,23 +565,34 @@ function playProgressSound(){
 
 function pctValue(value){if(value===null||value===undefined||value===''||value==='unknown')return null;const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(100,n*100)):null}
 function scoreBuild(p){
+ // PortWatch VI scoring.js — exact 0–100 model.
+ const clamp01=v=>Number.isFinite(+v)?Math.min(1,Math.max(0,+v)):0;
  const g=p.groundwork||{},t=p.gta||{};
- const groundwork=((Number(g.loader)||0)*.20+(Number(g.shaders)||0)*.28+(Number(g.graphics)||0)*.32+(Number(g.proven)||0)*.20)*10;
- const stages=[['loads',10],['boots',20],['menu',30],['world',40],['playable',50]];
- let stage=0;for(const [key,value] of stages){const n=Math.max(0,Math.min(1,Number(t[key])||0));stage=Math.max(stage,value*n);}
- if(stage>=50){
-  const story=Number(t.story)||0,render=Number(t.render)||0,fps=Math.max(0,Math.min(1,(Number(t.fps)||0)/30));
-  const stability=typeof t.stability==='number'?t.stability:0;
-  return Math.max(0,Math.min(100,50+story*35+render*25+fps*20+stability*20));
+ const weights={loader:.20,shaders:.28,graphics:.32,proven:.20};
+ const groundwork=Object.entries(weights).reduce((sum,[key,weight])=>sum+weight*clamp01(g[key]),0);
+ const ticks={loads:10,boots:20,menu:30,world:40,playable:50};
+ let score=10*groundwork,previous=score,reached='groundwork';
+ for(const key of ['loads','boots','menu','world','playable']){
+  const value=t[key]===true?1:t[key]===false||t[key]==null?0:clamp01(t[key]);
+  if(value>=1){score=ticks[key];previous=score;reached=key;continue;}
+  if(value>0)score=Math.max(score,previous+value*(ticks[key]-previous));
+  break;
  }
- return Math.max(0,Math.min(50,Math.max(groundwork,stage)));
+ if(reached==='playable'){
+  const stabilityValues={unknown:0,constant:0,often:.25,sometimes:.55,rarely:.8,stable:1};
+  const stability=typeof t.stability==='number'?clamp01(t.stability):(stabilityValues[t.stability]??0);
+  const quality=.35*clamp01(t.story)+.25*clamp01(t.render)+.20*clamp01((+t.fps||0)/30)+.20*stability;
+  score=50+quality*50;
+ }
+ if(Number.isFinite(p.manualScore))score=Math.min(100,Math.max(0,p.manualScore));
+ return Math.round(Math.min(100,Math.max(0,score))*10)/10;
 }
 function metricMarkup(label,value,accent){
  const known=value!==null&&value!==undefined&&Number.isFinite(Number(value)),v=known?Math.max(0,Math.min(100,Number(value))):0;
  return '<div class="metric '+(known?'':'na')+'"><div class="metric-top"><span>'+esc(label)+'</span><b>'+(known?v.toFixed(0)+'%':'N/A')+'</b></div><div class="metric-track"><i style="width:'+v+'%;--metric-color:'+accent+'"></i></div></div>';
 }
 function projectCard(p,i){
- const score=Number.isFinite(Number(p.verifiedProgress))?Number(p.verifiedProgress):scoreBuild(p),g=p.groundwork||{},t=p.gta||{},gpu=Array.isArray(p.gpu)?p.gpu:[];
+ const score=scoreBuild(p),g=p.groundwork||{},t=p.gta||{},gpu=Array.isArray(p.gpu)?p.gpu:[];
  const vendor=gpu.map(x=>String(x).toUpperCase());
  const tone=vendor.includes('AMD')&&vendor.includes('NVIDIA')?'multi':vendor.includes('AMD')?'amd':vendor.includes('NVIDIA')?'nvidia':vendor.includes('INTEL')?'intel':'unknown';
  const gpuLabel=gpu.length?gpu.join(' + '):'GPU NOT SPECIFIED';
@@ -598,7 +611,7 @@ function projectCard(p,i){
  '<div class="build-glow"></div><div class="p-head"><span class="rank">'+(i===0?'★ RACE LEADER':'#'+(i+1)+' TRACKED BUILD')+'</span><span class="tag">'+(p.nuked?'REPOSITORIO ELIMINADO':status)+'</span></div>'+
  '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>TOTAL PROGRESS</small></div></div>'+
  '<div class="priority-stats"><div class="gpu-focus"><span>GPU / HARDWARE</span><strong class="'+gpuClass+'">'+esc(gpuLabel)+'</strong></div><div class="fps-focus"><span>REPORTED FPS</span><strong>'+(fpsKnown?fps.toFixed(0):'NOT REPORTED')+'</strong></div></div>'+
- '<div class="card-progress"><div><span>OVERALL PROGRESS</span><b>'+scoreText+'</b></div><i><em style="width:'+scoreWidth+'%"></em></i></div>'+
+
  '<div class="card-metrics">'+metricHtml+'</div>'+
  '<div class="card-footer"><span>'+esc(p.approach||'APPROACH NOT SPECIFIED')+'</span><span>'+esc(p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'EVIDENCE UNDER REVIEW')+'</span></div></article>';
 }
