@@ -204,6 +204,46 @@ h1 span{color:var(--pink)}
 @keyframes newsIn{from{opacity:0;transform:translateY(7px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 #events .activity-item{padding:7px 0}#events .activity-item p{font-size:10px}#events .activity-head b{font-size:11px}
 
+
+/* High-energy build cards and live telemetry */
+.build-page-label{height:18px;margin:-7px 0 7px;text-align:right;font-size:9px;letter-spacing:1.6px;color:#8da5c8;font-weight:900}
+.cards{gap:13px}
+.project{height:318px;padding:13px 15px;border-radius:17px;isolation:isolate;box-shadow:0 12px 35px #0006;transition:transform .4s,border-color .4s,filter .4s}
+.project:before{width:5px!important;z-index:2}
+.project:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0d 48%,transparent 68%);transform:translateX(-130%);animation:cardSweep 7s ease-in-out infinite}
+@keyframes cardSweep{0%,55%{transform:translateX(-130%)}90%,100%{transform:translateX(130%)}}
+.build-amd{--build-a:#ff6b52;--build-b:#a82d49;background:radial-gradient(ellipse at 100% 0%,#b83a4b55,transparent 48%),linear-gradient(145deg,#291a2b,#101321 75%);border-color:#ff6b5266}
+.build-amd:before{background:linear-gradient(#ff936d,#ff315d)!important}
+.build-nvidia{--build-a:#a4f26b;--build-b:#269c70;background:radial-gradient(ellipse at 100% 0%,#5ba83b55,transparent 48%),linear-gradient(145deg,#172b25,#101321 75%);border-color:#8bdb6466}
+.build-nvidia:before{background:linear-gradient(#c2ff83,#4cc987)!important}
+.build-intel{--build-a:#69c9ff;--build-b:#5365df;background:radial-gradient(ellipse at 100% 0%,#327cc455,transparent 48%),linear-gradient(145deg,#18263b,#101321 75%);border-color:#69c9ff66}
+.build-intel:before{background:linear-gradient(#8ae2ff,#5268ff)!important}
+.build-multi{--build-a:#e2a4ff;--build-b:#7d68ff;background:radial-gradient(ellipse at 100% 0%,#9861c955,transparent 48%),linear-gradient(145deg,#281d3a,#101321 75%);border-color:#b58aff66}
+.build-multi:before{background:linear-gradient(#e2a4ff,#7665ff)!important}
+.build-unknown{--build-a:#ffd36b;--build-b:#e17c45;background:radial-gradient(ellipse at 100% 0%,#b9813d44,transparent 48%),linear-gradient(145deg,#29251e,#101321 75%);border-color:#ffd36b55}
+.build-unknown:before{background:linear-gradient(#ffe49b,#e18b4c)!important}
+.build-glow{position:absolute;right:-55px;top:-75px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--build-a,#36e6d0)22,transparent 70%);opacity:.2;filter:blur(8px);z-index:-1;animation:glowBreathe 5s ease-in-out infinite}
+@keyframes glowBreathe{50%{transform:scale(1.3);opacity:.36}}
+.build-title-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:3px}
+.build-title-row h3{font-size:23px;margin:6px 0 2px;letter-spacing:-.4px}
+.build-score{width:61px;height:61px;flex:0 0 61px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--score-color);box-shadow:0 0 17px color-mix(in srgb,var(--score-color) 30%,transparent),inset 0 0 14px color-mix(in srgb,var(--score-color) 15%,transparent);background:#080d18a8}
+.build-score strong{font-size:15px;color:var(--score-color);line-height:1}.build-score small{font-size:7px;letter-spacing:1px;margin-top:4px;color:#c5d0e7}
+.p-hardware{gap:5px;margin-top:4px;min-height:17px}.p-chip{padding:3px 6px;font-size:8px}
+.p-tech{font-size:8px;line-height:1.3;margin-top:5px;max-height:23px}
+.build-statline{display:grid;grid-template-columns:70px 1fr 86px;gap:7px;margin-top:6px;padding:5px 7px;border-radius:8px;background:#0509148c;border:1px solid #ffffff13}
+.build-statline>div{display:flex;flex-direction:column;min-width:0}.build-statline strong{font-size:19px;color:var(--build-a);line-height:1}.build-statline b{font-size:9px;color:#eaf0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.build-statline span{font-size:7px;letter-spacing:.7px;color:#8b9bb9;margin-top:3px}
+.project .progress-label{margin-top:7px;font-size:9px}.project .bar{height:8px;margin-top:5px}
+.project .bar i{background:linear-gradient(90deg,var(--build-b),var(--build-a),#ffffff);box-shadow:0 0 12px var(--build-a)}
+.p-metrics{gap:7px;margin-top:7px}.metric-group{padding-top:4px}.metric-heading{font-size:7px;letter-spacing:.8px;margin-bottom:3px}
+.metric-grid{gap:4px 7px}.metric-top{font-size:7px}.metric-top b{font-size:7px}
+.metric-track{height:4px;background:#ffffff1a}.metric-track i{background:linear-gradient(90deg,var(--metric-color),#ffffff)!important;box-shadow:0 0 7px var(--metric-color)}
+.build-milestones{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:7px;padding:5px 7px;background:#ffffff0a;border-radius:7px}
+.build-milestones span{font-size:7px;letter-spacing:.7px;color:#8e9db9;white-space:nowrap}.build-milestones b{font-size:7px;color:#dce7ff;text-align:right}
+.build-notes{font-size:8px;line-height:1.25;color:#aab8d1;margin-top:6px;max-height:30px;overflow:hidden}
+.build-notes b{color:var(--build-a);letter-spacing:.7px}.build-notes em{color:#ffcb8c;font-style:normal}
+.project.leader{border-color:var(--build-a);box-shadow:0 0 22px color-mix(in srgb,var(--build-a) 22%,transparent),0 12px 35px #0006}
+.project.leader:before{background:linear-gradient(var(--build-a),#fff)!important}
+
 </style>
 </head>
 <body>
@@ -223,6 +263,7 @@ h1 span{color:var(--pink)}
   <main class="content">
     <section class="race">
       <div class="section-title"><h2>🏆 PROJECT LEADERBOARD</h2><small>RANKED BY VERIFIED MILESTONES</small></div>
+      <div class="build-page-label" id="buildPageLabel">SYNCING BUILD INTELLIGENCE</div>
       <div class="cards" id="projects">
         <div class="project"><div class="empty">Loading tracked projects…</div></div>
       </div>
@@ -407,30 +448,69 @@ function playProgressSound(){
  }catch(_){}
 }
 
-function pctValue(value){if(value===null||value===undefined||value==='')return null;const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(100,n*100)):null}
-function metricMarkup(label,value){const known=value!==null&&value!==undefined&&Number.isFinite(Number(value));const v=known?Math.max(0,Math.min(100,Number(value))):0;return '<div class="metric '+(known?'':'na')+'"><div class="metric-top"><span>'+esc(label)+'</span><b>'+(known?v.toFixed(0)+'%':'N/A')+'</b></div><div class="metric-track"><i style="width:'+v+'%"></i></div></div>'}
-function projectCard(p,i){
- const score=Math.max(0,Math.min(100,Number(p.verifiedProgress)||0)),g=p.groundwork||{},t=p.gta||{},gpu=Array.isArray(p.gpu)?p.gpu:[];
- const gpuChips=gpu.length?gpu.map(v=>'<span class="p-chip '+(String(v).toLowerCase()==='amd'?'gpu-amd':String(v).toLowerCase()==='nvidia'?'gpu-nvidia':String(v).toLowerCase()==='intel'?'gpu-intel':'')+'">'+esc(v)+'</span>').join(''):'<span class="p-chip">GPU: NOT SPECIFIED</span>';
- const fps=Number(t.fps??p.fps),playable=Number(t.playable)>0,performance=Number.isFinite(fps)&&fps>0?Math.min(100,fps/30*100):null;
- const story=playable?pctValue(t.story):null,rendering=playable?pctValue(t.render):null,stability=playable&&Number.isFinite(Number(t.stability))?pctValue(t.stability):null;
- const status=p.verification==='portwatch'||p.verification==='confirmed'?'PORTWATCH VERIFIED':p.verification==='reported'||p.verification==='self-reported'?'SELF-REPORTED':'UNDER REVIEW';
- const milestones=[['EXE',t.loads],['BOOT',t.boots],['MENU',t.menu],['WORLD',t.world],['PLAYABLE',t.playable]];
- const milestoneText=milestones.map(([label,val])=>label+': '+(Number(val)>=1?'✓':Number(val)===0.5?'½':'—')).join(' · ');
- return '<article class="project '+(i===0?'leader':'')+'"><div class="p-head"><span class="rank">'+(i===0?'★ CURRENT LEADER':'#'+(i+1)+' IN THE RACE')+'</span><span class="tag">'+status+'</span></div>'+
- '<h3>'+esc(p.name||p.repo||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'Private / no public repository')+'</div><div class="p-hardware">'+gpuChips+'</div>'+
- '<div class="p-tech">'+esc(p.approach||'Approach not specified')+' · '+esc(p.target||'Target not specified')+' · Graphics API: NOT SPECIFIED</div>'+
- '<div class="stage">'+esc(p.stage||'Technical stage under review')+(Number.isFinite(fps)&&fps>0?' · '+fps+' FPS reported':'')+'</div>'+
- '<div class="progress-label"><span>OVERALL VERIFIED PROGRESS</span><b>'+score.toFixed(1)+'%</b></div><div class="bar"><i style="width:'+score+'%"></i></div>'+
- '<div class="p-metrics"><div class="metric-group"><div class="metric-heading">GROUNDWORK</div><div class="metric-grid">'+
- metricMarkup('Loader',pctValue(g.loader))+metricMarkup('Shaders',pctValue(g.shaders))+metricMarkup('Graphics layer',pctValue(g.graphics))+metricMarkup('Proven elsewhere',pctValue(g.proven))+
- '</div></div><div class="metric-group"><div class="metric-heading">IN-GAME QUALITY</div><div class="metric-grid">'+
- metricMarkup('Story',story)+metricMarkup('Rendering',rendering)+metricMarkup('Performance',performance)+metricMarkup('Stability',stability)+
- '</div></div></div><div class="p-tech">'+milestoneText+'</div><div class="evidence">'+esc(p.evidenceSummary||p.summary||'No additional evidence summary is available.')+'</div></article>';
+
+function pctValue(value){if(value===null||value===undefined||value===''||value==='unknown')return null;const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(100,n*100)):null}
+function scoreBuild(p){
+ const g=p.groundwork||{},t=p.gta||{};
+ const groundwork=((Number(g.loader)||0)*.20+(Number(g.shaders)||0)*.28+(Number(g.graphics)||0)*.32+(Number(g.proven)||0)*.20)*10;
+ const stages=[['loads',10],['boots',20],['menu',30],['world',40],['playable',50]];
+ let stage=0;for(const [key,value] of stages){const n=Math.max(0,Math.min(1,Number(t[key])||0));stage=Math.max(stage,value*n);}
+ if(stage>=50){
+  const story=Number(t.story)||0,render=Number(t.render)||0,fps=Math.max(0,Math.min(1,(Number(t.fps)||0)/30));
+  const stability=typeof t.stability==='number'?t.stability:0;
+  return Math.max(0,Math.min(100,50+story*35+render*25+fps*20+stability*20));
+ }
+ return Math.max(0,Math.min(50,groundwork+stage));
 }
+function metricMarkup(label,value,accent){
+ const known=value!==null&&value!==undefined&&Number.isFinite(Number(value)),v=known?Math.max(0,Math.min(100,Number(value))):0;
+ return '<div class="metric '+(known?'':'na')+'"><div class="metric-top"><span>'+esc(label)+'</span><b>'+(known?v.toFixed(0)+'%':'N/A')+'</b></div><div class="metric-track"><i style="width:'+v+'%;--metric-color:'+accent+'"></i></div></div>';
+}
+function projectCard(p,i){
+ const score=Number.isFinite(Number(p.verifiedProgress))?Number(p.verifiedProgress):scoreBuild(p),g=p.groundwork||{},t=p.gta||{},gpu=Array.isArray(p.gpu)?p.gpu:[];
+ const vendor=gpu.map(x=>String(x).toUpperCase());
+ const tone=vendor.includes('AMD')&&vendor.includes('NVIDIA')?'multi':vendor.includes('AMD')?'amd':vendor.includes('NVIDIA')?'nvidia':vendor.includes('INTEL')?'intel':'unknown';
+ const gpuChips=gpu.length?gpu.map(v=>'<span class="p-chip '+(String(v).toLowerCase()==='amd'?'gpu-amd':String(v).toLowerCase()==='nvidia'?'gpu-nvidia':String(v).toLowerCase()==='intel'?'gpu-intel':'')+'">'+esc(v)+'</span>').join(''):'<span class="p-chip">GPU TARGET: NOT SPECIFIED</span>';
+ const fps=Number(t.fps),performance=Number.isFinite(fps)&&fps>0?Math.min(100,fps/30*100):null;
+ const playable=Number(t.playable)>0;
+ const story=playable?pctValue(t.story):null,rendering=playable?pctValue(t.render):null;
+ const stability=playable&&typeof t.stability==='number'?pctValue(t.stability):null;
+ const status=p.nuked?'REPOSITORY REMOVED':p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'UNDER REVIEW';
+ const milestones=[['EXE',t.loads],['BOOT',t.boots],['MENU',t.menu],['WORLD',t.world],['PLAYABLE',t.playable]];
+ const milestoneText=milestones.map(([label,val])=>label+': '+(Number(val)>=1?'✓':Number(val)===0.5?'½':'—')).join('  /  ');
+ const platform=(p.highlights||[]).find(x=>/platform:|tested on|runs on|gpu:/i.test(x))||'Hardware model: not specified';
+ const repoLabel=p.repo||'Private build / no public repository';
+ const summary=p.summary||'No technical summary supplied.';
+ const blocker=Array.isArray(p.blockers)&&p.blockers.length?p.blockers[0]:'No current blocker listed.';
+ const scoreColor=score>=70?'#63f2bd':score>=40?'#ffc86b':'#68caff';
+ return '<article class="project build-'+tone+' '+(i===0?'leader':'')+'">'+
+ '<div class="build-glow"></div><div class="p-head"><span class="rank">'+(i===0?'★ TOP TRACKED BUILD':'#'+(i+1)+' TRACKED BUILD')+'</span><span class="tag">'+status+'</span></div>'+
+ '<div class="build-title-row"><div><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(repoLabel)+'</div></div><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+score.toFixed(1)+'%</strong><small>OVERALL</small></div></div>'+
+ '<div class="p-hardware">'+gpuChips+'<span class="p-chip">'+esc(p.approach||'APPROACH N/A')+'</span></div>'+
+ '<div class="p-tech">'+esc(platform)+'<br>Graphics API: <b>Not specified by tracker</b></div>'+
+ '<div class="build-statline"><div class="build-fps"><strong>'+(Number.isFinite(fps)&&fps>0?fps.toFixed(0):'—')+'</strong><span>REPORTED FPS</span></div><div class="build-target"><b>'+esc(p.target||'Target not specified')+'</b><span>BUILD TARGET</span></div><div class="build-date"><b>'+esc(p.assessedAt||'—')+'</b><span>LAST ASSESSMENT</span></div></div>'+
+ '<div class="progress-label"><span>OVERALL BUILD PROGRESS</span><b>'+score.toFixed(1)+'%</b></div><div class="bar"><i style="width:'+score+'%;--bar-color:'+scoreColor+'"></i></div>'+
+ '<div class="p-metrics"><div class="metric-group"><div class="metric-heading">GROUNDWORK / COMPATIBILITY</div><div class="metric-grid">'+
+ metricMarkup('Loader',pctValue(g.loader),'#68caff')+metricMarkup('Shaders',pctValue(g.shaders),'#a78bfa')+metricMarkup('Graphics layer',pctValue(g.graphics),'#ff75b5')+metricMarkup('Proven elsewhere',pctValue(g.proven),'#63f2bd')+
+ '</div></div><div class="metric-group"><div class="metric-heading">IN-GAME QUALITY</div><div class="metric-grid">'+
+ metricMarkup('Story',story,'#63f2bd')+metricMarkup('Rendering',rendering,'#ff75b5')+metricMarkup('Performance',performance,'#68caff')+metricMarkup('Stability',stability,'#ffc86b')+
+ '</div></div></div>'+
+ '<div class="build-milestones"><span>TECHNICAL MILESTONES</span><b>'+milestoneText+'</b></div>'+
+ '<div class="build-notes"><b>BUILD INTEL</b> '+esc(summary)+'<br><em>Current limitation: '+esc(blocker)+'</em></div></article>';
+}
+let buildPage=0,buildRotation=null,buildList=[];
+function renderBuildPage(){
+ if(!buildList.length)return;
+ const count=Math.min(4,buildList.length),start=(buildPage*count)%buildList.length;
+ const page=[];for(let i=0;i<count;i++)page.push(buildList[(start+i)%buildList.length]);
+ $('#projects').innerHTML=page.map((p,i)=>projectCard(p,start+i)).join('');
+ $('#buildPageLabel').textContent='BUILDS '+(start+1)+'–'+(start+count)+' / '+buildList.length+' · AUTO ROTATION';
+}
+
 let newsItems=[],newsIndex=0,newsRotation=null;
 function updateNewsTicker(state,projects){
  const items=[],add=(kind,title,body,source)=>items.push({kind,title,body,source}),events=Array.isArray(state.events)?state.events:[];
+ (state.portwatchNews||[]).slice(0,12).forEach(n=>add(String(n.category||'PORTWATCH NEWS').toUpperCase(),n.title||'Project update',n.dek||((n.body||[])[0])||'New PortWatch report.', 'PORTWATCH · '+(n.date||'LATEST REPORT')));
  const latest=events[0];
  if(latest)add('GITHUB ACTIVITY',(latest.repo||'GitHub')+' · '+(latest.title||'Repository update'),latest.description||latest.detail||'A new public repository event has been detected.',latest.createdAt?'GITHUB · '+ago(latest.createdAt):'GITHUB');
  const leader=projects[0];
@@ -458,7 +538,7 @@ function render(s){
  const progressChanges=detectProjectProgress(sourceProjects);
  const ps=[...sourceProjects].sort((a,b)=>(b.verifiedProgress||0)-(a.verifiedProgress||0));
  updateNewsTicker(s,ps);
- $('#projects').innerHTML=ps.length?ps.slice(0,4).map((p,i)=>projectCard(p,i)):'<div class="project"><div class="empty">No project data available. Reconnecting to GitHub and PortWatch…</div></div>';
+ buildList=ps;renderBuildPage();
 
  if(progressChanges.length){
   const biggest=progressChanges.sort((a,b)=>(b.to-b.from)-(a.to-a.from))[0];
@@ -545,20 +625,18 @@ function updateActivityTimes(){
 }
 async function enrichPortWatch(state){
  try{
-  if(!portWatchCache||Date.now()-portWatchCacheAt>180000){
+  if(!portWatchCache||Date.now()-portWatchCacheAt>120000){
    const response=await fetch(PORTWATCH_RAW_URL,{cache:'no-store'});
    if(!response.ok)throw new Error('PortWatch HTTP '+response.status);
    const raw=await response.json();
    if(Array.isArray(raw.efforts)){portWatchCache=raw;portWatchCacheAt=Date.now();}
   }
-  if(!portWatchCache)return state;
-  const efforts=portWatchCache.efforts||[];
-  state.projects=(state.projects||[]).map(p=>{
-   const match=efforts.find(e=>(p.repo&&e.repo&&String(p.repo).toLowerCase()===String(e.repo).toLowerCase())||(p.id&&e.id&&String(p.id).toLowerCase()===String(e.id).toLowerCase()));
-   if(!match)return p;
-   return {...match,...p,groundwork:match.groundwork||p.groundwork,gta:match.gta||p.gta,gpu:p.gpu||match.gpu,approach:p.approach||match.approach,target:p.target||match.target,summary:p.summary||match.summary,highlights:p.highlights||match.highlights,blockers:p.blockers||match.blockers,stats:p.stats||match.stats,assessedAt:p.assessedAt||match.assessedAt};
-  });
-  state.portwatch=state.portwatch||{updated:portWatchCache.updated};
+  if(portWatchCache){
+   state.portwatchNews=Array.isArray(portWatchCache.news)?portWatchCache.news:[];
+   state.portwatchUpdated=portWatchCache.updated||null;
+   const efforts=(portWatchCache.efforts||[]).filter(p=>p.tier==='tracked');
+   state.projects=efforts.map(p=>({...p,verifiedProgress:scoreBuild(p),evidenceSummary:p.summary||p.evidence||''}));
+  }
  }catch(error){console.warn('PortWatch detail feed temporarily unavailable:',error)}
  return state;
 }
@@ -767,7 +845,8 @@ document.addEventListener("pointerdown",startMusicOnInteraction,true);
 document.addEventListener("keydown",startMusicOnInteraction,true);
 
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB'),1000);
-newsRotation=setInterval(rotateNewsItem,10000);
+newsRotation=setInterval(rotateNewsItem,9000);
+buildRotation=setInterval(()=>{if(buildList.length>4){buildPage=(buildPage+1)%Math.ceil(buildList.length/4);renderBuildPage()}},15000);
 poll();setInterval(poll,60000);setInterval(updateActivityTimes,30000);pollChat();
 </script>
 </body></html>
