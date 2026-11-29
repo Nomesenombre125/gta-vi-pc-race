@@ -347,6 +347,83 @@ h1 span{color:var(--pink)}
 #stage .project.is-removed h3,#stage .project.is-removed .repo{text-decoration:line-through;text-decoration-color:#ff5268;text-decoration-thickness:2px;color:#ff8794!important}
 #stage .project.is-removed .tag{background:#a9002833;border:1px solid #ff5268;color:#ff6577;font-weight:1000}
 
+
+/* NEON BROADCAST REFRESH — visual-only polish, preserves all live data and logic */
+#stage{background:
+ radial-gradient(ellipse at 9% 22%,#64235a38 0,transparent 34%),
+ radial-gradient(ellipse at 91% 18%,#176a8a35 0,transparent 32%),
+ radial-gradient(ellipse at 52% 105%,#234b7a30 0,transparent 42%),
+ linear-gradient(135deg,#070914 0%,#0b1020 48%,#080914 100%)}
+#stage:after{background:
+ linear-gradient(rgba(103,173,255,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(103,173,255,.035) 1px,transparent 1px),
+ radial-gradient(circle at 8% 50%,#5edfff0b,transparent 28%),
+ radial-gradient(circle at 93% 52%,#ff65b20b,transparent 25%);
+ background-size:48px 48px,48px 48px,auto,auto;opacity:.65}
+#stage .top{border-bottom:1px solid #6bcfff3b;position:relative}
+#stage .top:after{content:"";position:absolute;left:0;bottom:-1px;width:34%;height:2px;background:linear-gradient(90deg,var(--cyan),#8d70ff,transparent);box-shadow:0 0 15px #36e6d088}
+#stage .brand{font-size:30px;letter-spacing:2px;text-shadow:0 0 22px #65cfff38}
+#stage .brand span{color:#ff66b1;text-shadow:0 0 18px #ff3b9d88}
+#stage .live{background:linear-gradient(100deg,#40172caa,#141a2ccc);border-color:#ff5b9c99;box-shadow:inset 0 0 16px #ff3b9d16,0 0 22px #ff3b9d16}
+#stage .hero{position:relative}
+#stage .hero:after{content:"VI";position:absolute;right:470px;top:7px;font-size:154px;line-height:1;font-weight:1000;letter-spacing:-13px;color:#7adfff08;text-shadow:0 0 55px #39cfff12;pointer-events:none}
+#stage .kicker{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid #36e6d044;border-radius:6px;background:#0d2430a8;box-shadow:0 0 22px #36e6d012}
+#stage h1{font-size:61px;letter-spacing:-2.2px;text-shadow:0 4px 35px #000b}
+#stage h1 span{background:linear-gradient(90deg,#ff7ab9,#ff3b9d 48%,#bd8cff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 17px #ff3b9d35)}
+#stage .subtitle{letter-spacing:.35px}
+#stage .hero-right{padding:15px 19px;border:1px solid #64dfff35;border-radius:12px;background:linear-gradient(135deg,#101d31d9,#151326d9);box-shadow:0 12px 30px #0005,inset 0 0 20px #5bdcff0a}
+#stage .hero-right b{color:#7ef4dc;text-shadow:0 0 15px #36e6d055}
+#stage .section-title{padding:0 2px 9px;border-bottom:1px solid #ffffff18}
+#stage .section-title h2{font-size:19px;letter-spacing:1.6px;text-shadow:0 0 16px #7ce6ee33}
+#stage .section-title small{padding:5px 9px;border:1px solid #ffffff1c;border-radius:5px;background:#0c1323;color:#8daed1;letter-spacing:1px}
+#stage .project{border-radius:16px;box-shadow:0 15px 34px #0009,inset 0 1px #ffffff22;transition:transform .35s ease,filter .35s ease,border-color .35s ease}
+#stage .project:before{width:7px!important;box-shadow:0 0 16px var(--build-a,#36e6d0)}
+#stage .project:after{background:
+ linear-gradient(115deg,transparent 12%,#ffffff0b 44%,transparent 60%),
+ repeating-linear-gradient(0deg,transparent 0 5px,#ffffff03 6px 7px)}
+#stage .build-title-row h3{font-size:25px;letter-spacing:-.7px;text-shadow:0 2px 12px #0009}
+#stage .build-score{width:72px;height:72px;flex-basis:72px;border-width:2px;background:radial-gradient(circle at 35% 25%,#ffffff18,#070d19ed 70%);box-shadow:0 0 22px color-mix(in srgb,var(--score-color) 38%,transparent),inset 0 0 18px color-mix(in srgb,var(--score-color) 20%,transparent)}
+#stage .build-score strong{font-size:19px}
+#stage .priority-stats>div{background:linear-gradient(135deg,#050914cc,#101a2acc);border-color:color-mix(in srgb,var(--build-a) 30%,#ffffff12);box-shadow:inset 0 1px #ffffff12,0 5px 15px #0003}
+#stage .priority-stats .fps-focus{position:relative;overflow:hidden}
+#stage .priority-stats .fps-focus:after{content:"";position:absolute;right:-20px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--build-a);opacity:.09;filter:blur(8px)}
+#stage .card-progress b{font-size:22px;text-shadow:0 0 15px color-mix(in srgb,var(--build-a) 45%,transparent)}
+#stage .card-progress>i{height:10px;background:#ffffff20;box-shadow:inset 0 1px 3px #0009}
+#stage .card-metrics{gap:9px 14px}
+#stage .big-metric{padding:5px 7px 6px;border:1px solid #ffffff10;border-radius:7px;background:#05091455}
+#stage .big-metric span{font-size:9px}
+#stage .big-metric b{font-size:15px;text-shadow:0 0 10px #ffffff22}
+#stage .big-metric>i{height:5px}
+#stage .card-footer{border-color:color-mix(in srgb,var(--build-a) 25%,#ffffff16)}
+#stage .build-page-label{letter-spacing:2px;text-transform:uppercase}
+#stage .right{gap:13px}
+#stage .goals,#stage #newsPanel,#stage .milestones,#stage .command-hint{border-radius:14px;box-shadow:0 12px 30px #0006,inset 0 1px #ffffff12}
+#stage .goals{background:linear-gradient(145deg,#17233bed,#21172fed);border-color:#8b7bca66;position:relative;overflow:hidden}
+#stage .goals:after{content:"";position:absolute;right:-35px;top:-55px;width:145px;height:145px;border-radius:50%;background:radial-gradient(circle,#b987ff30,transparent 70%);pointer-events:none}
+#stage .goals h3{font-size:16px;text-shadow:0 0 13px #b88aff55}
+#stage .goal{border:1px solid #ffffff10;transition:background .3s,border-color .3s}
+#stage .goal-top{font-size:12px}
+#stage .goal .bar{height:9px;box-shadow:inset 0 1px 3px #0008}
+#stage #newsPanel{min-height:112px;background:linear-gradient(125deg,#102a3b,#10182b 55%,#26172f);border-color:#4bcde477}
+#stage .news-label{color:#7df2e6}
+#stage #newsHeadline{font-size:15px;text-shadow:0 0 14px #65dfff22}
+#stage .milestones{background:linear-gradient(145deg,#151d32,#111322);border-color:#596a8a77}
+#stage .milestones h3{color:#d9e8ff;text-shadow:0 0 13px #70bfff33}
+#stage #events .activity-item{padding:8px 9px;border-top:1px solid #ffffff12;border-left:2px solid #45d9d077;margin-bottom:3px;background:linear-gradient(90deg,#ffffff08,transparent);border-radius:0 7px 7px 0}
+#stage #events .activity-kind{background:#102a35;border-color:#36e6d066}
+#stage #events .activity-repo{color:#ffd98b}
+#stage .command-hint{background:linear-gradient(110deg,#111b31,#1c1630);border-color:#a47bdf66}
+#stage .command-hint b{color:#d6a5ff}
+#stage .command-hint p{letter-spacing:.5px}
+#stage #activityRadar{height:42px;border-radius:9px;background:linear-gradient(90deg,#091b2bfa,#15152df2,#0b1c2bfa);border-color:#5bdfff55;box-shadow:0 0 25px #43cfff18,inset 0 1px #ffffff14}
+#stage #activityRadar .radar-label{color:#8cecff}
+#stage .bottom{border-color:#ffffff24}
+#stage #toast,#stage #commandToast{backdrop-filter:blur(16px);border-width:1px}
+#stage #commandToast{background:linear-gradient(125deg,#0d2635f5,#20152ff5);border-color:#70f0df;box-shadow:0 15px 50px #000c,0 0 30px #36e6d044}
+#stage #scene{backdrop-filter:blur(8px)}
+#stage .snowflake:nth-child(3n){text-shadow:0 0 12px #d8f6ff,0 0 22px #7bdfff}
+@media(prefers-reduced-motion:reduce){#stage:before,#stage:after,#stage .project:after{animation:none!important}}
+
 </style>
 </head>
 <body>
