@@ -460,7 +460,7 @@ function scoreBuild(p){
   const stability=typeof t.stability==='number'?t.stability:0;
   return Math.max(0,Math.min(100,50+story*35+render*25+fps*20+stability*20));
  }
- return Math.max(0,Math.min(50,groundwork+stage));
+ return Math.max(0,Math.min(50,Math.max(groundwork,stage)));
 }
 function metricMarkup(label,value,accent){
  const known=value!==null&&value!==undefined&&Number.isFinite(Number(value)),v=known?Math.max(0,Math.min(100,Number(value))):0;
