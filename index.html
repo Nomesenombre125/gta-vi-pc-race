@@ -781,16 +781,53 @@ function showCommandToast(user,command,message){
 }
 
 function formatCommandReply(command){
- const state=latestPublicState;if(!state)return 'Project data is still refreshing. Please try again shortly.';
- const projects=[...(state.projects||[])].sort((a,b)=>(Number(b.verifiedProgress)||0)-(Number(a.verifiedProgress)||0)),pct=p=>Math.max(0,Math.min(100,Number(p.verifiedProgress)||0)).toFixed(1);
- if(command==='!ayuda')return 'Available commands: !estado · !mejor · !porcentaje · !equipo';
- if(command==='!estado'){if(!projects.length)return 'No project data is available yet.';const leader=projects[0];return 'Race status: '+projects.length+' projects tracked. Current leader: '+(leader.name||leader.repo||'Unknown')+' ('+pct(leader)+'%).'}
- if(command==='!mejor'){if(!projects.length)return 'There is not enough data to identify a leader yet.';const leader=projects[0];return 'CURRENT LEADER: '+(leader.name||leader.repo||'Project')+' · '+pct(leader)+'% verified · '+(leader.stage||'stage not specified')+'.'}
- if(command==='!porcentaje'){if(!projects.length)return 'No verified progress percentages are available yet.';return projects.slice(0,3).map((p,i)=>(i+1)+'. '+(p.name||p.repo||'Project')+': '+pct(p)+'% · '+(p.stage||'stage not specified')).join(' | ')}
- if(command==='!equipo'){const repos=projects.map(p=>p.repo).filter(Boolean);if(!repos.length)return 'No public repositories are available at the moment.';return 'Tracked projects and repositories: '+repos.slice(0,4).join(' · ')+'. Check their GitHub pages for activity and collaboration details.'}
- return null;
+ const state=latestPublicState;
+ if(!state)return 'Project data is still refreshing. Please try again shortly.';
+ const projects=[...(state.projects||[])].sort((a,b)=>(Number(b.verifiedProgress)||0)-(Number(a.verifiedProgress)||0));
+ const pct=p=>(Math.max(0,Math.min(100,Number(p.verifiedProgress)||0))).toFixed(1);
+ const gpu=p=>Array.isArray(p.gpu)&&p.gpu.length?p.gpu.join(' / '):'GPU not specified';
+ const fps=p=>Number(p.gta&&p.gta.fps)>0?Number(p.gta.fps)+' FPS':'FPS not reported';
+ const phase=p=>{
+  const t=p.gta||{};
+  if(Number(t.playable)>=1)return 'Playable';
+  if(Number(t.world)>=1)return 'Open world';
+  if(Number(t.menu)>=1)return 'Main menu';
+  if(Number(t.boots)>=1)return 'Booting';
+  if(Number(t.loads)>=1)return 'Loading';
+  const g=p.groundwork||{};
+  const vals=[['Loader',g.loader],['Shaders',g.shaders],['Graphics',g.graphics],['Proven',g.proven]].filter(x=>Number(x[1])>0).sort((a,b)=>Number(b[1])-Number(a[1]));
+  return vals.length?'Groundwork · '+vals[0][0]:'No milestone verified';
+ };
+ const label=p=>p.name||p.id||p.repo||'Unnamed project';
+ const status=p=>p.nuked?'REPOSITORY REMOVED':p.repo?'Public repository':'Private / no public repository';
+ const summary=p=>String(p.summary||p.evidenceSummary||'').trim();
+ if(command==='!ayuda')return 'LIVE COMMANDS\n!status — race overview and project count\n!leader — leading build, PortWatch score and hardware\n!progress — top 3 builds and their progress\n!teams — tracked teams, repositories and availability';
+ if(command==='!estado'){
+  if(!projects.length)return 'No project data is available yet.';
+  const leader=projects[0],publicCount=projects.filter(p=>p.repo&&!p.nuked).length,removed=projects.filter(p=>p.nuked).length;
+  return 'RACE STATUS · '+projects.length+' tracked builds\nLeader: '+label(leader)+' · '+pct(leader)+'% PortWatch\nPublic repositories: '+publicCount+' · Removed: '+removed+'\nLeader phase: '+phase(leader)+' · '+gpu(leader)+' · '+fps(leader);
+ }
+ if(command==='!mejor'||command==='!leader'){
+  if(!projects.length)return 'There is not enough PortWatch data to identify a leader yet.';
+  const p=projects[0],g=p.gta||{};
+  const details=[label(p)+' · '+pct(p)+'% PORTWATCH',phase(p),gpu(p),fps(p)];
+  if(Number(g.story)>0)details.push('Story '+Math.round(Number(g.story)*100)+'%');
+  if(Number(g.render)>0)details.push('Rendering '+Math.round(Number(g.render)*100)+'%');
+  if(p.repo)details.push('Repo: '+p.repo);
+  if(p.nuked)details.push('REPOSITORY REMOVED');
+  if(summary(p))details.push(summary(p));
+  return '🏆 PORTWATCH LEADER\n'+details.join('\n');
+ }
+ if(command==='!porcentaje'||command==='!progress'){
+  if(!projects.length)return 'No verified PortWatch progress is available yet.';
+  return 'PORTWATCH PROGRESS · TOP 3\n'+projects.slice(0,3).map((p,i)=>(i+1)+'. '+label(p)+' — '+pct(p)+'%\n'+phase(p)+' · '+gpu(p)+' · '+fps(p)+(p.nuked?' · REPOSITORY REMOVED':'')).join('\n');
+ }
+ if(command==='!equipo'||command==='!teams'){
+  if(!projects.length)return 'No tracked teams are available at the moment.';
+  return 'TRACKED TEAMS · '+projects.length+' BUILDS\n'+projects.slice(0,5).map(p=>label(p)+'\n'+(p.repo||'No public repository')+' · '+gpu(p)+' · '+status(p)).join('\n');
+ }
+ return 'Command not recognised. Type !help to see the available commands.';
 }
-
 function handleCommand(user,command){
  const match=String(command||'').trim().match(/^!(help|status|leader|progress|teams|ayuda|estado|mejor|porcentaje|equipo)(?:\s|$)/i);
  if(!match)return;
