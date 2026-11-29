@@ -729,6 +729,17 @@ h1 span{color:var(--pink)}
 #stage #projects.standings-mode .standing-row strong{font-size:clamp(17px,1.5vw,25px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #stage #projects.standings-mode .standing-row>b{font-size:clamp(22px,1.9vw,32px)!important}
 
+
+/* COMMUNITY FOOTAGE EMBED: clear provenance and fit */
+#stage .gameplay-board{min-width:0!important;min-height:0!important;overflow:hidden!important;gap:8px!important}
+#stage .gameplay-head{gap:4px!important;min-width:0!important}
+#stage .gameplay-head span{font-size:clamp(10px,.8vw,14px)!important;line-height:1.2!important;letter-spacing:1px!important;overflow-wrap:anywhere!important}
+#stage .gameplay-head b{font-size:clamp(12px,1vw,18px)!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+#stage .gameplay-screen{min-width:0!important;min-height:0!important;position:relative!important}
+#stage .gameplay-screen iframe.community-clip{display:block!important;width:100%!important;height:100%!important;min-height:0!important;border:0!important;background:#080b14!important}
+#stage .gameplay-caption{font-size:clamp(8px,.65vw,11px)!important;line-height:1.3!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#stage .gameplay-caption a{color:#71e8ff!important;font-weight:1000!important;text-decoration:underline!important}
+
 </style>
 </head>
 <body>
@@ -1011,12 +1022,18 @@ function renderStandingsView(){
  const leader=top[0];
  const video=leader?videoEmbedFor(leader):'';
  const rows=top.map((p,i)=>'<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>').join('');
- const videoPanel=video?'<iframe src="'+video+'" title="Verified gameplay footage for '+esc(leader.name||leader.id||'leading build')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':'<div class="gameplay-placeholder"><span>❄ LIVE GAMEPLAY FEED</span><strong>'+esc(leader?leader.name||leader.id||'LEADING BUILD':'WAITING FOR BUILDS')+'</strong><small>NO VERIFIED GAMEPLAY VIDEO LINK PROVIDED</small><i>GAMEPLAY APPEARS HERE WHEN A SOURCE IS AVAILABLE</i></div>';
+ const communityClip='https://platform.twitter.com/embed/Tweet.html?id=2125875635394339269&theme=dark&dnt=true';
+ const videoPanel=video
+  ?'<iframe src="'+video+'" title="Project-supplied gameplay footage for '+esc(leader.name||leader.id||'leading build')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
+  :'<iframe class="community-clip" src="'+communityClip+'" title="Community footage of a VIctory-based GTA VI PC build; source not independently verified" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+ const footageTitle=video?'PROJECT GAMEPLAY · '+esc(leader?leader.name||leader.id||'LEADING BUILD':'LEADING BUILD'):'COMMUNITY GAMEPLAY · VICTORY-BASED CLIP';
+ const footageCaption=video
+  ?'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION'
+  :'COMMUNITY CLIP · REPORTED 19–23 FPS ON THE COAST, ABOUT 12 FPS IN THE CITY · NOT INDEPENDENTLY VERIFIED · <a href="https://x.com/azoxrage/status/2125875635394339269" target="_blank" rel="noopener">SOURCE CLIP ↗</a>';
  $('#projects').classList.add('standings-mode');
- $('#projects').innerHTML='<div class="standings-board"><div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH VERIFIED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% PLAYABLE</div></div><div class="gameplay-board"><div class="gameplay-head"><span>🏁 LEADER GAMEPLAY</span><b>'+(leader?esc(leader.name||leader.id||'TOP BUILD'):'AWAITING DATA')+'</b></div><div class="gameplay-screen">'+videoPanel+'</div><div class="gameplay-caption">ONLY COMMUNITY-SUPPLIED VIDEO SOURCES · NO FOOTAGE IS FABRICATED</div></div>';
- $('#buildPageLabel').textContent='LIVE STANDINGS + LEADING BUILD GAMEPLAY · AUTO ROTATION';
+ $('#projects').innerHTML='<div class="standings-board"><div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH VERIFIED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% PLAYABLE</div></div><div class="gameplay-board"><div class="gameplay-head"><span>🏁 '+footageTitle+'</span><b>'+(video?(leader?esc(leader.name||leader.id||'TOP BUILD'):'AWAITING DATA'):'REFERENCE FOOTAGE · NOT THE CURRENT #1 BUILD')+'</b></div><div class="gameplay-screen">'+videoPanel+'</div><div class="gameplay-caption">'+footageCaption+'</div></div>';
+ $('#buildPageLabel').textContent='LIVE STANDINGS + COMMUNITY GAMEPLAY FOOTAGE · AUTO ROTATION';
 }
-
 function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
  const top=buildList.slice(0,4);
