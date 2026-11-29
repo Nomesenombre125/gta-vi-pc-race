@@ -576,6 +576,56 @@ h1 span{color:var(--pink)}
 #stage .snowflake:nth-child(4n){color:#fff;font-size:calc(var(--size) + 3px);text-shadow:0 0 9px #fff,0 0 18px #8bdcff}
 #stage .snowflake:nth-child(11n){color:#ffe7a8;text-shadow:0 0 9px #ffe7a8,0 0 17px #ffbd5c}
 
+
+/* BROADCAST READABILITY + TWO-SCENE ROTATION */
+#stage .build-title-row{display:flex!important;align-items:center!important;gap:12px!important;min-height:62px!important;margin-top:5px!important}
+#stage .build-score-stack{flex:0 0 174px!important;width:174px!important;min-width:174px!important;max-width:174px!important;display:flex!important;align-items:stretch!important;justify-content:center!important}
+#stage .build-score-stack .build-score{width:100%!important;height:48px!important;min-height:48px!important;flex:0 0 48px!important;border-radius:12px!important;display:flex!important;flex-direction:row!important;gap:9px!important;justify-content:center!important;align-items:center!important;padding:4px 10px!important;overflow:visible!important}
+#stage .build-score-stack .build-score strong{font-size:25px!important;max-width:none!important;letter-spacing:-.6px!important}
+#stage .build-score-stack .build-score small{font-size:9px!important;letter-spacing:1px!important;margin:0!important;white-space:normal!important;text-align:left!important;max-width:65px!important;line-height:1.15!important}
+#stage .build-status-row{display:flex!important;width:100%!important;min-height:30px!important;align-items:center!important;justify-content:flex-start!important;margin:3px 0 5px!important;position:relative!important;z-index:5!important}
+#stage .build-status-row .tag{display:inline-flex!important;position:static!important;inset:auto!important;transform:none!important;float:none!important;max-width:100%!important;width:auto!important;min-height:27px!important;padding:5px 12px!important;align-items:center!important;justify-content:center!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:12px!important;line-height:1.1!important;letter-spacing:.7px!important;font-weight:1000!important;border-radius:7px!important}
+#stage .build-status-row .removed-status{color:#fff!important;background:linear-gradient(90deg,#c20d36,#72152e)!important;border:1px solid #ff7388!important;box-shadow:0 0 18px #ff315c88,inset 0 0 12px #ff9aab33!important;text-shadow:0 0 9px #ffb4c2!important}
+#stage .project.is-removed .build-status-row{padding:3px 0 5px}
+#stage .project.is-removed .build-status-row .tag{animation:removedPulse 1.8s ease-in-out infinite alternate}
+@keyframes removedPulse{to{box-shadow:0 0 25px #ff315cbb,inset 0 0 14px #ff9aab55;filter:brightness(1.2)}}
+#stage #commandToast{width:900px!important;max-width:900px!important;min-height:100px!important;padding:22px 28px!important;align-items:center!important;right:48px!important;bottom:92px!important}
+#stage #commandToast .command-avatar{width:58px!important;height:58px!important;flex-basis:58px!important;font-size:25px!important}
+#stage #commandToast .command-user{font-size:16px!important;letter-spacing:1.4px!important}
+#stage #commandToast .command-message{font-size:25px!important;line-height:1.35!important;white-space:pre-line!important;overflow-wrap:anywhere!important;margin-top:8px!important}
+#stage #commandToast .command-label{font-size:13px!important}
+#stage #snowLayer:before,#stage #snowLayer:after{content:"";position:absolute;top:-8%;bottom:-8%;width:18%;pointer-events:none;opacity:.8;filter:blur(.2px);background-image:radial-gradient(circle,#fff 0 2px,transparent 3px),radial-gradient(circle,#c9efff 0 3px,transparent 4px),radial-gradient(circle,#fff 0 1px,transparent 2px),radial-gradient(circle,#d8f4ff 0 2px,transparent 3px);background-size:39px 47px,61px 73px,27px 31px,83px 91px;animation:cornerSnow 8s linear infinite}
+#stage #snowLayer:before{left:0;mask-image:linear-gradient(90deg,#000,transparent)}
+#stage #snowLayer:after{right:0;mask-image:linear-gradient(270deg,#000,transparent);animation-delay:-4s}
+@keyframes cornerSnow{from{transform:translateY(-45px)}to{transform:translateY(75px)}}
+#stage #projects.standings-mode{display:grid!important;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;grid-template-rows:1fr!important;gap:16px!important;align-items:stretch!important}
+#stage .standings-board,#stage .gameplay-board{min-width:0;min-height:0;border:1px solid #49516d;border-radius:20px;background:linear-gradient(145deg,#17182b,#0b1020);box-shadow:0 14px 40px #0008,inset 0 1px #ffffff18;padding:22px;position:relative;overflow:hidden}
+#stage .standings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+#stage .standings-heading span{font-size:13px;font-weight:1000;letter-spacing:1.5px;color:var(--cyan)}
+#stage .standings-heading strong{font-size:34px;letter-spacing:1px}
+#stage .standings-heading small{font-size:12px;color:#c3c9df;font-weight:800}
+#stage .standing-row{height:112px;margin:12px 0;padding:13px 18px;border-radius:17px;background:#ffffff0b;display:grid;grid-template-columns:48px minmax(0,1fr) 150px;grid-template-rows:1fr 10px;align-items:center;gap:8px 12px;border:1px solid #ffffff0b;position:relative}
+#stage .standing-rank{font-size:38px;font-weight:1000;color:var(--row-color)}
+#stage .standing-row strong{font-size:26px;line-height:1.05;overflow-wrap:anywhere}
+#stage .standing-row>b{font-size:36px;text-align:right;color:var(--row-color);font-weight:1000}
+#stage .standing-row>i{grid-column:1/4;height:9px;border-radius:12px;background:#ffffff18;overflow:hidden}
+#stage .standing-row>i em{display:block;height:100%;border-radius:12px;background:var(--row-color);box-shadow:0 0 14px var(--row-color)}
+#stage .standing-1{--row-color:#ffd34f;border-color:#ffd34f55}#stage .standing-2{--row-color:#35e4d1}#stage .standing-3{--row-color:#72aaff}#stage .standing-4{--row-color:#5cf0a1}
+#stage .standings-foot{position:absolute;left:24px;right:24px;bottom:18px;color:#aab8d1;font-size:13px;font-weight:850;letter-spacing:.6px;border-top:1px solid #ffffff20;padding-top:12px}
+#stage .gameplay-board{display:flex;flex-direction:column;gap:14px}
+#stage .gameplay-head{display:flex;flex-direction:column;gap:7px}
+#stage .gameplay-head span{font-size:14px;color:var(--cyan);font-weight:1000;letter-spacing:2px}
+#stage .gameplay-head b{font-size:27px;line-height:1.05}
+#stage .gameplay-screen{flex:1;min-height:0;border-radius:15px;overflow:hidden;border:1px solid #70dfff66;background:radial-gradient(ellipse at 50% 25%,#25435e,#090d1a 72%);box-shadow:0 0 30px #43cfff18;display:grid;place-items:center}
+#stage .gameplay-screen iframe{width:100%;height:100%;border:0;min-height:0}
+#stage .gameplay-placeholder{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px;background:linear-gradient(145deg,#101a2b,#101020);position:relative;overflow:hidden}
+#stage .gameplay-placeholder:before{content:"❄      ✦       ❄       ✧       ❄";position:absolute;top:15px;left:0;right:0;color:#d9f4ff66;font-size:30px;letter-spacing:20px;animation:cornerSnow 5s linear infinite}
+#stage .gameplay-placeholder span{font-size:17px;color:var(--cyan);font-weight:1000;letter-spacing:2px}
+#stage .gameplay-placeholder strong{font-size:38px;line-height:1.1;color:#fff;text-shadow:0 0 20px #35dfff55}
+#stage .gameplay-placeholder small{font-size:14px;color:#ffd36b;font-weight:950}
+#stage .gameplay-placeholder i{font-style:normal;font-size:13px;color:#aebbd2}
+#stage .gameplay-caption{font-size:12px;color:#aebbd2;font-weight:800;letter-spacing:.7px}
+
 </style>
 </head>
 <body>
@@ -838,15 +888,34 @@ function projectCard(p,i){
  const metricHtml=metrics.length?metrics.map(([label,value])=>'<div class="big-metric"><div><span>'+esc(label)+'</span><b>'+value.toFixed(0)+'%</b></div><i><em style="width:'+Math.min(100,value)+'%"></em></i></div>').join(''):'<div class="no-metrics">NO NON-ZERO VERIFIED METRICS REPORTED</div>';
  return '<article class="project build-'+tone+' '+(i===0?'leader ':'')+(p.nuked?'is-removed':'')+'">'+
  '<div class="build-glow"></div><div class="p-head"><span class="rank">'+(i===0?'★ RACE LEADER':'#'+(i+1)+' TRACKED BUILD')+'</span></div>'+
- '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score-stack"><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>TOTAL PROGRESS</small></div><span class="tag">'+(p.nuked?'REPOSITORIO ELIMINADO':status)+'</span></div></div>'+
+ '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score-stack"><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>TOTAL PROGRESS</small></div></div></div>'+
+ '<div class="build-status-row"><span class="tag '+(p.nuked?'removed-status':'')+'">'+(p.nuked?'REPOSITORY REMOVED':status)+'</span></div>'+
  '<div class="priority-stats"><div class="gpu-focus"><span>GPU / HARDWARE</span><strong class="'+gpuClass+'">'+esc(gpuLabel)+'</strong></div><div class="fps-focus"><span>REPORTED FPS</span><strong>'+(fpsKnown?fps.toFixed(0):'NOT REPORTED')+'</strong></div></div>'+
 
  '<div class="card-metrics">'+metricHtml+'</div>'+
  '<div class="card-footer"><span>'+esc(p.approach||'APPROACH NOT SPECIFIED')+'</span><span>'+esc(p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'EVIDENCE UNDER REVIEW')+'</span></div></article>';
 }
-let buildPage=0,buildRotation=null,buildList=[];
+let buildPage=0,buildRotation=null,buildList=[],buildViewMode='cards';
+function videoEmbedFor(p){
+ const raw=String(p.gameplayUrl||p.videoUrl||p.youtube||p.video||p.demoUrl||'').trim();
+ if(!raw)return '';
+ const match=raw.match(/(?:youtu\\.be\\/|youtube\\.com\\/(?:watch\\?v=|embed\\/|shorts\\/))([A-Za-z0-9_-]{11})/);
+ return match?'https://www.youtube-nocookie.com/embed/'+match[1]+'?autoplay=0&mute=1&controls=1&rel=0':'';
+}
+function renderStandingsView(){
+ const top=buildList.slice(0,4);
+ const leader=top[0];
+ const video=leader?videoEmbedFor(leader):'';
+ const rows=top.map((p,i)=>'<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>').join('');
+ const videoPanel=video?'<iframe src="'+video+'" title="Verified gameplay footage for '+esc(leader.name||leader.id||'leading build')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':'<div class="gameplay-placeholder"><span>❄ LIVE GAMEPLAY FEED</span><strong>'+esc(leader?leader.name||leader.id||'LEADING BUILD':'WAITING FOR BUILDS')+'</strong><small>NO VERIFIED GAMEPLAY VIDEO LINK PROVIDED</small><i>GAMEPLAY APPEARS HERE WHEN A SOURCE IS AVAILABLE</i></div>';
+ $('#projects').classList.add('standings-mode');
+ $('#projects').innerHTML='<div class="standings-board"><div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH VERIFIED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% PLAYABLE</div></div><div class="gameplay-board"><div class="gameplay-head"><span>🏁 LEADER GAMEPLAY</span><b>'+(leader?esc(leader.name||leader.id||'TOP BUILD'):'AWAITING DATA')+'</b></div><div class="gameplay-screen">'+videoPanel+'</div><div class="gameplay-caption">ONLY COMMUNITY-SUPPLIED VIDEO SOURCES · NO FOOTAGE IS FABRICATED</div></div>';
+ $('#buildPageLabel').textContent='LIVE STANDINGS + LEADING BUILD GAMEPLAY · AUTO ROTATION';
+}
 function renderBuildPage(){
  if(!buildList.length)return;
+ if(buildViewMode==='standings'){renderStandingsView();return;}
+ $('#projects').classList.remove('standings-mode');
  const count=Math.min(4,buildList.length),start=(buildPage*count)%buildList.length;
  const page=[];for(let i=0;i<count;i++)page.push(buildList[(start+i)%buildList.length]);
  $('#projects').innerHTML=page.map((p,i)=>projectCard(p,start+i)).join('');
@@ -1006,7 +1075,7 @@ function showCommandToast(user,command,message){
  void toast.offsetWidth;
  toast.classList.add('show');
  clearTimeout(window.commandToastTimer);
- window.commandToastTimer=setTimeout(()=>toast.classList.remove('show'),9000);
+ window.commandToastTimer=setTimeout(()=>toast.classList.remove('show'),15000);
 }
 
 function formatCommandReply(command){
@@ -1229,7 +1298,7 @@ document.addEventListener("keydown",startMusicOnInteraction,true);
 
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB'),1000);
 newsRotation=setInterval(rotateNewsItem,9000);
-buildRotation=setInterval(()=>{if(buildList.length>4){buildPage=(buildPage+1)%Math.ceil(buildList.length/4);renderBuildPage()}},12000);
+buildRotation=setInterval(()=>{if(buildList.length){if(buildViewMode==='cards'&&buildList.length>4){buildPage=(buildPage+1)%Math.ceil(buildList.length/4);buildViewMode='standings'}else{buildViewMode=buildViewMode==='cards'?'standings':'cards'}renderBuildPage()}},15000);
 poll();setInterval(poll,60000);setInterval(updateActivityTimes,30000);pollChat();
 </script>
 </body></html>
