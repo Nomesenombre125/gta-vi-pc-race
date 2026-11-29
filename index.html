@@ -746,6 +746,14 @@ h1 span{color:var(--pink)}
 #stage .gameplay-screen .twitter-tweet{margin:0 auto!important;max-width:100%!important;min-width:0!important}
 #stage .gameplay-screen .twitter-tweet iframe{max-width:100%!important}
 
+
+/* Persistent scene containers: keep the YouTube iframe alive while rotating cards */
+#stage #projects.standings-mode{display:block!important;min-width:0;min-height:0}
+#stage #standingsScene{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);grid-template-rows:minmax(0,1fr);gap:16px;align-items:stretch;width:100%;height:100%;min-width:0;min-height:0}
+#stage #standingsScene>.standings-board,#stage #standingsScene>.gameplay-board{min-width:0;min-height:0}
+#stage #cardsScene{min-width:0;min-height:0}
+#stage #projects.standings-mode #cardsScene{display:none!important}
+#stage #projects:not(.standings-mode) #standingsScene{display:none!important}
 </style>
 </head>
 <body>
@@ -1026,24 +1034,30 @@ function videoEmbedFor(p){
 function renderStandingsView(){
  const top=buildList.slice(0,4);
  const leader=top[0];
- // Automatic YouTube footage may belong to the first ranked project with a repository,
- // not necessarily the PortWatch #1 project. Keep the ranking untouched and show the
- // searched project's clip independently, with its unverified status made explicit.
  const autoFootage=latestPublicState?.gameplay?.status==='found_unverified'&&latestPublicState.gameplay.url?latestPublicState.gameplay:null;
  const video=autoFootage?videoEmbedFor({gameplayUrl:autoFootage.url}):(leader?videoEmbedFor(leader):'');
  const footageProject=autoFootage?.projectName||(leader?.name||leader?.id||'TOP BUILD');
+ const videoId=(video.match(/embed\/([A-Za-z0-9_-]{11})/)||[])[1]||'';
  const rows=top.map((p,i)=>'<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>').join('');
- const videoPanel=video
-  ?'<iframe class="community-clip" src="'+video+'" title="Community gameplay footage for '+esc(footageProject)+'" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
-  :'<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO MATCHING VIDEO FOUND</strong><p>Searching public YouTube footage related to tracked projects with available repositories. The panel will update when a suitable public video is found.</p><small>COMMUNITY FOOTAGE IS NOT AUTOMATICALLY VERIFIED AS A WORKING BUILD</small></div>';
- const footageTitle=video?(autoFootage?'GAMEPLAY FOUND · UNVERIFIED':'PROJECT-SUPPLIED GAMEPLAY'):'GAMEPLAY FOOTAGE · SEARCHING YOUTUBE';
- const footageCaption=video
-  ?(autoFootage?'PUBLIC YOUTUBE VIDEO · '+esc(autoFootage.projectName||'TRACKED PROJECT')+' · NOT BUILD-VERIFIED':'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION')
-  :'AUTOMATIC SEARCH · RESULTS CACHED TO REDUCE API QUOTA';
+ const scene=$('#standingsScene');
+ if(!scene)return;
+ scene.style.display='grid';
+ $('#cardsScene').style.display='none';
  $('#projects').classList.add('standings-mode');
- $('#projects').innerHTML='<div class="standings-board"><div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH VERIFIED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% PLAYABLE</div></div><div class="gameplay-board"><div class="gameplay-head"><span>🏁 '+footageTitle+'</span><b>'+(video?(leader?esc(leader.name||leader.id||'TOP BUILD'):'AWAITING DATA'):'REFERENCE FOOTAGE · NOT THE CURRENT #1 BUILD')+'</b></div><div class="gameplay-screen">'+videoPanel+'</div><div class="gameplay-caption">'+footageCaption+'</div></div>';
+ $('#standingsBoard').innerHTML='<div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH VERIFIED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% PLAYABLE</div>';
+ $('#gameplayTitle').textContent='🏁 '+(video?(autoFootage?'GAMEPLAY FOUND · UNVERIFIED':'PROJECT-SUPPLIED GAMEPLAY'):'GAMEPLAY FOOTAGE · SEARCHING YOUTUBE');
+ $('#gameplayProject').textContent=video?footageProject:'REFERENCE FOOTAGE · NOT THE CURRENT #1 BUILD';
+ $('#gameplayCaption').textContent=video?(autoFootage?'PUBLIC YOUTUBE VIDEO · '+(autoFootage.projectName||'TRACKED PROJECT')+' · NOT BUILD-VERIFIED':'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION'):'AUTOMATIC SEARCH · RESULTS CACHED TO REDUCE API QUOTA';
+ const screen=$('#gameplayScreen');
+ let frame=screen.querySelector('iframe.community-clip');
+ if(video){
+  if(!frame||frame.dataset.videoId!==videoId){
+   screen.innerHTML='<iframe class="community-clip" data-video-id="'+videoId+'" src="'+video+'" title="Community gameplay footage for '+esc(footageProject)+'" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  }
+ }else if(!frame){
+  screen.innerHTML='<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO MATCHING VIDEO FOUND</strong><p>Searching public YouTube footage related to tracked projects with available repositories. The panel will update when a suitable public video is found.</p><small>COMMUNITY FOOTAGE IS NOT AUTOMATICALLY VERIFIED AS A WORKING BUILD</small></div>';
+ }
  $('#buildPageLabel').textContent='LIVE STANDINGS + COMMUNITY GAMEPLAY FOOTAGE · AUTO ROTATION';
-
 }
 function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
@@ -1056,11 +1070,17 @@ function renderRaceTrack(){
 function renderBuildPage(){
  renderRaceTrack();
  if(!buildList.length)return;
+ const projects=$('#projects');
+ if(!$('#standingsScene')){
+  projects.innerHTML='<div id="standingsScene"><div class="standings-board" id="standingsBoard"></div><div class="gameplay-board"><div class="gameplay-head"><span id="gameplayTitle">🏁 GAMEPLAY FOOTAGE · SEARCHING YOUTUBE</span><b id="gameplayProject">REFERENCE FOOTAGE</b></div><div class="gameplay-screen" id="gameplayScreen"><div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>SEARCHING YOUTUBE</strong></div></div><div class="gameplay-caption" id="gameplayCaption">AUTOMATIC SEARCH · RESULTS CACHED TO REDUCE API QUOTA</div></div></div><div id="cardsScene"></div>';
+ }
  if(buildViewMode==='standings'){renderStandingsView();return;}
- $('#projects').classList.remove('standings-mode');
+ projects.classList.remove('standings-mode');
+ $('#standingsScene').style.display='none';
+ $('#cardsScene').style.display='contents';
  const count=Math.min(4,buildList.length),start=(buildPage*count)%buildList.length;
  const page=[];for(let i=0;i<count;i++)page.push(buildList[(start+i)%buildList.length]);
- $('#projects').innerHTML=page.map((p,i)=>projectCard(p,start+i)).join('');
+ $('#cardsScene').innerHTML=page.map((p,i)=>projectCard(p,start+i)).join('');
  $('#buildPageLabel').textContent='BUILDS '+(start+1)+'–'+(start+count)+' / '+buildList.length+' · AUTO ROTATION';
 }
 
