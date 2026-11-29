@@ -244,7 +244,7 @@ h1 span{color:var(--pink)}
       </section>
       <section class="command-hint">
         <b>LIVE CHAT COMMANDS</b>
-        <p>!ayuda · !estado · !mejor · !porcentaje · !equipo</p>
+        <p>!help · !status · !leader · !progress · !teams</p>
       </section>
     </aside>
   </main>
@@ -472,13 +472,14 @@ function render(s){
  const incomingGoals = s.goals || [];
  const currentValues = {};
  const preparedGoals = incomingGoals.map(g => {
-   const name = String(g.name || "META").toUpperCase();
+   const name = String(g.name || "GOAL").toUpperCase();
+   const displayName = ({"ME GUSTA":"LIKES","SUSCRIPTORES":"SUBSCRIBERS","VISUALIZACIONES":"VIEWS"})[name] || name;
    const known = g.value !== null && g.value !== undefined && Number.isFinite(Number(g.value));
    const value = known ? Number(g.value) : null;
    const target = nextGoalTarget(name, value, g.target);
    const key = GOAL_LABELS[name] || name.toLowerCase();
    currentValues[key] = value;
-   return {...g, name, value, target, known, key};
+   return {...g, name:displayName, value, target, known, key};
  });
 
  // Only celebrate a threshold crossed after the first successful data load.
@@ -596,11 +597,13 @@ function formatCommandReply(command){
 }
 
 function handleCommand(user,command){
- const match=String(command||'').trim().match(/^!(ayuda|estado|mejor|porcentaje|equipo)(?:\s|$)/i);
+ const match=String(command||'').trim().match(/^!(help|status|leader|progress|teams|ayuda|estado|mejor|porcentaje|equipo)(?:\s|$)/i);
  if(!match)return;
- const normalized=match[1].toLowerCase();
- const reply=formatCommandReply('!'+normalized);
- showCommandToast(user,'!'+normalized,reply);
+ const alias=match[1].toLowerCase();
+ const canonical=({help:'ayuda',status:'estado',leader:'mejor',progress:'porcentaje',teams:'equipo'})[alias]||alias;
+ const reply=formatCommandReply('!'+canonical);
+ const display=({ayuda:'!help',estado:'!status',mejor:'!leader',porcentaje:'!progress',equipo:'!teams'})[canonical]||'!'+canonical;
+ showCommandToast(user,display,reply);
 }
 window.RACE_NOTIFY=notify;
 window.RACE_COMMAND=handleCommand;
@@ -625,7 +628,7 @@ async function pollChat(){
    for(const message of messages){
     if(!message.id||seenChatIds.has(message.id))continue;
     seenChatIds.add(message.id);
-    if(/^!(ayuda|estado|mejor|porcentaje|equipo)(?:\s|$)/i.test(String(message.message||'').trim())){
+    if(/^!(help|status|leader|progress|teams|ayuda|estado|mejor|porcentaje|equipo)(?:\s|$)/i.test(String(message.message||'').trim())){
      handleCommand(message.author,message.message);
     }
    }
