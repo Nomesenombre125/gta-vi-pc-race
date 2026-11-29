@@ -569,19 +569,6 @@ function launchToastParticles(){
  toast.animate([{filter:"brightness(1)",transform:"translate(-50%,0) scale(1)"},{filter:"brightness(1.7)",transform:"translate(-50%,0) scale(1.025)"},{filter:"brightness(1)",transform:"translate(-50%,0) scale(1)"}],{duration:650,easing:"ease-out"});
 }
 function notify(user,message,type='COMANDO'){const name=String(user||'ANÓNIMO').slice(0,28);$('#toastAvatar').textContent=(name.trim()[0]||'?').toUpperCase();$('#toastUser').textContent=name.toUpperCase();$('#toastMessage').textContent=message;$('#toast .toast-type').textContent=type;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),6500)}
-function handleCommand(user,command){
- const c=String(command||'').trim().toLowerCase().split(/\s+/)[0];
- const messages={
-  '!ayuda':'Comandos: !estado, !mejor, !porcentaje, !equipo.',
-  '!estado':'Consulta el estado general de la carrera.',
-  '!mejor':'Consultando cuál es el proyecto líder por hitos verificados.',
-  '!porcentaje':'Consultando el progreso técnico verificado del líder.',
-  '!equipo':'Solicitud de información para unirse a un equipo registrada.'
- };
- if(messages[c])notify(user,messages[c],c.toUpperCase());
-}
-window.RACE_NOTIFY=notify;
-window.RACE_COMMAND=handleCommand;
 addEventListener('message',e=>{if(e.data?.type==='RACE_NOTIFY')notify(e.data.user,e.data.message,e.data.label);if(e.data?.type==='RACE_COMMAND')handleCommand(e.data.user,e.data.command);if(e.data?.type==='RACE_SCENE'){ $('#sceneKicker').textContent=e.data.kicker||'HITO VERIFICADO';$('#sceneTitle').innerHTML=esc(e.data.title||'LA CARRERA CAMBIA').replace(/\\n/g,'<br>');$('#sceneDesc').textContent=e.data.description||'';$('#scene').classList.add('show');setTimeout(()=>$('#scene').classList.remove('show'),8500)}});
 
 /* Música ambiental oculta: se activa automáticamente cuando el navegador lo permite.
