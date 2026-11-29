@@ -1021,7 +1021,7 @@ function videoEmbedFor(p){
  const raw=String(p.gameplayUrl||p.videoUrl||p.youtube||p.video||p.demoUrl||'').trim();
  if(!raw)return '';
  const match=raw.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
- return match?'https://www.youtube-nocookie.com/embed/'+match[1]+'?autoplay=0&mute=1&controls=1&rel=0':'';
+ return match?'https://www.youtube-nocookie.com/embed/'+match[1]+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1':'';
 }
 function renderStandingsView(){
  const top=buildList.slice(0,4);
@@ -1034,7 +1034,7 @@ function renderStandingsView(){
  const footageProject=autoFootage?.projectName||(leader?.name||leader?.id||'TOP BUILD');
  const rows=top.map((p,i)=>'<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>').join('');
  const videoPanel=video
-  ?'<iframe class="community-clip" src="'+video+'" title="Community gameplay footage for '+esc(footageProject)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
+  ?'<iframe class="community-clip" src="'+video+'" title="Community gameplay footage for '+esc(footageProject)+'" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
   :'<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO MATCHING VIDEO FOUND</strong><p>Searching public YouTube footage related to tracked projects with available repositories. The panel will update when a suitable public video is found.</p><small>COMMUNITY FOOTAGE IS NOT AUTOMATICALLY VERIFIED AS A WORKING BUILD</small></div>';
  const footageTitle=video?(autoFootage?'GAMEPLAY FOUND · UNVERIFIED':'PROJECT-SUPPLIED GAMEPLAY'):'GAMEPLAY FOOTAGE · SEARCHING YOUTUBE';
  const footageCaption=video
