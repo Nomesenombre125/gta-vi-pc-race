@@ -342,6 +342,10 @@ h1 span{color:var(--pink)}
 #stage .build-score small{font-size:6px;line-height:1;letter-spacing:.7px;margin-top:3px;color:#dce7fa;font-weight:950;white-space:nowrap}
 #stage .build-name-wrap{flex:1;min-width:0}
 #stage .build-title-row{min-width:0;gap:10px}
+#stage .build-score-stack{flex:0 0 104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0}
+#stage .build-score-stack .tag{display:block;width:100%;max-width:116px;padding:4px 5px;text-align:center;font-size:7px;line-height:1.15;letter-spacing:.55px;white-space:normal;overflow-wrap:anywhere;border-radius:6px;background:#07101edb;border:1px solid color-mix(in srgb,var(--score-color) 45%,#ffffff18);box-shadow:0 0 12px color-mix(in srgb,var(--score-color) 18%,transparent)}
+#stage .build-score-stack .build-score{flex:0 0 72px}
+
 #stage .project.is-removed{border-color:#ff354f!important;background:radial-gradient(ellipse at 100% 0%,#a9163038,transparent 55%),linear-gradient(145deg,#29131d,#101321 75%);box-shadow:0 0 22px #ff294522}
 #stage .project.is-removed:before{background:linear-gradient(#ff6577,#c9002e)!important}
 #stage .project.is-removed h3,#stage .project.is-removed .repo{text-decoration:line-through;text-decoration-color:#ff5268;text-decoration-thickness:2px;color:#ff8794!important}
@@ -475,7 +479,7 @@ h1 span{color:var(--pink)}
 
 /* Extra set dressing around the broadcast canvas */
 #stage .top:before{content:"";position:absolute;left:54px;top:7px;width:7px;height:7px;border-radius:50%;background:#61f3dc;box-shadow:0 0 9px #61f3dc,0 0 24px #61f3dc88;transform:translateX(-24px)}
-#stage .hero:before{content:"";position:absolute;right:500px;top:116px;width:170px;height:2px;background:linear-gradient(90deg,transparent,#67eaffaa,transparent);box-shadow:0 0 15px #67eaff55;transform:rotate(-25deg);pointer-events:none}
+#stage .hero:before{content:none!important}
 #stage .goals{position:relative}
 #stage .goals:before{content:"";position:absolute;left:12px;top:12px;width:22px;height:22px;border-left:1px solid #d5a5ff88;border-top:1px solid #d5a5ff88;border-radius:4px 0 0}
 #stage #newsPanel:after{content:"";position:absolute;right:12px;bottom:10px;width:34px;height:3px;background:linear-gradient(90deg,#36e6d0,#a57aff,#ff5caa);border-radius:5px;box-shadow:0 0 12px #36e6d066}
@@ -747,8 +751,8 @@ function projectCard(p,i){
  const gpuClass=tone==='amd'?'gpu-amd':tone==='nvidia'?'gpu-nvidia':tone==='intel'?'gpu-intel':'gpu-unknown';
  const metricHtml=metrics.length?metrics.map(([label,value])=>'<div class="big-metric"><div><span>'+esc(label)+'</span><b>'+value.toFixed(0)+'%</b></div><i><em style="width:'+Math.min(100,value)+'%"></em></i></div>').join(''):'<div class="no-metrics">NO NON-ZERO VERIFIED METRICS REPORTED</div>';
  return '<article class="project build-'+tone+' '+(i===0?'leader ':'')+(p.nuked?'is-removed':'')+'">'+
- '<div class="build-glow"></div><div class="p-head"><span class="rank">'+(i===0?'★ RACE LEADER':'#'+(i+1)+' TRACKED BUILD')+'</span><span class="tag">'+(p.nuked?'REPOSITORIO ELIMINADO':status)+'</span></div>'+
- '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>TOTAL PROGRESS</small></div></div>'+
+ '<div class="build-glow"></div><div class="p-head"><span class="rank">'+(i===0?'★ RACE LEADER':'#'+(i+1)+' TRACKED BUILD')+'</span></div>'+
+ '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score-stack"><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>TOTAL PROGRESS</small></div><span class="tag">'+(p.nuked?'REPOSITORIO ELIMINADO':status)+'</span></div></div>'+
  '<div class="priority-stats"><div class="gpu-focus"><span>GPU / HARDWARE</span><strong class="'+gpuClass+'">'+esc(gpuLabel)+'</strong></div><div class="fps-focus"><span>REPORTED FPS</span><strong>'+(fpsKnown?fps.toFixed(0):'NOT REPORTED')+'</strong></div></div>'+
 
  '<div class="card-metrics">'+metricHtml+'</div>'+
