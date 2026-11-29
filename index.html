@@ -575,10 +575,9 @@ function projectCard(p,i){
  const gpuLabel=gpu.length?gpu.join(' + '):'GPU NOT SPECIFIED';
  const fps=Number(t.fps??p.fps),fpsKnown=Number.isFinite(fps)&&fps>0;
  const playable=Number(t.playable)>0;
- const metrics=[
-  ['LOADER',pctValue(g.loader)],['SHADERS',pctValue(g.shaders)],['GRAPHICS LAYER',pctValue(g.graphics)],['PROVEN ELSEWHERE',pctValue(g.proven)],
-  ...(playable?[['STORY',pctValue(t.story)],['RENDERING',pctValue(t.render)],['PERFORMANCE',fpsKnown?Math.min(100,fps/30*100):null],['STABILITY',typeof t.stability==='number'?pctValue(t.stability):null]]:[])
- ].filter(x=>x[1]!==null&&x[1]>0);
+ const groundworkMetrics=[['LOADER',pctValue(g.loader)],['SHADERS',pctValue(g.shaders)],['GRAPHICS LAYER',pctValue(g.graphics)],['PROVEN ELSEWHERE',pctValue(g.proven)]];
+ const qualityMetrics=[['STORY',pctValue(t.story)],['RENDERING',pctValue(t.render)],['PERFORMANCE',fpsKnown?Math.min(100,fps/30*100):null],['STABILITY',typeof t.stability==='number'?pctValue(t.stability):null]];
+ const metrics=(playable?[...qualityMetrics,...groundworkMetrics]:groundworkMetrics).filter(x=>x[1]!==null&&x[1]>0).slice(0,4);
  const status=p.nuked?'REPOSITORY REMOVED':p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'UNDER REVIEW';
  const scoreText=score>0?score.toFixed(1)+'%':'NOT SCORED';
  const scoreWidth=score>0?Math.max(0,Math.min(100,score)):0;
