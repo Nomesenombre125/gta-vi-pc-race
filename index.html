@@ -25,7 +25,7 @@ h1 span{color:var(--pink)}
 .section-title h2{font-size:20px;margin:0;letter-spacing:1px}
 .section-title small{color:var(--muted);font-size:13px}
 .race{height:100%;min-height:0}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:318px;gap:12px;width:100%;min-width:0}
 .project{height:292px;background:linear-gradient(145deg,#17182a,#0e0f1b);border:1px solid var(--line);border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
 .project.leader{border-color:#9c7846;box-shadow:0 0 25px #ffd36b12}
 .project.leader:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold)}
@@ -208,7 +208,7 @@ h1 span{color:var(--pink)}
 /* High-energy build cards and live telemetry */
 .build-page-label{height:18px;margin:-7px 0 7px;text-align:right;font-size:9px;letter-spacing:1.6px;color:#8da5c8;font-weight:900}.project{backdrop-filter:blur(8px)}.build-score{animation:scorePulse 4s ease-in-out infinite}@keyframes scorePulse{50%{transform:scale(1.045);filter:brightness(1.25)}}.build-statline{animation:statGlow 6s ease-in-out infinite}@keyframes statGlow{50%{border-color:var(--build-a);box-shadow:0 0 12px color-mix(in srgb,var(--build-a) 15%,transparent)}}
 .cards{gap:13px}
-.project{height:318px;padding:13px 15px;border-radius:17px;isolation:isolate;box-shadow:0 12px 35px #0006;transition:transform .4s,border-color .4s,filter .4s}
+.project{height:318px;width:100%;min-width:0;padding:14px 19px;border-radius:17px;isolation:isolate;box-shadow:0 12px 35px #0006;transition:transform .4s,border-color .4s,filter .4s}
 .project:before{width:5px!important;z-index:2}
 .project:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0d 48%,transparent 68%);transform:translateX(-130%);animation:cardSweep 7s ease-in-out infinite}
 @keyframes cardSweep{0%,55%{transform:translateX(-130%)}90%,100%{transform:translateX(130%)}}
@@ -244,10 +244,50 @@ h1 span{color:var(--pink)}
 .project.leader{border-color:var(--build-a);box-shadow:0 0 22px color-mix(in srgb,var(--build-a) 22%,transparent),0 12px 35px #0006}
 .project.leader:before{background:linear-gradient(var(--build-a),#fff)!important}
 
+
+/* WINTER LIVE SHOW — animated atmosphere, never obscures the data */
+#stage{background:radial-gradient(ellipse at 12% 9%,#39204d 0,transparent 39%),radial-gradient(ellipse at 88% 7%,#153b59 0,transparent 36%),radial-gradient(ellipse at 50% 100%,#102b3c55,transparent 60%),linear-gradient(145deg,#090914,#070711 70%)}
+#stage:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;opacity:.34;background:linear-gradient(115deg,transparent 10%,#ffffff08 48%,transparent 65%);background-size:220% 100%;animation:ambientSweep 16s linear infinite}
+@keyframes ambientSweep{to{background-position:-220% 0}}
+#holidayLights{position:absolute;z-index:24;top:0;left:0;right:0;height:32px;pointer-events:none;overflow:hidden}
+#holidayLights:before{content:"";position:absolute;left:1%;right:1%;top:5px;height:14px;border-top:2px solid #9db5d777;border-radius:50%}
+#holidayLights .bulb{position:absolute;top:10px;width:9px;height:13px;border-radius:50% 50% 45% 45%;background:var(--bulb);box-shadow:0 0 7px 2px var(--bulb),0 0 18px 4px color-mix(in srgb,var(--bulb) 55%,transparent);animation:bulbTwinkle var(--dur) ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes bulbTwinkle{from{opacity:.42;filter:brightness(.7);transform:scale(.82)}to{opacity:1;filter:brightness(1.7);transform:scale(1.18)}}
+#snowLayer{position:absolute;inset:0;z-index:22;overflow:hidden;pointer-events:none}
+.snowflake{position:absolute;top:-28px;left:var(--left);color:#eaf7ff;font-size:var(--size);opacity:var(--opacity);text-shadow:0 0 7px #bdeaff;animation:snowFall var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes snowFall{0%{transform:translate3d(0,-35px,0) rotate(0deg)}50%{transform:translate3d(var(--drift),520px,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*-.45),1100px,0) rotate(360deg)}}
+#stage>*:not(#snowLayer):not(#holidayLights):not(:before){position:relative;z-index:2}
+#stage #snowLayer,#stage #holidayLights{position:absolute;z-index:24}
+#stage .bottom,#stage #activityRadar,#stage #toast,#stage #commandToast,#stage #scene{z-index:26}
+#stage .content{grid-template-columns:minmax(0,1fr) 440px;gap:22px}
+#stage .race{min-width:0}
+#stage .cards{overflow:hidden}
+#stage .project{height:318px;min-height:318px}
+#stage .project .build-notes{max-height:34px}
+#stage .build-page-label{color:#c3d5ff;text-shadow:0 0 10px #69c9ff55}
+#stage .goals{background:linear-gradient(135deg,#151b30ed,#21152bed);box-shadow:0 0 24px #a06cff16}
+#stage .goal{padding:5px 8px 7px;border-radius:8px;background:#ffffff08}
+#stage .goal .bar{height:8px;border-radius:20px;background:#ffffff20;overflow:hidden}
+#stage .goal .bar i{background:linear-gradient(90deg,#ff4da6,#9b75ff,#59ddff)!important;box-shadow:0 0 12px #b46cff;position:relative}
+#stage .goal.completed{border:1px solid #ffd36b99;background:#ffd36b12}
+#stage .goal.completed .bar i{background:linear-gradient(90deg,#ffd36b,#fff1a8)!important;box-shadow:0 0 18px #ffd36b}
+#stage .goal-pop{animation:goalPop .8s ease,goalGlow 2s ease-in-out 3}
+@keyframes goalGlow{50%{box-shadow:0 0 25px #ffd36b99,inset 0 0 18px #ffd36b22}}
+#stage #newsPanel{box-shadow:0 0 22px #4bdcff18;animation:panelBreath 8s ease-in-out infinite}
+#stage .milestones{box-shadow:inset 0 0 28px #5a69ff0b}
+@keyframes panelBreath{50%{border-color:#6edfff88;box-shadow:0 0 28px #4bdcff28}}
+#stage #activityRadar{box-shadow:0 0 22px #55cfff25}
+#stage .radar-dot{box-shadow:0 0 12px #36e6d0;animation:radarPulse 1.7s ease-in-out infinite}
+@keyframes radarPulse{50%{opacity:.35;transform:scale(.7)}}
+#stage .project{animation:cardFloat 7s ease-in-out infinite}
+#stage .project:nth-child(2){animation-delay:-3.5s}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="holidayLights" aria-hidden="true"></div><div id="snowLayer" aria-hidden="true"></div>
   <header class="top">
     <div class="brand">🏁 GTA VI <span>PC RACE</span></div>
     <div class="live">● LIVE · COMMUNITY BUILD TRACKER</div>
@@ -297,6 +337,16 @@ h1 span{color:var(--pink)}
 </div>
 <script>
 const API='https://gta-vi-pc-race-api.nomesenombre17.workers.dev/api/public-state';
+const holidayLights=document.getElementById('holidayLights');
+const snowLayer=document.getElementById('snowLayer');
+if(holidayLights&&!holidayLights.children.length){
+ const colors=['#ff526f','#ffd36b','#54e5ff','#7dffae','#c28cff'];
+ for(let i=0;i<92;i++){const bulb=document.createElement('i');bulb.className='bulb';bulb.style.left=(1+i*98/91)+'%';bulb.style.setProperty('--bulb',colors[i%colors.length]);bulb.style.setProperty('--dur',(1.1+(i%7)*.23)+'s');bulb.style.setProperty('--delay',(-((i*0.37)%4))+'s');holidayLights.appendChild(bulb)}
+}
+if(snowLayer&&!snowLayer.children.length){
+ for(let i=0;i<54;i++){const flake=document.createElement('i');flake.className='snowflake';flake.textContent=i%5===0?'❄':'·';flake.style.setProperty('--left',((i*37)%100)+'%');flake.style.setProperty('--size',(8+(i%5)*3)+'px');flake.style.setProperty('--opacity',(0.22+(i%6)*.1).toFixed(2));flake.style.setProperty('--duration',(12+(i%13)*1.7)+'s');flake.style.setProperty('--delay',(-((i*1.73)%25))+'s');flake.style.setProperty('--drift',(((i%9)-4)*22)+'px');snowLayer.appendChild(flake)}
+}
+
 const PORTWATCH_RAW_URL='https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json';
 let portWatchCache=null,portWatchCacheAt=0;
 const $=s=>document.querySelector(s);
@@ -305,9 +355,9 @@ addEventListener('resize',fit);fit();
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function ago(d){if(!d)return '';let m=Math.max(0,Math.floor((Date.now()-new Date(d))/60000));return m<1?'just now':m<60?`${m} min ago`:`${Math.floor(m/60)} hr ago`}
 const GOAL_LADDERS = {
- likes: [500,1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000],
- subscribers: [100,250,500,1000,2500,5000,10000,25000,50000,100000],
- views: [1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000]
+ likes: [5,10,25,50,100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000],
+ subscribers: [1,5,10,25,50,100,250,500,750,1000,1500,2500,5000,10000,25000,50000,100000],
+ views: [10,25,50,100,250,500,750,1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000]
 };
 const GOAL_LABELS = {
  "ME GUSTA": "likes",
@@ -501,7 +551,7 @@ function projectCard(p,i){
 let buildPage=0,buildRotation=null,buildList=[];
 function renderBuildPage(){
  if(!buildList.length)return;
- const count=Math.min(4,buildList.length),start=(buildPage*count)%buildList.length;
+ const count=Math.min(2,buildList.length),start=(buildPage*count)%buildList.length;
  const page=[];for(let i=0;i<count;i++)page.push(buildList[(start+i)%buildList.length]);
  $('#projects').innerHTML=page.map((p,i)=>projectCard(p,start+i)).join('');
  $('#buildPageLabel').textContent='BUILDS '+(start+1)+'–'+(start+count)+' / '+buildList.length+' · AUTO ROTATION';
@@ -846,7 +896,7 @@ document.addEventListener("keydown",startMusicOnInteraction,true);
 
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB'),1000);
 newsRotation=setInterval(rotateNewsItem,9000);
-buildRotation=setInterval(()=>{if(buildList.length>4){buildPage=(buildPage+1)%Math.ceil(buildList.length/4);renderBuildPage()}},15000);
+buildRotation=setInterval(()=>{if(buildList.length>4){buildPage=(buildPage+1)%Math.ceil(buildList.length/2);renderBuildPage()}},12000);
 poll();setInterval(poll,60000);setInterval(updateActivityTimes,30000);pollChat();
 </script>
 </body></html>
