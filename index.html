@@ -1275,7 +1275,7 @@ function renderRaceTrack(){
  if(!top.length){track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">WAITING FOR VERIFIED BUILDS</span></div>';return;}
  const colors=['#ffd36b','#36e6d0','#ff7ab8','#69edb1'];
  track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">START · 50% · 🏁 FINISH = 100% LAB SCORE</span></div>'+
- top.map((p,i)=>{const score=Math.max(0,Math.min(100,scoreBuild(p)));const amd=Array.isArray(p.gpu)&&p.gpu.some(x=>String(x).toUpperCase()==='AMD');return '<div class="track-lane '+(i===0?'leader-lane ':'')+(p.nuked?'towed-lane':'')+'"><span class="track-name">'+(i===0?'🎅 ':'')+(i+1)+'. '+esc(p.name||p.id||p.repo||'BUILD')+(amd?'<i class="amd-square" title="AMD"></i>':'')+'</span><div class="track-road"><div class="track-progress" style="--progress:'+score+'%"><span class="track-car">'+carSvg(p.nuked?'#ff647b':colors[i])+'</span></div></div><b class="track-percent">'+score.toFixed(1)+'%</b></div>';}).join('');
+ top.map((p,i)=>{const score=Math.max(0,Math.min(100,scoreBuild(p)));const amd=Array.isArray(p.gpu)&&p.gpu.some(x=>String(x).toUpperCase()==='AMD');return '<div class="track-lane '+(i===0?'leader-lane ':'')+(p.nuked?'towed-lane':'')+'"><span class="track-name">'+(i===0?'🎅 ':'')+(i+1)+'. '+esc(p.name||p.id||p.repo||'BUILD')+(amd?'<i class="amd-square" title="AMD"></i>':'')+'</span><div class="track-road"><div class="track-progress" style="--progress:'+score+'%"><span class="track-car">'+runner(p.nuked?'#ff647b':colors[i])+'</span></div></div><b class="track-percent">'+score.toFixed(1)+'%</b></div>';}).join('');
 }
 function renderBuildPage(){
  renderRaceTrack();
