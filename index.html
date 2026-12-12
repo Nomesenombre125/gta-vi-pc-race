@@ -1271,6 +1271,46 @@ h1 span{color:var(--pink)}
 #stage .leader-tag:after{content:" 🎁"}
 #stage .ch-head:after{content:" ❄️"}
 @media(prefers-reduced-motion:reduce){#stage .leader-ring:before,#stage .leader-bar em{animation:none!important}}
+
+/* v10: breathing room, nothing glued to edges */
+#stage{padding:20px 26px 16px!important;gap:18px!important}
+#stage #cardsScene{gap:16px!important;padding:4px 2px 2px!important}
+#stage .cards .project{padding:16px 16px 14px!important;gap:8px!important}
+#stage #raceTrack{margin:2px 2px 0!important}
+#stage .challengers{gap:9px!important}
+#stage .challenger{padding:8px 14px!important}
+
+/* v10b: pulse stays inside box + red memorial */
+#stage .cards .project{overflow:hidden!important}
+#stage .cards .project .main-progress b{animation:scoreGlow 3.2s ease-in-out infinite!important;transform:none!important}
+@keyframes scoreGlow{50%{text-shadow:0 0 22px #ff5fa2cc}}
+#stage .cards .project:nth-child(1) .rank{animation:rankGlow2 2s ease-in-out infinite!important;transform:none!important}
+@keyframes rankGlow2{50%{text-shadow:0 0 30px #ffd36b}}
+#stage #cardsScene{flex-wrap:wrap!important}
+#stage .memorial{flex:1 1 100%!important;border:2px solid #ff4d5e88;border-radius:16px;background:linear-gradient(100deg,#3a0d16e6,#1a0b14e6);padding:12px 18px;box-shadow:0 0 26px #ff4d5e33}
+#stage .mem-title{color:#ff8b96;font-weight:1000;letter-spacing:2px;font-size:15px;text-align:center}
+#stage .mem-row{display:flex;gap:12px;margin-top:9px}
+#stage .mem-row span{flex:1;text-align:center;border:1px solid #ff4d5e55;border-radius:11px;padding:8px 4px;background:#ff4d5e14}
+#stage .mem-row b{display:block;color:#ffb3ba;font-size:16px}
+#stage .mem-row small{color:#ff8b96;font-size:10px;font-weight:900;letter-spacing:1px}
+#stage .rotation-restart{flex:1 1 100%!important}
+
+/* v10c fit fixes */
+#stage .leader-ring:before{top:-16px!important;left:-18px!important;right:auto!important;font-size:28px!important}
+#stage #raceTrack:after{content:""!important}
+#stage .cards .project .rank{font-size:40px!important}
+#stage .cards .project:nth-child(2) .rank{color:#d7deee!important;text-shadow:0 0 18px #c0c8dc99!important}
+#stage .cards .project:nth-child(3) .rank{color:#ffb27a!important;text-shadow:0 0 18px #ff9e5e99!important}
+#stage .cards .project .build-title-row h3{min-height:40px!important;font-size:19px!important}
+#stage .cards .project .repo{min-height:20px!important}
+#stage .cards .project .build-status-row{flex-wrap:wrap!important;gap:4px!important}
+#stage .cards .project .build-status-row *{white-space:normal!important;text-align:center!important;font-size:10px!important}
+#stage .cards .project .main-progress b{font-size:30px!important}
+#stage .cards .project .priority-stats{gap:4px!important}
+#stage .cards .project .priority-stats .fps-focus strong{font-size:23px!important;line-height:24px!important}
+#stage .cards .project .card-metrics{gap:5px!important;min-height:0!important}
+#stage .cards .project .big-metric{min-height:40px!important;padding:5px 8px!important}
+#stage .cards .project .big-metric b{font-size:15px!important}
 </style>
 </head>
 <body>
@@ -1552,7 +1592,7 @@ function projectCard(p,i){
  const gpuClass=tone==='amd'?'gpu-amd':tone==='nvidia'?'gpu-nvidia':tone==='intel'?'gpu-intel':'gpu-unknown';
  const metricHtml=metrics.length?metrics.map(([label,value])=>'<div class="big-metric"><div><span>'+esc(label)+'</span><b>'+value.toFixed(0)+'%</b></div><i><em style="width:'+Math.min(100,value)+'%"></em></i></div>').join(''):'<div class="no-metrics">NO NON-ZERO VERIFIED METRICS REPORTED</div>';
  return '<article class="project '+(!p.nuked?'build-active ':'')+'build-'+tone+' '+(i===0?'leader ':'')+(p.nuked?'is-removed':'')+'">'+
- '<div class="build-glow"></div><div class="snow-cap" aria-hidden="true"><i>❄</i><i>✦</i><i>❄</i></div><div class="p-head"><span class="rank">'+(i===0?'★ RACE LEADER':'#'+(i+1)+' TRACKED BUILD')+'</span></div>'+
+ '<div class="build-glow"></div><div class="snow-cap" aria-hidden="true"><i>❄</i><i>✦</i><i>❄</i></div><div class="p-head"><span class="rank">#'+(i+1)+'</span><span class="rank-sub">'+(i===0?'★ LEADER':'OF '+buildList.length)+'</span></div>'+
   '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score-stack"><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>'+(p.labScore!==undefined?'LAB SCORE':'TOTAL PROGRESS')+'</small></div></div></div>'+
  '<div class="build-status-row">'+(p.nuked?'<span class="tow-mark" aria-label="Towed repository">🚛 <i></i>⛓</span>':'')+'<span class="tag '+(p.nuked?'removed-status':'')+'">'+(p.nuked?'REPOSITORY REMOVED':status)+'</span></div>'+
   '<div class="main-progress"><div><span>LAB SCORE PROGRESS</span><b>'+scoreText+'</b></div><i><em style="width:'+scoreWidth+'%"></em></i></div>'+
@@ -1635,7 +1675,7 @@ function renderBuildPage(){
  buildPage=((buildPage%pageCount)+pageCount)%pageCount;
  const start=buildPage*pageSize;
  const page=buildList.slice(start,start+pageSize).map((project,i)=>({project,rankIndex:start+i}));
- $('#cardsScene').innerHTML=page.map(({project,rankIndex})=>projectCard(project,rankIndex)).join('')+(page.length<pageSize&&start>0?'<div class="rotation-restart"><span class="restart-arrow">⬇</span><span>ROTATION RESTARTS NEXT<small>BACK TO #1–#6 · TOP BUILDS COMING UP</small></span><span class="restart-arrow">⬇</span></div>':'');
+ $('#cardsScene').innerHTML=page.map(({project,rankIndex})=>projectCard(project,rankIndex)).join('')+(page.length<pageSize&&start>0?'<div class="memorial"><div class="mem-title">🪦 IN MEMORIAM · FAMOUS ELIMINATED BUILDS</div><div class="mem-row"><span><b>VIctory-NVIDIA</b><small>90.0% · RETIRED</small></span><span><b>DexNom</b><small>77.4% · RETIRED</small></span><span><b>Whiplash</b><small>ELIMINATED</small></span><span><b>Northstar</b><small>ELIMINATED</small></span><span><b>ReVIctory</b><small>ELIMINATED</small></span><span><b>Darner</b><small>ELIMINATED</small></span></div></div><div class="rotation-restart"><span class="restart-arrow">⬇</span><span>ROTATION RESTARTS NEXT<small>BACK TO #1–#6 · TOP BUILDS COMING UP</small></span><span class="restart-arrow">⬇</span></div>':'');
  const firstRank=start+1,lastRank=start+page.length;
  $('#buildPageLabel').textContent='BUILDS #'+firstRank+(lastRank>firstRank?'–#'+lastRank:'')+' / '+buildList.length+' · RANKED BY LAB SCORE · AUTO ROTATION';
 }
