@@ -1207,6 +1207,70 @@ h1 span{color:var(--pink)}
 #stage .cards .project .card-footer{display:none!important}
 #stage .rotation-restart{flex:1 1 auto!important;min-height:90px!important}
 @media(prefers-reduced-motion:reduce){#stage .leader-ring,#stage .dmca-badge,#stage .shield-pop{animation:none!important}}
+
+/* v8: giant rank numbers, livelier rows */
+#stage .cards .project{grid-template-columns:104px 300px minmax(0,1fr) 196px 330px!important;border-left:7px solid #36e6d0!important}
+#stage .cards .project:nth-child(1){border-left-color:#ffd36b!important}
+#stage .cards .project:nth-child(2){border-left-color:#c0c8dc!important}
+#stage .cards .project:nth-child(3){border-left-color:#ff9e5e!important}
+#stage .cards .project>.p-head{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;background:linear-gradient(160deg,#ffffff1f,#ffffff08)!important;border:1px solid #ffffff2e!important;border-radius:12px!important;padding:4px 0!important}
+#stage .cards .project .rank{font-size:44px!important;line-height:.95!important;font-weight:1000!important;color:#fff!important;text-shadow:0 0 18px #36e6d088!important;letter-spacing:0!important}
+#stage .cards .project:nth-child(1) .rank{color:#ffd36b!important;text-shadow:0 0 22px #ffd36baa!important;animation:rankGlow 2s ease-in-out infinite}
+@keyframes rankGlow{50%{transform:scale(1.07)}}
+#stage .cards .project .rank-sub{font-size:9.5px!important;font-weight:1000!important;letter-spacing:1.6px!important;color:#aebbd2!important}
+#stage .cards .project:nth-child(1) .rank-sub{color:#ffd36b!important}
+#stage .cards .project .main-progress b{animation:scorePulse 3.2s ease-in-out infinite}
+#stage .challenger .ch-rank{font-size:21px!important}
+
+/* ===== v9: builds as vertical columns top-to-bottom, DMCA crosses everyone ===== */
+#stage #raceTrack{flex-basis:196px!important;height:196px!important;min-height:196px!important}
+#stage .challengers{gap:6px!important}
+#stage .challenger{padding:6px 12px!important}
+#stage .dmca-badge.d1{top:30px;animation:dmcaCross 7.5s ease-in infinite!important}
+#stage .dmca-badge.d2{top:150px;animation:dmcaCross 9.5s ease-in infinite!important;animation-delay:-4.5s!important}
+@keyframes dmcaCross{0%{right:-140px;opacity:0;transform:rotate(-7deg)}6%{opacity:1}34%{right:330px;transform:rotate(-7deg)}40%{right:370px;transform:rotate(18deg) scale(1.12)}52%{right:640px;transform:rotate(-10deg)}58%{right:690px;transform:rotate(20deg) scale(1.1)}78%{right:1080px;transform:rotate(-8deg)}86%{right:1180px;opacity:1;transform:rotate(60deg) scale(.9)}94%,100%{right:1320px;opacity:0;transform:rotate(120deg) scale(.8)}}
+#stage .shield-pop{right:330px!important;top:44px!important;animation:shieldPop 7.5s ease-in-out infinite!important}
+#stage .cards{flex-direction:row!important}
+#stage #cardsScene{flex-direction:row!important;gap:10px!important;align-items:stretch!important}
+#stage .cards .project{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:12px 13px!important;border-left:1px solid #ffffff2a!important;border-top:7px solid #36e6d0!important;border-radius:15px!important}
+#stage .cards .project:nth-child(1){border-top-color:#ffd36b!important}
+#stage .cards .project:nth-child(2){border-top-color:#c0c8dc!important}
+#stage .cards .project:nth-child(3){border-top-color:#ff9e5e!important}
+#stage .cards .project>.p-head{order:1;flex-direction:column!important;padding:5px 0 3px!important}
+#stage .cards .project .rank{font-size:46px!important}
+#stage .cards .project .build-title-row{order:2;text-align:center!important}
+#stage .cards .project .build-title-row h3{font-size:21px!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;min-height:44px!important}
+#stage .cards .project .repo{font-size:10px!important;white-space:normal!important;overflow-wrap:anywhere!important;min-height:26px!important}
+#stage .cards .project .build-status-row{order:3;display:flex!important;justify-content:center!important}
+#stage .cards .project .main-progress{order:4;text-align:center!important}
+#stage .cards .project .main-progress>div{flex-direction:column!important;align-items:center!important;gap:1px!important}
+#stage .cards .project .main-progress b{font-size:34px!important}
+#stage .cards .project .main-progress>i{height:13px!important}
+#stage .cards .project .priority-stats{order:5;flex-direction:column!important;gap:6px!important}
+#stage .cards .project .priority-stats>div{text-align:center!important}
+#stage .cards .project .priority-stats strong{font-size:15px!important}
+#stage .cards .project .priority-stats .fps-focus strong{font-size:26px!important;line-height:27px!important}
+#stage .cards .project .card-metrics{order:6;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;gap:6px!important;height:auto!important}
+#stage .cards .project .big-metric{flex:1 1 0!important;height:auto!important}
+#stage .rotation-restart{flex:1 1 0!important;min-height:0!important}
+@media(prefers-reduced-motion:reduce){#stage .dmca-badge{animation:none!important}}
+
+/* v9 Christmas boost: candy bars, wreaths, twinkles, no overlaps */
+#stage .leader-ring{position:relative}
+#stage .leader-ring:before{content:"🎅";position:absolute;top:-26px;right:-8px;font-size:34px;z-index:3;animation:santaBob 2.2s ease-in-out infinite;filter:drop-shadow(0 4px 8px #0009)}
+@keyframes santaBob{50%{transform:translateY(-5px) rotate(7deg)}}
+#stage .leader-bar em{background:repeating-linear-gradient(115deg,#ff5fa2 0 18px,#ffb347 18px 36px,#69edb1 36px 54px,#fff 54px 60px)!important;background-size:120px 100%!important;animation:candySlide 1.6s linear infinite}
+@keyframes candySlide{to{background-position-x:120px}}
+#stage .ch-bar em{background:repeating-linear-gradient(115deg,#2fbf71 0 14px,#a8ffd0 14px 28px,#fff 28px 33px)!important;background-size:90px 100%!important;animation:candySlide 2s linear infinite}
+#stage .cards .project .main-progress>i em{background:repeating-linear-gradient(115deg,#ff5fa2 0 16px,#ffb347 16px 32px,#69edb1 32px 48px,#fff 48px 53px)!important;background-size:110px 100%!important;animation:candySlide 1.8s linear infinite}
+#stage .cards .project{box-shadow:0 10px 28px #0008,inset 0 0 0 1px #ffffff14,0 0 22px #2fbf7122!important}
+#stage .cards .project .snow-cap{position:absolute!important;top:2px!important;right:8px!important;font-size:13px!important;pointer-events:none!important;opacity:.95!important;z-index:2!important}
+#stage #raceTrack:after{content:"🎄 🎁 🔔";position:absolute;right:14px;bottom:4px;font-size:17px;letter-spacing:4px;pointer-events:none;z-index:1;opacity:.9;animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{filter:brightness(.85)}to{filter:brightness(1.35) drop-shadow(0 0 8px #ffd36b)}}
+#stage .spot-title:after{content:" 🎄✨"}
+#stage .leader-tag:after{content:" 🎁"}
+#stage .ch-head:after{content:" ❄️"}
+@media(prefers-reduced-motion:reduce){#stage .leader-ring:before,#stage .leader-bar em{animation:none!important}}
 </style>
 </head>
 <body>
