@@ -819,6 +819,38 @@ h1 span{color:var(--pink)}
 #stage .live{border-color:#69edb1aa!important;color:#a6ffd0!important;background:linear-gradient(100deg,#123c2a,#101a25)!important}
 @media(prefers-reduced-motion:reduce){#stage .p-head:after,#stage .snow-cap i,#stage #raceTrack .track-car,#stage #raceTrack .track-road:before{animation:none!important}}
 
+
+/* PORTWATCH LAB + VISUAL PASS 2026-12-12: no overlap, bigger race text, clearer leader */
+#stage .hero{height:134px!important;align-items:center!important}
+#stage h1{font-size:54px!important;line-height:1.02!important;margin-top:10px!important}
+#stage .subtitle{font-size:17px!important;line-height:1.25!important;margin-top:10px!important;color:#c6cbe0!important}
+#stage .content{height:701px!important}
+#stage .section-title{flex-basis:32px!important;margin-bottom:6px!important}
+#stage .section-title h2{font-size:22px!important}
+#stage .section-title small{font-size:12px!important;letter-spacing:1.2px!important;font-weight:900!important;color:#9fe8c0!important}
+#stage .build-page-label{font-size:11px!important;color:#b9d7ff!important}
+#stage #raceTrack{flex-basis:88px!important;height:88px!important;min-height:88px!important;padding:7px 14px!important;border-radius:14px!important}
+#stage #raceTrack .track-head{flex-basis:16px!important;height:16px!important;margin-bottom:3px!important}
+#stage #raceTrack .track-title{font-size:12px!important;line-height:16px!important}
+#stage #raceTrack .track-legend{font-size:9.5px!important;line-height:14px!important;color:#c9d9f2!important}
+#stage #raceTrack .track-lane{flex-basis:14px!important;height:14px!important;min-height:14px!important;grid-template-columns:170px minmax(0,1fr) 64px!important}
+#stage #raceTrack .track-name{font-size:11px!important;line-height:13px!important}
+#stage #raceTrack .track-road{height:8px!important}
+#stage #raceTrack .track-car{font-size:17px!important;line-height:18px!important;top:-12px!important}
+#stage #raceTrack .track-percent{font-size:11px!important;line-height:13px!important}
+#stage .cards .project.leader{border-color:#ffd36bcc!important;box-shadow:0 0 0 1px #ffd36b55,0 16px 38px #0009,0 0 38px #ffd36b2b,inset 0 1px #ffffff30!important}
+#stage .cards .project.leader .rank{color:#ffe08a!important;text-shadow:0 0 12px #ffd36b88!important}
+#stage .cards .project.leader .build-score{border-color:#ffd36b!important;box-shadow:0 0 24px #ffd36b44,inset 0 0 16px #ffd36b22!important}
+#stage .cards .project .big-metric span{font-size:9.5px!important}
+#stage .cards .project .big-metric b{font-size:13px!important}
+#stage .cards .project .card-footer span{font-size:9.5px!important}
+#stage .standing-meta{display:block;margin-top:5px;font-size:12px;line-height:1.25;font-weight:800;letter-spacing:.4px;color:#aebbd2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage .standings-heading small{color:#9fe8c0!important;letter-spacing:1px!important}
+#stage .milestones h3,#stage .goals h3{font-size:16px!important;letter-spacing:1.2px!important}
+#stage .activity-item p{font-size:11px!important;line-height:1.4!important}
+#stage .hero-right b{font-size:23px!important}
+#stage .hero-right span{display:block;max-width:430px;line-height:1.45!important;color:#b9c6dc!important}
+
 </style>
 </head>
 <body>
@@ -832,13 +864,13 @@ h1 span{color:var(--pink)}
     <div>
       <div class="kicker">THE RACE TO LEONIDA</div>
       <h1>WHO GETS <span>GTA VI RUNNING ON PC</span> FIRST?</h1>
-      <div class="subtitle">Community projects · Technical milestones · Verified evidence</div>
+      <div class="subtitle">Community-tested builds · PortWatch Lab · Verified evidence</div>
     </div>
     <div class="hero-right"><b id="raceState">THE RACE IS LIVE</b><span id="updated">Waiting for project data</span></div>
   </section>
   <main class="content">
     <section class="race">
-      <div class="section-title"><h2>🏆 PROJECT LEADERBOARD</h2><small>RANKED BY VERIFIED MILESTONES</small></div>
+      <div class="section-title"><h2>🏆 PROJECT LEADERBOARD</h2><small>RANKED BY PORTWATCH LAB SCORE</small></div>
       <div class="build-page-label" id="buildPageLabel">SYNCING BUILD INTELLIGENCE</div>
       <div id="raceTrack" aria-label="Live project race track"></div>
       <div class="cards" id="projects">
@@ -854,7 +886,7 @@ h1 span{color:var(--pink)}
         <div class="news-top"><span class="news-label">▸ LIVE INTELLIGENCE BRIEFING</span><span class="news-counter" id="newsCounter">UPDATING</span></div>
         <div id="newsHeadline">Waiting for the latest project intelligence</div>
         <div id="newsBody">The briefing rotates through verified milestones, repository activity, hardware support and reported performance.</div>
-        <div id="newsSource">DATA: PORTWATCH + GITHUB</div>
+        <div id="newsSource">DATA: PORTWATCH LAB + GITHUB</div>
       </section>
       <section class="milestones">
         <h3>⚡ LATEST GITHUB ACTIVITY</h3>
@@ -884,8 +916,9 @@ if(snowLayer&&!snowLayer.children.length){
  for(let i=0;i<0;i++){const flake=document.createElement('i');flake.className='snowflake';flake.textContent=i%5===0?'❄':'·';flake.style.setProperty('--left',((i*37)%100)+'%');flake.style.setProperty('--size',(8+(i%5)*3)+'px');flake.style.setProperty('--opacity',(0.22+(i%6)*.1).toFixed(2));flake.style.setProperty('--duration',(12+(i%13)*1.7)+'s');flake.style.setProperty('--delay',(-((i*1.73)%25))+'s');flake.style.setProperty('--drift',(((i%9)-4)*22)+'px');snowLayer.appendChild(flake)}
 }
 
-const PORTWATCH_RAW_URL='https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json';
-let portWatchCache=null,portWatchCacheAt=0;
+const PORTWATCH_TRACKER_URLS=['https://portwatch-vi.xyz/data/tracker.json','https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json'];
+const PORTWATCH_COMMUNITY_URLS=['https://portwatch-vi.xyz/data/community.json','https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/community.json'];
+let portWatchCache=null,portWatchCommunityCache=null,portWatchCacheAt=0;
 const $=s=>document.querySelector(s);
 function fit(){const scale=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${scale})`;$('#stage').style.left=((innerWidth-1920*scale)/2)+'px';$('#stage').style.top=((innerHeight-1080*scale)/2)+'px'}
 addEventListener('resize',fit);fit();
@@ -1038,7 +1071,8 @@ function playProgressSound(){
 
 function pctValue(value){if(value===null||value===undefined||value===''||value==='unknown')return null;const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(100,n*100)):null}
 function scoreBuild(p){
- // PortWatch VI scoring.js — exact 0–100 model.
+ if(Number.isFinite(Number(p.labScore)))return Math.round(Math.min(100,Math.max(0,Number(p.labScore)))*10)/10;
+ // PortWatch VI scoring.js — exact 0–100 model (fallback for tracker-only data).
  const clamp01=v=>Number.isFinite(+v)?Math.min(1,Math.max(0,+v)):0;
  const g=p.groundwork||{},t=p.gta||{};
  const weights={loader:.20,shaders:.28,graphics:.32,proven:.20};
@@ -1073,8 +1107,10 @@ function projectCard(p,i){
  const playable=Number(t.playable)>0;
  const groundworkMetrics=[['LOADER',pctValue(g.loader)],['SHADERS',pctValue(g.shaders)],['GRAPHICS LAYER',pctValue(g.graphics)],['PROVEN ELSEWHERE',pctValue(g.proven)]];
  const qualityMetrics=[['STORY',pctValue(t.story)],['RENDERING',pctValue(t.render)],['PERFORMANCE',fpsKnown?Math.min(100,fps/30*100):null],['STABILITY',typeof t.stability==='number'?pctValue(t.stability):null]];
- const metrics=(playable?[...qualityMetrics,...groundworkMetrics]:groundworkMetrics).filter(x=>x[1]!==null&&x[1]>0).slice(0,4);
- const status=p.nuked?'REPOSITORY REMOVED':p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'UNDER REVIEW';
+ const labTracks=p.labTracks||null;
+ const labMetrics=labTracks?[['FRAME RATE',pctValue(labTracks.perf)],['FIDELITY',pctValue(labTracks.render)],['MEMORY FIT',pctValue(labTracks.memory)],['WORKS FOR TESTERS',pctValue(p.worksShare)]]:[];
+ const metrics=(labMetrics.length?labMetrics:(playable?[...qualityMetrics,...groundworkMetrics]:groundworkMetrics)).filter(x=>x[1]!==null&&x[1]>0).slice(0,4);
+ const status=p.nuked?'REPOSITORY REMOVED':p.labScore!==undefined?'PORTWATCH LAB · COMMUNITY TESTED':p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'UNDER REVIEW';
  const scoreText=score>0?score.toFixed(1)+'%':'NOT SCORED';
  const scoreWidth=score>0?Math.max(0,Math.min(100,score)):0;
  const scoreColor=score>=70?'#63f2bd':score>=40?'#ffc86b':'#68caff';
@@ -1082,12 +1118,12 @@ function projectCard(p,i){
  const metricHtml=metrics.length?metrics.map(([label,value])=>'<div class="big-metric"><div><span>'+esc(label)+'</span><b>'+value.toFixed(0)+'%</b></div><i><em style="width:'+Math.min(100,value)+'%"></em></i></div>').join(''):'<div class="no-metrics">NO NON-ZERO VERIFIED METRICS REPORTED</div>';
  return '<article class="project '+(!p.nuked?'build-active ':'')+'build-'+tone+' '+(i===0?'leader ':'')+(p.nuked?'is-removed':'')+'">'+
  '<div class="build-glow"></div><div class="snow-cap" aria-hidden="true"><i>❄</i><i>✦</i><i>❄</i></div><div class="p-head"><span class="rank">'+(i===0?'★ RACE LEADER':'#'+(i+1)+' TRACKED BUILD')+'</span></div>'+
- '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score-stack"><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>TOTAL PROGRESS</small></div></div></div>'+
+  '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score-stack"><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>'+(p.labScore!==undefined?'LAB SCORE':'TOTAL PROGRESS')+'</small></div></div></div>'+
  '<div class="build-status-row">'+(p.nuked?'<span class="tow-mark" aria-label="Towed repository">🚛 <i></i>⛓</span>':'')+'<span class="tag '+(p.nuked?'removed-status':'')+'">'+(p.nuked?'REPOSITORY REMOVED':status)+'</span></div>'+
- '<div class="priority-stats"><div class="gpu-focus"><span>GPU / HARDWARE'+(vendor.includes('AMD')?' <i class="amd-square" aria-label="AMD"></i>':'')+'</span><strong class="'+gpuClass+'">'+esc(gpuLabel)+'</strong></div><div class="fps-focus"><span>REPORTED FPS</span><strong>'+(fpsKnown?fps.toFixed(0):'NOT REPORTED')+'</strong></div></div>'+
+ '<div class="priority-stats"><div class="gpu-focus"><span>GPU / HARDWARE'+(vendor.includes('AMD')?' <i class="amd-square" aria-label="AMD"></i>':'')+'</span><strong class="'+gpuClass+'">'+esc(gpuLabel)+'</strong></div><div class="fps-focus"><span>REPORTED FPS</span><strong>'+(fpsKnown?(fps%1?fps.toFixed(1):fps.toFixed(0)):'NOT REPORTED')+'</strong></div></div>'+
 
  '<div class="card-metrics">'+metricHtml+'</div>'+
- '<div class="card-footer"><span>'+esc(p.approach||'APPROACH NOT SPECIFIED')+'</span><span>'+esc(p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'EVIDENCE UNDER REVIEW')+'</span></div></article>';
+  '<div class="card-footer"><span>'+esc(p.approach||'APPROACH NOT SPECIFIED')+'</span><span>'+esc(p.testers?Number(p.testers).toLocaleString('en-GB')+' TESTERS · '+Number(p.reports||0).toLocaleString('en-GB')+' REPORTS':p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'EVIDENCE UNDER REVIEW')+'</span></div></article>';
 }
 let buildPage=0,buildRotation=null,buildList=[],buildViewMode='cards';
 function videoEmbedFor(p){
@@ -1103,13 +1139,13 @@ function renderStandingsView(){
  const video=autoFootage?videoEmbedFor({gameplayUrl:autoFootage.url}):(leader?videoEmbedFor(leader):'');
  const footageProject=autoFootage?.projectName||(leader?.name||leader?.id||'TOP BUILD');
  const videoId=(video.match(/embed\/([A-Za-z0-9_-]{11})/)||[])[1]||'';
- const rows=top.map((p,i)=>'<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>').join('');
+ const rows=top.map((p,i)=>{const fps=Number(p.gta?.fps??p.fps);const meta=[Number.isFinite(fps)&&fps>0?fps.toFixed(1)+' FPS':null,p.testers?Number(p.testers).toLocaleString('en-GB')+' testers':null,p.rt?'RT '+(p.rt==='on'?'ON':'OFF'):null].filter(Boolean).join(' · ');return '<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+(meta?'<small class="standing-meta">'+esc(meta)+'</small>':'')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>'}).join('');
  const scene=$('#standingsScene');
  if(!scene)return;
  scene.style.display='grid';
  $('#cardsScene').style.display='none';
  $('#projects').classList.add('standings-mode');
- $('#standingsBoard').innerHTML='<div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH VERIFIED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% PLAYABLE</div>';
+ $('#standingsBoard').innerHTML='<div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH LAB</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% LAB SCORE</div>';
  $('#gameplayTitle').textContent='🏁 '+(video?(autoFootage?'GAMEPLAY FOUND · UNVERIFIED':'PROJECT-SUPPLIED GAMEPLAY'):'GAMEPLAY FOOTAGE · SEARCHING YOUTUBE');
  $('#gameplayProject').textContent=video?footageProject:'REFERENCE FOOTAGE · NOT THE CURRENT #1 BUILD';
  $('#gameplayCaption').textContent=video?(autoFootage?'PUBLIC YOUTUBE VIDEO · '+(autoFootage.projectName||'TRACKED PROJECT')+' · NOT BUILD-VERIFIED':'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION'):'AUTOMATIC SEARCH · RESULTS CACHED TO REDUCE API QUOTA';
@@ -1128,7 +1164,7 @@ function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
  const top=buildList.slice(0,4);
  if(!top.length){track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">WAITING FOR VERIFIED BUILDS</span></div>';return;}
- track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">FINISH LINE = 100% PLAYABLE · PORTWATCH VERIFIED</span></div>'+
+ track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">FINISH = 100% LAB SCORE · COMMUNITY TESTED</span></div>'+
  top.map((p,i)=>{const score=Math.max(0,Math.min(100,scoreBuild(p)));return '<div class="track-lane '+(p.nuked?'towed-lane':'')+'"><span class="track-name">'+(i+1)+'. '+esc(p.name||p.id||p.repo||'BUILD')+'</span><div class="track-road"><div class="track-progress" style="--progress:'+score+'%"><span class="track-car '+(p.nuked?'track-car-towed':'')+'">'+(p.nuked?'🚛':i===0?'🏎️':'🚗')+'</span></div></div><b class="track-percent">'+score.toFixed(1)+'%</b></div>';}).join('');
 }
 
@@ -1232,11 +1268,24 @@ function render(s){
    $("#goals").classList.add("goal-pop");
  }
 
- const events=(s.events||[]).slice(0,7);
- $('#events').innerHTML=events.length?events.map((e,i)=>`<article class="activity-item" style="animation-delay:${i*70}ms"><div class="activity-head"><b><a href="${esc(e.url||'#')}" target="_blank" rel="noopener">${esc(e.title||'GitHub activity')}</a></b><span class="activity-kind">${esc((e.category||'actividad').toUpperCase())}</span></div><div class="activity-repo">${esc(e.repo||'Repository')} · ${esc(e.actor||'GitHub')}</div><p>${esc(e.description||'Actividad pública detectada.')}</p>${e.detail?'<div class="activity-files">'+esc(e.detail)+'</div>':''}${Array.isArray(e.files)&&e.files.length?'<div class="activity-files">ARCHIVOS: '+e.files.map(esc).join(' · ')+'</div>':''}<time data-date="${esc(e.createdAt)}">${ago(e.createdAt)}</time></article>`).join(''):'<div class="empty">Waiting for public repository activity…</div>';
+ const cleanActivity=value=>String(value||'')
+  .replace(/Error consultando/gi,'Repository unavailable')
+  .replace(/Nuevo seguimiento/gi,'New star')
+  .replace(/Repositorio bifurcado/gi,'Repository forked')
+  .replace(/Incidencia opened/gi,'Issue opened')
+  .replace(/Nueva actividad/gi,'New activity')
+  .replace(/Actividad pública detectada\.?/gi,'Public repository activity detected.')
+  .replace(/\bactividad\b/gi,'activity')
+  .replace(/\bARCHIVOS\b/g,'FILES');
+ const events=(s.events||[])
+  .filter(e=>!/HTTP\s*451|Error consultando/i.test([e.title,e.description,e.detail,e.category].join(' ')))
+  .map(e=>({...e,title:cleanActivity(e.title),description:cleanActivity(e.description),detail:cleanActivity(e.detail),category:cleanActivity(e.category)}))
+  .slice(0,7);
+ $('#events').innerHTML=events.length?events.map((e,i)=>`<article class="activity-item" style="animation-delay:${i*70}ms"><div class="activity-head"><b><a href="${esc(e.url||'#')}" target="_blank" rel="noopener">${esc(e.title||'GitHub activity')}</a></b><span class="activity-kind">${esc((e.category||'activity').toUpperCase())}</span></div><div class="activity-repo">${esc(e.repo||'Repository')} · ${esc(e.actor||'GitHub')}</div><p>${esc(e.description||'Public repository activity detected.')}</p>${e.detail?'<div class="activity-files">'+esc(e.detail)+'</div>':''}${Array.isArray(e.files)&&e.files.length?'<div class="activity-files">FILES: '+e.files.map(esc).join(' · ')+'</div>':''}<time data-date="${esc(e.createdAt)}">${ago(e.createdAt)}</time></article>`).join(''):'<div class="empty">Waiting for public repository activity…</div>';
  trackGithubActivity(events);
- $('#updated').textContent=s.lastUpdated?'UPDATED '+new Date(s.lastUpdated).toLocaleTimeString('en-GB'):'Waiting for data';
- $('#raceState').textContent=ps.length?`${ps.length} PROJECTS TRACKED`:'THE RACE IS LIVE';
+ const labWhen=s.portwatchUpdated?new Date(s.portwatchUpdated):null;
+ $('#updated').textContent=labWhen&&!Number.isNaN(labWhen)?'PORTWATCH LAB UPDATED '+labWhen.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+(s.portwatchTotals?.testers?' · '+Number(s.portwatchTotals.testers).toLocaleString('en-GB')+' TESTERS':''):s.lastUpdated?'UPDATED '+new Date(s.lastUpdated).toLocaleTimeString('en-GB'):'Waiting for data';
+ $('#raceState').textContent=ps.length?`${ps.length} LAB BUILDS RANKED`:'THE RACE IS LIVE';
 }
 let seenGithubIds = null;
 const githubSeenKey = "gta6-pc-race-seen-github-events-v1";
@@ -1265,24 +1314,85 @@ function trackGithubActivity(events){
 function updateActivityTimes(){
  document.querySelectorAll('.activity-item time[data-date]').forEach(t=>{t.textContent=ago(t.dataset.date)});
 }
+async function fetchJsonFrom(urls){
+ let lastError=null;
+ for(const url of urls){
+  try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();}
+  catch(error){lastError=error}
+ }
+ throw lastError||new Error('No data source answered');
+}
+function labProjectsFrom(community,tracker){
+ const nuked=new Set((tracker?.nukedBuilds||[]).map(n=>n.lab).filter(Boolean));
+ const efforts=new Map((tracker?.efforts||[]).map(e=>[e.id,e]));
+ const ranked=[];
+ for(const [id,build] of Object.entries(community?.builds||{})){
+  if((build.status??'testing')!=='testing'||nuked.has(id))continue;
+  const views=[];
+  for(const mode of ['on','off']){
+   const m=build.modes?.[mode];
+   if(!m)continue;
+   const score=Number(m.lab?.score??m.score);
+   const testers=Number(m.testers??(build.rt===mode?build.testers:0))||0;
+   const need=m.need||build.need||{};
+   const counts=testers>=25&&Object.values(need).every(v=>!Number(v));
+   if(Number.isFinite(score)&&counts)views.push({mode,m,score,testers});
+  }
+  views.sort((a,b)=>b.score-a.score||b.testers-a.testers);
+  const best=views[0];
+  if(!best)continue;
+  const m=best.m,effort=efforts.get(build.effortId)||{};
+  const vendors=Object.entries(m.byVendor||build.byVendor||{}).filter(([,v])=>Number(v?.reports)>0).map(([k])=>k);
+  ranked.push({
+   ...effort,
+   id,name:build.name||id,repo:build.repo||effort.repo||null,
+   labScore:best.score,verifiedProgress:best.score,
+   labTracks:m.lab?.tracks||build.lab?.tracks||null,
+   gta:m.gta||build.gta||{},gpu:vendors.length?vendors:(effort.gpu||[]),
+   verification:'portwatch',nuked:null,rt:best.mode,
+   testers:best.testers,reports:Number(m.reports??build.reports)||0,
+   worksShare:m.worksShare??build.worksShare,crashesPerHour:m.crashesPerHour??build.crashesPerHour,
+   approach:'PORTWATCH LAB · RT '+(best.mode==='on'?'ON':'OFF'),
+   summary:effort.summary||('Community-tested in PortWatch Lab by '+best.testers.toLocaleString('en-GB')+' testers at 1440p upscaled to 4K, no frame generation.'),
+   evidenceSummary:effort.summary||'PortWatch Lab community score',
+   assessedAt:String(community.updated||'').slice(0,10)
+  });
+ }
+ return ranked.sort((a,b)=>b.labScore-a.labScore||b.testers-a.testers);
+}
 async function enrichPortWatch(state){
  try{
   if(!portWatchCache||Date.now()-portWatchCacheAt>120000){
-   const response=await fetch(PORTWATCH_RAW_URL,{cache:'no-store'});
-   if(!response.ok)throw new Error('PortWatch HTTP '+response.status);
-   const raw=await response.json();
-   if(Array.isArray(raw.efforts)){portWatchCache=raw;portWatchCacheAt=Date.now();}
+   const [tracker,community]=await Promise.allSettled([fetchJsonFrom(PORTWATCH_TRACKER_URLS),fetchJsonFrom(PORTWATCH_COMMUNITY_URLS)]);
+   if(tracker.status==='fulfilled'&&Array.isArray(tracker.value.efforts))portWatchCache=tracker.value;
+   if(community.status==='fulfilled'&&community.value.builds)portWatchCommunityCache=community.value;
+   if(portWatchCache||portWatchCommunityCache)portWatchCacheAt=Date.now();
   }
   if(portWatchCache){
    state.portwatchNews=Array.isArray(portWatchCache.news)?portWatchCache.news:[];
-   state.portwatchUpdated=portWatchCache.updated||null;
+  }
+  state.portwatchUpdated=portWatchCommunityCache?.updated||portWatchCache?.updated||null;
+  state.portwatchTotals=portWatchCommunityCache?.totals||null;
+  const labProjects=portWatchCommunityCache?labProjectsFrom(portWatchCommunityCache,portWatchCache):[];
+  if(labProjects.length>=4){
+   state.projects=labProjects;
+  }else if(portWatchCache){
    const efforts=(portWatchCache.efforts||[]).filter(p=>p.tier==='tracked');
    state.projects=efforts.map(p=>({...p,verifiedProgress:scoreBuild(p),evidenceSummary:p.summary||p.evidence||''}));
   }
- }catch(error){console.warn('PortWatch detail feed temporarily unavailable:',error)}
+ }catch(error){console.warn('PortWatch feed temporarily unavailable:',error)}
  return state;
 }
-async function poll(){try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const state=await r.json();render(await enrichPortWatch(state))}catch(e){$('#updated').textContent='DATA TEMPORARILY UNAVAILABLE';$('#projects').innerHTML='<div class="project"><div class="empty">Unable to refresh data. Unverified figures will not be displayed.</div></div>'}}
+async function poll(){
+ let state={projects:[],events:[],goals:[]};
+ try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);state=await r.json();}
+ catch(e){console.warn('Worker API unavailable, showing PortWatch data only:',e)}
+ try{
+  const enriched=await enrichPortWatch(state);
+  if((enriched.projects||[]).length)render(enriched);
+  else throw Error('No PortWatch projects available');
+ }catch(e){$('#updated').textContent='DATA TEMPORARILY UNAVAILABLE';$('#projects').innerHTML='<div class="project"><div class="empty">Unable to refresh data. Unverified figures will not be displayed.</div></div>'}
+}
 let toastTimer;
 let latestPublicState=null;
 let chatId=null;
@@ -1326,7 +1436,7 @@ function formatCommandReply(command){
  const label=p=>p.name||p.id||p.repo||'Unnamed project';
  const status=p=>p.nuked?'REPOSITORY REMOVED':p.repo?'Public repository':'Private / no public repository';
  const summary=p=>String(p.summary||p.evidenceSummary||'').trim();
- if(command==='!ayuda')return 'LIVE COMMANDS\n!status — race overview and project count\n!leader — leading build, PortWatch score and hardware\n!progress — top 3 builds and their progress\n!teams — tracked teams, repositories and availability';
+ if(command==='!ayuda')return 'LIVE COMMANDS\n!status — race overview and project count\n!leader — leading build, PortWatch Lab score and hardware\n!progress — top 3 builds and their progress\n!teams — tracked teams, repositories and availability';
  if(command==='!estado'){
   if(!projects.length)return 'No project data is available yet.';
   const leader=projects[0],publicCount=projects.filter(p=>p.repo&&!p.nuked).length,removed=projects.filter(p=>p.nuked).length;
@@ -1335,17 +1445,17 @@ function formatCommandReply(command){
  if(command==='!mejor'||command==='!leader'){
   if(!projects.length)return 'There is not enough PortWatch data to identify a leader yet.';
   const p=projects[0],g=p.gta||{};
-  const details=[label(p)+' · '+pct(p)+'% PORTWATCH',phase(p),gpu(p),fps(p)];
+  const details=[label(p)+' · '+pct(p)+'% PORTWATCH LAB',phase(p),gpu(p),fps(p)];
   if(Number(g.story)>0)details.push('Story '+Math.round(Number(g.story)*100)+'%');
   if(Number(g.render)>0)details.push('Rendering '+Math.round(Number(g.render)*100)+'%');
   if(p.repo)details.push('Repo: '+p.repo);
   if(p.nuked)details.push('REPOSITORY REMOVED');
   if(summary(p))details.push(summary(p));
-  return '🏆 PORTWATCH LEADER\n'+details.join('\n');
+  return '🏆 PORTWATCH LAB LEADER\n'+details.join('\n');
  }
  if(command==='!porcentaje'||command==='!progress'){
   if(!projects.length)return 'No verified PortWatch progress is available yet.';
-  return 'PORTWATCH PROGRESS · TOP 3\n'+projects.slice(0,3).map((p,i)=>(i+1)+'. '+label(p)+' — '+pct(p)+'%\n'+phase(p)+' · '+gpu(p)+' · '+fps(p)+(p.nuked?' · REPOSITORY REMOVED':'')).join('\n');
+  return 'PORTWATCH LAB · TOP 3\n'+projects.slice(0,3).map((p,i)=>(i+1)+'. '+label(p)+' — '+pct(p)+'%\n'+phase(p)+' · '+gpu(p)+' · '+fps(p)+(p.nuked?' · REPOSITORY REMOVED':'')).join('\n');
  }
  if(command==='!equipo'||command==='!teams'){
   if(!projects.length)return 'No tracked teams are available at the moment.';
