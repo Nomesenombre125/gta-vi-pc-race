@@ -885,6 +885,36 @@ h1 span{color:var(--pink)}
 #stage .gameplay-head b:before{content:"🛷 "}
 #stage .section-title small:after{content:" · 🎁"}
 @media(prefers-reduced-motion:reduce){#stage #snowLayer .snowflake,#stage .cards .project.leader:after{animation:none!important}}
+
+/* RACE TRACK REDESIGN 2026-12-12: proper lanes, cars facing right on the road */
+#stage #raceTrack{flex-basis:124px!important;height:124px!important;min-height:124px!important;padding:8px 16px 10px!important;border-radius:16px!important;background:linear-gradient(100deg,#071a26f2,#10162bf2 52%,#1b102af2)!important;border:1px solid #69edb166!important}
+#stage #raceTrack .track-head{flex-basis:18px!important;height:18px!important;margin-bottom:5px!important}
+#stage #raceTrack .track-title{font-size:13px!important;line-height:18px!important;color:#ffe08a!important}
+#stage #raceTrack .track-legend{font-size:10px!important;color:#c9d9f2!important}
+#stage #raceTrack .track-lane{flex-basis:21px!important;height:21px!important;min-height:21px!important;display:grid!important;grid-template-columns:178px minmax(0,1fr) 70px!important;gap:12px!important;align-items:center!important;border-top:1px dashed #ffffff1f!important;overflow:visible!important}
+#stage #raceTrack .track-lane.leader-lane{background:linear-gradient(90deg,#ffd36b14,transparent 55%)!important;border-radius:8px}
+#stage #raceTrack .track-name{font-size:12px!important;line-height:15px!important;font-weight:950!important;color:#f2f6ff!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#stage #raceTrack .leader-lane .track-name{color:#ffe08a!important}
+#stage #raceTrack .track-road{height:13px!important;border-radius:7px!important;background:linear-gradient(180deg,#2b3448,#171d2c)!important;box-shadow:inset 0 1px #ffffff2b,inset 0 -2px 4px #000a!important;position:relative!important;overflow:visible!important}
+#stage #raceTrack .track-road:before{content:""!important;position:absolute!important;left:6px!important;right:14px!important;top:50%!important;height:2px!important;transform:translateY(-50%)!important;background:repeating-linear-gradient(90deg,#ffffffcc 0 18px,transparent 18px 34px)!important;opacity:.75!important;animation:none!important}
+#stage #raceTrack .track-road:after{content:"🏁"!important;position:absolute!important;right:-4px!important;top:-9px!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font-size:15px!important;line-height:15px!important}
+#stage #raceTrack .track-progress{position:absolute!important;left:0!important;top:0!important;height:100%!important;width:var(--progress)!important;border-radius:7px!important;background:linear-gradient(90deg,#69edb155,#36e6d099)!important;box-shadow:0 0 14px #36e6d055!important}
+#stage #raceTrack .leader-lane .track-progress{background:linear-gradient(90deg,#ffd36b66,#ffb84dcc)!important;box-shadow:0 0 16px #ffd36b66!important}
+#stage #raceTrack .track-car{position:absolute!important;right:-17px!important;top:auto!important;bottom:-3px!important;width:36px!important;height:19px!important;font-size:0!important;line-height:0!important;animation:carDrive .7s ease-in-out infinite alternate!important;filter:drop-shadow(0 3px 4px #000a)!important}
+#stage #raceTrack .track-car svg{display:block;width:36px;height:19px;overflow:visible}
+@keyframes carDrive{from{transform:translateY(0)}to{transform:translateY(-1px)}}
+#stage #raceTrack .track-percent{font-size:13px!important;line-height:16px!important;font-weight:1000!important;text-align:right!important;color:#fff!important}
+#stage #raceTrack .leader-lane .track-percent{color:#ffe08a!important;text-shadow:0 0 12px #ffd36b88!important}
+@media(prefers-reduced-motion:reduce){#stage #raceTrack .track-car{animation:none!important}}
+
+/* REFRESH TIMER */
+#stage #refreshTimer{margin-top:9px;text-align:left}
+#stage #refreshLabel{display:flex;justify-content:space-between;font-size:10px;font-weight:950;letter-spacing:1.1px;color:#8af5b8}
+#stage #refreshLabel b{color:#fff;font-size:11px}
+#stage #refreshBar{height:6px;margin-top:5px;border-radius:20px;background:#ffffff1f;overflow:hidden}
+#stage #refreshBar i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#69edb1,#36e6d0,#ffd36b);box-shadow:0 0 10px #69edb188;transition:width .25s linear}
+#stage #refreshTimer.checking #refreshLabel{color:#ffd36b}
+#stage #refreshTimer.failed #refreshLabel{color:#ff8795}
 </style>
 </head>
 <body>
@@ -900,7 +930,7 @@ h1 span{color:var(--pink)}
       <h1>WHO GETS <span>GTA VI RUNNING ON PC</span> FIRST?</h1>
       <div class="subtitle">Community-tested builds · PortWatch Lab · Verified evidence</div>
     </div>
-    <div class="hero-right"><b id="raceState">THE RACE IS LIVE</b><span id="updated">Waiting for project data</span></div>
+    <div class="hero-right"><b id="raceState">THE RACE IS LIVE</b><span id="updated">Waiting for project data</span><div id="refreshTimer"><div id="refreshLabel"><span>⏱ UPDATED</span><b id="refreshAgo">CHECKING…</b></div><div id="refreshBar"><i id="refreshFill"></i></div></div></div>
   </section>
   <main class="content">
     <section class="race">
@@ -953,6 +983,21 @@ if(snowLayer&&!snowLayer.children.length){
 const PORTWATCH_TRACKER_URLS=['https://gta-vi-pc-race-api.nomesenombre17.workers.dev/api/portwatch-tracker','https://portwatch-vi.xyz/data/tracker.json','https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json'];
 const PORTWATCH_COMMUNITY_URLS=['https://gta-vi-pc-race-api.nomesenombre17.workers.dev/api/portwatch-community','https://portwatch-vi.xyz/data/community.json','https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/community.json'];
 let portWatchCache=null,portWatchCommunityCache=null,portWatchCacheAt=0;
+let lastPortWatchCheckOkAt=0,portWatchChecking=false,portWatchCheckFailed=false;
+const PORTWATCH_CHECK_MS=60000;
+function updateRefreshTimer(){
+ const box=document.querySelector('#refreshTimer'),ago=document.querySelector('#refreshAgo'),fill=document.querySelector('#refreshFill');
+ if(!box||!ago||!fill)return;
+ box.classList.toggle('checking',portWatchChecking);
+ box.classList.toggle('failed',portWatchCheckFailed&&!portWatchChecking);
+ if(portWatchChecking){ago.textContent='CHECKING…';fill.style.width='100%';return;}
+ if(!lastPortWatchCheckOkAt){ago.textContent=portWatchCheckFailed?'RETRYING…':'CHECKING…';fill.style.width='0%';return;}
+ const elapsed=Math.max(0,Date.now()-lastPortWatchCheckOkAt);
+ const secs=Math.floor(elapsed/1000);
+ ago.textContent=(portWatchCheckFailed?'RETRY · ':'')+secs+'s AGO';
+ fill.style.width=Math.min(100,elapsed/PORTWATCH_CHECK_MS*100)+'%';
+}
+setInterval(updateRefreshTimer,250);
 const $=s=>document.querySelector(s);
 function fit(){const scale=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${scale})`;$('#stage').style.left=((innerWidth-1920*scale)/2)+'px';$('#stage').style.top=((innerHeight-1080*scale)/2)+'px'}
 addEventListener('resize',fit);fit();
@@ -1198,11 +1243,12 @@ function renderStandingsView(){
 function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
  const top=buildList.slice(0,4);
+ const carSvg=color=>'<svg viewBox="0 0 44 24" aria-hidden="true"><path d="M3 17 L7 10 Q9 7 14 6 L24 5 Q31 5 36 10 L41 13 Q43 14 42 17 L41 18 L37 18 A5 5 0 0 0 27 18 L17 18 A5 5 0 0 0 7 18 L4 18 Q2 18 3 17 Z" fill="'+color+'"/><path d="M15 7 L23 6.5 L29 10 L14 10 Z" fill="#dff6ff" opacity=".92"/><circle cx="12" cy="18" r="4" fill="#111827" stroke="#e5e7eb" stroke-width="1.4"/><circle cx="32" cy="18" r="4" fill="#111827" stroke="#e5e7eb" stroke-width="1.4"/><circle cx="41" cy="14" r="1.6" fill="#fff7ae"/></svg>';
  if(!top.length){track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">WAITING FOR VERIFIED BUILDS</span></div>';return;}
- track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">FINISH = 100% LAB SCORE · COMMUNITY TESTED</span></div>'+
- top.map((p,i)=>{const score=Math.max(0,Math.min(100,scoreBuild(p)));return '<div class="track-lane '+(p.nuked?'towed-lane':'')+'"><span class="track-name">'+(i+1)+'. '+esc(p.name||p.id||p.repo||'BUILD')+'</span><div class="track-road"><div class="track-progress" style="--progress:'+score+'%"><span class="track-car '+(p.nuked?'track-car-towed':'')+'">'+(p.nuked?'🚛':i===0?'🏎️':'🚗')+'</span></div></div><b class="track-percent">'+score.toFixed(1)+'%</b></div>';}).join('');
+ const colors=['#ffd36b','#36e6d0','#ff7ab8','#69edb1'];
+ track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">START · 50% · 🏁 FINISH = 100% LAB SCORE</span></div>'+
+ top.map((p,i)=>{const score=Math.max(0,Math.min(100,scoreBuild(p)));const amd=Array.isArray(p.gpu)&&p.gpu.some(x=>String(x).toUpperCase()==='AMD');return '<div class="track-lane '+(i===0?'leader-lane ':'')+(p.nuked?'towed-lane':'')+'"><span class="track-name">'+(i===0?'🎅 ':'')+(i+1)+'. '+esc(p.name||p.id||p.repo||'BUILD')+(amd?'<i class="amd-square" title="AMD"></i>':'')+'</span><div class="track-road"><div class="track-progress" style="--progress:'+score+'%"><span class="track-car">'+carSvg(p.nuked?'#ff647b':colors[i])+'</span></div></div><b class="track-percent">'+score.toFixed(1)+'%</b></div>';}).join('');
 }
-
 function renderBuildPage(){
  renderRaceTrack();
  if(!buildList.length)return;
@@ -1414,11 +1460,17 @@ function labProjectsFrom(community,tracker){
 }
 async function enrichPortWatch(state){
  try{
-  if(!portWatchCache||Date.now()-portWatchCacheAt>120000){
+  if(!portWatchCache||Date.now()-portWatchCacheAt>55000){
+   portWatchChecking=true;updateRefreshTimer();
    const [tracker,community]=await Promise.allSettled([fetchJsonFrom(PORTWATCH_TRACKER_URLS),fetchJsonFrom(PORTWATCH_COMMUNITY_URLS)]);
    if(tracker.status==='fulfilled'&&Array.isArray(tracker.value.efforts))portWatchCache=tracker.value;
    if(community.status==='fulfilled'&&community.value.builds)portWatchCommunityCache=community.value;
+   const communityOk=community.status==='fulfilled'&&community.value.builds;
    if(portWatchCache||portWatchCommunityCache)portWatchCacheAt=Date.now();
+   portWatchChecking=false;
+   if(communityOk){lastPortWatchCheckOkAt=Date.now();portWatchCheckFailed=false;}
+   else portWatchCheckFailed=true;
+   updateRefreshTimer();
   }
   if(portWatchCache){
    state.portwatchNews=Array.isArray(portWatchCache.news)?portWatchCache.news:[];
@@ -1432,7 +1484,7 @@ async function enrichPortWatch(state){
    const efforts=(portWatchCache.efforts||[]).filter(p=>p.tier==='tracked');
    state.projects=efforts.map(p=>({...p,verifiedProgress:scoreBuild(p),evidenceSummary:p.summary||p.evidence||''}));
   }
- }catch(error){console.warn('PortWatch feed temporarily unavailable:',error)}
+ }catch(error){portWatchChecking=false;portWatchCheckFailed=true;updateRefreshTimer();console.warn('PortWatch feed temporarily unavailable:',error)}
  return state;
 }
 async function poll(){
