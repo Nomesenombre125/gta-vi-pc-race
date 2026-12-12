@@ -1130,14 +1130,15 @@ function videoEmbedFor(p){
  const raw=String(p.gameplayUrl||p.videoUrl||p.youtube||p.video||p.demoUrl||'').trim();
  if(!raw)return '';
  const match=raw.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
- return match?'https://www.youtube-nocookie.com/embed/'+match[1]+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1':'';
+ return match?'https://www.youtube-nocookie.com/embed/'+match[1]+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+match[1]:'';
 }
 function renderStandingsView(){
  const top=buildList.slice(0,4);
  const leader=top[0];
- const autoFootage=latestPublicState?.gameplay?.status==='found_unverified'&&latestPublicState.gameplay.url?latestPublicState.gameplay:null;
- const video=autoFootage?videoEmbedFor({gameplayUrl:autoFootage.url}):(leader?videoEmbedFor(leader):'');
- const footageProject=autoFootage?.projectName||(leader?.name||leader?.id||'TOP BUILD');
+ // Curated real gameplay only: never embed another race/tracker stream in Juan's own live.
+ const curatedGameplay={url:'https://www.youtube.com/watch?v=evi8JCodQrs',projectName:'vodka v0.5.5'};
+ const video=videoEmbedFor({gameplayUrl:curatedGameplay.url});
+ const footageProject=curatedGameplay.projectName;
  const videoId=(video.match(/embed\/([A-Za-z0-9_-]{11})/)||[])[1]||'';
  const rows=top.map((p,i)=>{const fps=Number(p.gta?.fps??p.fps);const meta=[Number.isFinite(fps)&&fps>0?fps.toFixed(1)+' FPS':null,p.testers?Number(p.testers).toLocaleString('en-GB')+' testers':null,p.rt?'RT '+(p.rt==='on'?'ON':'OFF'):null].filter(Boolean).join(' · ');return '<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+(meta?'<small class="standing-meta">'+esc(meta)+'</small>':'')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>'}).join('');
  const scene=$('#standingsScene');
@@ -1146,9 +1147,9 @@ function renderStandingsView(){
  $('#cardsScene').style.display='none';
  $('#projects').classList.add('standings-mode');
  $('#standingsBoard').innerHTML='<div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH LAB</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% LAB SCORE</div>';
- $('#gameplayTitle').textContent='🏁 '+(video?(autoFootage?'GAMEPLAY FOUND · UNVERIFIED':'PROJECT-SUPPLIED GAMEPLAY'):'GAMEPLAY FOOTAGE · SEARCHING YOUTUBE');
- $('#gameplayProject').textContent=video?footageProject:'REFERENCE FOOTAGE · NOT THE CURRENT #1 BUILD';
- $('#gameplayCaption').textContent=video?(autoFootage?'PUBLIC YOUTUBE VIDEO · '+(autoFootage.projectName||'TRACKED PROJECT')+' · NOT BUILD-VERIFIED':'PROJECT-SUPPLIED VIDEO · CHECK THE SOURCE AND BUILD VERSION'):'AUTOMATIC SEARCH · RESULTS CACHED TO REDUCE API QUOTA';
+ $('#gameplayTitle').textContent='🎮 REAL GAMEPLAY · VODKA v0.5.5';
+ $('#gameplayProject').textContent=leader&&String(leader.name||'').toLowerCase()==='vodka'?'CURRENT #1 BUILD GAMEPLAY':'REFERENCE GAMEPLAY · VODKA BUILD';
+ $('#gameplayCaption').textContent='PUBLIC YOUTUBE GAMEPLAY · VODKA v0.5.5 ON RTX 5080 · CREATOR-REPORTED BUILD';
  const screen=$('#gameplayScreen');
  let frame=screen.querySelector('iframe.community-clip');
  if(video){
@@ -1158,7 +1159,7 @@ function renderStandingsView(){
  }else if(!frame){
   screen.innerHTML='<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO MATCHING VIDEO FOUND</strong><p>Searching public YouTube footage related to tracked projects with available repositories. The panel will update when a suitable public video is found.</p><small>COMMUNITY FOOTAGE IS NOT AUTOMATICALLY VERIFIED AS A WORKING BUILD</small></div>';
  }
- $('#buildPageLabel').textContent='LIVE STANDINGS + COMMUNITY GAMEPLAY FOOTAGE · AUTO ROTATION';
+ $('#buildPageLabel').textContent='LIVE STANDINGS + REAL GAMEPLAY FOOTAGE · AUTO ROTATION';
 }
 function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
@@ -1180,9 +1181,10 @@ function renderBuildPage(){
  $('#standingsScene').style.display='none';
  $('#cardsScene').style.display='contents';
  const count=Math.min(4,buildList.length),start=(buildPage*count)%buildList.length;
- const page=[];for(let i=0;i<count;i++)page.push(buildList[(start+i)%buildList.length]);
- $('#cardsScene').innerHTML=page.map((p,i)=>projectCard(p,start+i)).join('');
- $('#buildPageLabel').textContent='BUILDS '+(start+1)+'–'+(start+count)+' / '+buildList.length+' · AUTO ROTATION';
+ const page=[];for(let i=0;i<count;i++){const rankIndex=(start+i)%buildList.length;page.push({project:buildList[rankIndex],rankIndex});}
+ $('#cardsScene').innerHTML=page.map(({project,rankIndex})=>projectCard(project,rankIndex)).join('');
+ const firstRank=start+1,lastRank=((start+count-1)%buildList.length)+1;
+ $('#buildPageLabel').textContent=(lastRank>=firstRank?'BUILDS #'+firstRank+'–#'+lastRank:'BUILDS #'+firstRank+'–#'+buildList.length+' + #1–#'+lastRank)+' / '+buildList.length+' · RANKED BY LAB SCORE · AUTO ROTATION';
 }
 
 let newsItems=[],newsIndex=0,newsRotation=null;
@@ -1214,7 +1216,7 @@ function render(s){
  latestPublicState=s;
  const sourceProjects=s.projects||[];
  const progressChanges=detectProjectProgress(sourceProjects);
- const ps=[...sourceProjects].sort((a,b)=>(b.verifiedProgress||0)-(a.verifiedProgress||0));
+ const ps=[...sourceProjects].sort((a,b)=>(b.verifiedProgress||0)-(a.verifiedProgress||0)||(b.testers||0)-(a.testers||0));
  updateNewsTicker(s,ps);
  buildList=ps;renderBuildPage();
 
@@ -1418,7 +1420,7 @@ function showCommandToast(user,command,message){
 function formatCommandReply(command){
  const state=latestPublicState;
  if(!state)return 'Project data is still refreshing. Please try again shortly.';
- const projects=[...(state.projects||[])].sort((a,b)=>(Number(b.verifiedProgress)||0)-(Number(a.verifiedProgress)||0));
+ const projects=[...(state.projects||[])].sort((a,b)=>(Number(b.verifiedProgress)||0)-(Number(a.verifiedProgress)||0)||(Number(b.testers)||0)-(Number(a.testers)||0));
  const pct=p=>(Math.max(0,Math.min(100,Number(p.verifiedProgress)||0))).toFixed(1);
  const gpu=p=>Array.isArray(p.gpu)&&p.gpu.length?p.gpu.join(' / '):'GPU not specified';
  const fps=p=>Number(p.gta&&p.gta.fps)>0?Number(p.gta.fps)+' FPS':'FPS not reported';
