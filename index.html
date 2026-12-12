@@ -1407,6 +1407,9 @@ h1 span{color:var(--pink)}
 /* v13b all bars violet-cyan, no DMCA label */
 #stage .shield-label{display:none!important}
 #stage .big-metric em,#stage .metric-track i,#stage .standing-row i em,#stage .ch-bar em{background:linear-gradient(90deg,#6d28d9,#2563eb 55%,#22d3ee)!important}
+
+/* v14 every bar violet-cyan */
+#stage .big-metric em,#stage .goal-bar em,#stage .updated-bar em,#stage .community-goals em{background:linear-gradient(90deg,#6d28d9,#2563eb 55%,#22d3ee)!important}
 </style>
 </head>
 <body>
@@ -1692,7 +1695,7 @@ function projectCard(p,i){
   '<div class="build-title-row"><div class="build-name-wrap"><h3>'+esc(p.name||p.id||'Unnamed build')+'</h3><div class="repo">'+esc(p.repo||'PUBLIC REPOSITORY NOT LISTED')+'</div></div><div class="build-score-stack"><div class="build-score" style="--score-color:'+scoreColor+'"><strong>'+scoreText+'</strong><small>'+(p.labScore!==undefined?'LAB SCORE':'TOTAL PROGRESS')+'</small></div></div></div>'+
  '<div class="build-status-row">'+(p.nuked?'<span class="tow-mark" aria-label="Towed repository">🚛 <i></i>⛓</span>':'')+'<span class="tag '+(p.nuked?'removed-status':'')+'">'+(p.nuked?'REPOSITORY REMOVED':status)+'</span></div>'+
   '<div class="main-progress"><div><span>LAB SCORE PROGRESS</span><b>'+scoreText+'</b></div><i><em style="width:'+scoreWidth+'%"></em></i></div>'+
- '<div class="priority-stats"><div class="gpu-focus"><span>GPU / HARDWARE'+(vendor.includes('AMD')?' <i class="amd-square" aria-label="AMD"></i>':'')+'</span><strong class="'+gpuClass+'">'+esc(gpuLabel)+'</strong></div><div class="fps-focus"><span>REPORTED FPS · TARGET 30</span><strong>'+(fpsKnown?(fps%1?fps.toFixed(1):fps.toFixed(0)):'NOT REPORTED')+'</strong><i class="fps-bar"><em style="width:'+(fpsKnown?Math.min(100,fps/30*100):0)+'%"></em></i></div></div>'+
+ '<div class="priority-stats"><div class="gpu-focus"><span>GPU / HARDWARE'+(vendor.includes('AMD')?' <i class="amd-square" aria-label="AMD"></i>':'')+'</span><strong class="'+gpuClass+'">'+gpuLabel+'</strong></div><div class="fps-focus"><span>REPORTED FPS · TARGET 30</span><strong>'+(fpsKnown?(fps%1?fps.toFixed(1):fps.toFixed(0)):'NOT REPORTED')+'</strong><i class="fps-bar"><em style="width:'+(fpsKnown?Math.min(100,fps/30*100):0)+'%"></em></i></div></div>'+
 
  '<div class="card-metrics">'+metricHtml+'</div>'+
   '<div class="card-footer"><span>'+esc(p.approach||'APPROACH NOT SPECIFIED')+'</span><span>'+esc(p.testers?Number(p.testers).toLocaleString('en-GB')+' TESTERS · '+Number(p.reports||0).toLocaleString('en-GB')+' REPORTS':p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'EVIDENCE UNDER REVIEW')+'</span></div></article>';
