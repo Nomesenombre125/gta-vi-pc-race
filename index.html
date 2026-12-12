@@ -1395,6 +1395,18 @@ h1 span{color:var(--pink)}
 #stage .mem-row{flex-direction:column!important;flex:1!important;gap:8px!important}
 #stage .mem-row span{flex:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
 #stage .rotation-restart{flex:0 0 calc((100% - 80px)/6)!important;align-self:stretch!important;flex-direction:column!important}
+
+/* v13 standings refresh */
+#stage .standings-board{background:linear-gradient(160deg,#141b38,#0b1020)!important;border-color:#22d3ee55!important}
+#stage .standing-row{border:1px solid #22d3ee33!important;background:#ffffff08!important;border-radius:14px!important}
+#stage .standings-heading strong{color:#fff!important;text-shadow:0 0 18px #22d3ee88!important}
+#stage .standings-foot{color:#a5f3fc!important}
+#stage #activityRadar{border-color:#22d3ee55!important}
+#stage .radar-label{color:#a5f3fc!important}
+
+/* v13b all bars violet-cyan, no DMCA label */
+#stage .shield-label{display:none!important}
+#stage .big-metric em,#stage .metric-track i,#stage .standing-row i em,#stage .ch-bar em{background:linear-gradient(90deg,#6d28d9,#2563eb 55%,#22d3ee)!important}
 </style>
 </head>
 <body>
@@ -1442,7 +1454,7 @@ h1 span{color:var(--pink)}
       </section>
     </aside>
   </main>
-  <div id="activityRadar"><span class="radar-dot"></span><span class="radar-label">LIVE ACTIVITY RADAR</span><div class="radar-bars"><i style="--h:7px;--speed:0.45s;--delay:-0s"></i><i style="--h:20px;--speed:0.5800000000000001s;--delay:-0.17s"></i><i style="--h:14px;--speed:0.71s;--delay:-0.34s"></i><i style="--h:8px;--speed:0.8400000000000001s;--delay:-0.51s"></i><i style="--h:21px;--speed:0.97s;--delay:-0.68s"></i><i style="--h:15px;--speed:1.1s;--delay:-0.8500000000000001s"></i><i style="--h:9px;--speed:1.23s;--delay:-1.02s"></i><i style="--h:22px;--speed:0.45s;--delay:-1.1900000000000002s"></i><i style="--h:16px;--speed:0.5800000000000001s;--delay:-1.36s"></i><i style="--h:10px;--speed:0.71s;--delay:-0s"></i><i style="--h:23px;--speed:0.8400000000000001s;--delay:-0.17s"></i><i style="--h:17px;--speed:0.97s;--delay:-0.34s"></i><i style="--h:11px;--speed:1.1s;--delay:-0.51s"></i><i style="--h:24px;--speed:1.23s;--delay:-0.68s"></i><i style="--h:18px;--speed:0.45s;--delay:-0.8500000000000001s"></i><i style="--h:12px;--speed:0.5800000000000001s;--delay:-1.02s"></i><i style="--h:25px;--speed:0.71s;--delay:-1.1900000000000002s"></i><i style="--h:19px;--speed:0.8400000000000001s;--delay:-1.36s"></i><i style="--h:13px;--speed:0.97s;--delay:-0s"></i><i style="--h:7px;--speed:1.1s;--delay:-0.17s"></i><i style="--h:20px;--speed:1.23s;--delay:-0.34s"></i><i style="--h:14px;--speed:0.45s;--delay:-0.51s"></i><i style="--h:8px;--speed:0.5800000000000001s;--delay:-0.68s"></i><i style="--h:21px;--speed:0.71s;--delay:-0.8500000000000001s"></i><i style="--h:15px;--speed:0.8400000000000001s;--delay:-1.02s"></i><i style="--h:9px;--speed:0.97s;--delay:-1.1900000000000002s"></i><i style="--h:22px;--speed:1.1s;--delay:-1.36s"></i><i style="--h:16px;--speed:1.23s;--delay:-0s"></i><i style="--h:10px;--speed:0.45s;--delay:-0.17s"></i><i style="--h:23px;--speed:0.5800000000000001s;--delay:-0.34s"></i><i style="--h:17px;--speed:0.71s;--delay:-0.51s"></i><i style="--h:11px;--speed:0.8400000000000001s;--delay:-0.68s"></i><i style="--h:24px;--speed:0.97s;--delay:-0.8500000000000001s"></i><i style="--h:18px;--speed:1.1s;--delay:-1.02s"></i><i style="--h:12px;--speed:1.23s;--delay:-1.1900000000000002s"></i><i style="--h:25px;--speed:0.45s;--delay:-1.36s"></i><i style="--h:19px;--speed:0.5800000000000001s;--delay:-0s"></i><i style="--h:13px;--speed:0.71s;--delay:-0.17s"></i><i style="--h:7px;--speed:0.8400000000000001s;--delay:-0.34s"></i><i style="--h:20px;--speed:0.97s;--delay:-0.51s"></i><i style="--h:14px;--speed:1.1s;--delay:-0.68s"></i><i style="--h:8px;--speed:1.23s;--delay:-0.8500000000000001s"></i></div><span class="radar-status" id="radarStatus">SCANNING REPOSITORIES</span></div>
+  <div id="activityRadar"><span class="radar-dot"></span><span class="radar-label">⚡ LAST ACTIVITY</span><div class="radar-bars"><i style="--h:7px;--speed:0.45s;--delay:-0s"></i><i style="--h:20px;--speed:0.5800000000000001s;--delay:-0.17s"></i><i style="--h:14px;--speed:0.71s;--delay:-0.34s"></i><i style="--h:8px;--speed:0.8400000000000001s;--delay:-0.51s"></i><i style="--h:21px;--speed:0.97s;--delay:-0.68s"></i><i style="--h:15px;--speed:1.1s;--delay:-0.8500000000000001s"></i><i style="--h:9px;--speed:1.23s;--delay:-1.02s"></i><i style="--h:22px;--speed:0.45s;--delay:-1.1900000000000002s"></i><i style="--h:16px;--speed:0.5800000000000001s;--delay:-1.36s"></i><i style="--h:10px;--speed:0.71s;--delay:-0s"></i><i style="--h:23px;--speed:0.8400000000000001s;--delay:-0.17s"></i><i style="--h:17px;--speed:0.97s;--delay:-0.34s"></i><i style="--h:11px;--speed:1.1s;--delay:-0.51s"></i><i style="--h:24px;--speed:1.23s;--delay:-0.68s"></i><i style="--h:18px;--speed:0.45s;--delay:-0.8500000000000001s"></i><i style="--h:12px;--speed:0.5800000000000001s;--delay:-1.02s"></i><i style="--h:25px;--speed:0.71s;--delay:-1.1900000000000002s"></i><i style="--h:19px;--speed:0.8400000000000001s;--delay:-1.36s"></i><i style="--h:13px;--speed:0.97s;--delay:-0s"></i><i style="--h:7px;--speed:1.1s;--delay:-0.17s"></i><i style="--h:20px;--speed:1.23s;--delay:-0.34s"></i><i style="--h:14px;--speed:0.45s;--delay:-0.51s"></i><i style="--h:8px;--speed:0.5800000000000001s;--delay:-0.68s"></i><i style="--h:21px;--speed:0.71s;--delay:-0.8500000000000001s"></i><i style="--h:15px;--speed:0.8400000000000001s;--delay:-1.02s"></i><i style="--h:9px;--speed:0.97s;--delay:-1.1900000000000002s"></i><i style="--h:22px;--speed:1.1s;--delay:-1.36s"></i><i style="--h:16px;--speed:1.23s;--delay:-0s"></i><i style="--h:10px;--speed:0.45s;--delay:-0.17s"></i><i style="--h:23px;--speed:0.5800000000000001s;--delay:-0.34s"></i><i style="--h:17px;--speed:0.71s;--delay:-0.51s"></i><i style="--h:11px;--speed:0.8400000000000001s;--delay:-0.68s"></i><i style="--h:24px;--speed:0.97s;--delay:-0.8500000000000001s"></i><i style="--h:18px;--speed:1.1s;--delay:-1.02s"></i><i style="--h:12px;--speed:1.23s;--delay:-1.1900000000000002s"></i><i style="--h:25px;--speed:0.45s;--delay:-1.36s"></i><i style="--h:19px;--speed:0.5800000000000001s;--delay:-0s"></i><i style="--h:13px;--speed:0.71s;--delay:-0.17s"></i><i style="--h:7px;--speed:0.8400000000000001s;--delay:-0.34s"></i><i style="--h:20px;--speed:0.97s;--delay:-0.51s"></i><i style="--h:14px;--speed:1.1s;--delay:-0.68s"></i><i style="--h:8px;--speed:1.23s;--delay:-0.8500000000000001s"></i></div><span class="radar-status" id="radarStatus">WATCHING FOR NEW BUILDS & SCORES…</span></div>
   <div class="bottom"><strong>GTA VI PC RACE</strong><div id="refreshTimer"><div id="refreshLabel"><span>⏱ UPDATED</span><b id="refreshAgo">CHECKING…</b></div><div id="refreshBar"><i id="refreshFill"></i></div></div><span><a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">PORTWATCH VI</a> · <span id="clock">--:--:--</span></span></div>
   <div id="epicAlert"><div class="epic-rays"></div><div class="epic-title" id="epicTitle">🚀 NEW SCORE!</div><div class="epic-msg" id="epicMsg"></div></div><div id="toast"><div class="avatar" id="toastAvatar">?</div><div><div class="toast-user" id="toastUser">VIEWER</div><div class="toast-msg" id="toastMessage">Notification</div></div><div class="toast-type">RACE ALERT</div></div>
   <div id="commandToast"><div class="command-avatar" id="commandAvatar">?</div><div class="command-content"><div class="command-user" id="commandUser">VIEWER · !STATUS</div><div class="command-message" id="commandMessage">Updated reply</div></div><div class="command-label">CHAT COMMAND</div></div>
@@ -1661,7 +1673,7 @@ function projectCard(p,i){
  const score=scoreBuild(p),g=p.groundwork||{},t=p.gta||{},gpu=Array.isArray(p.gpu)?p.gpu:[];
  const vendor=gpu.map(x=>String(x).toUpperCase());
  const tone=vendor.includes('AMD')&&vendor.includes('NVIDIA')?'multi':vendor.includes('AMD')?'amd':vendor.includes('NVIDIA')?'nvidia':vendor.includes('INTEL')?'intel':'unknown';
- const gpuLabel=gpu.length?gpu.join(' + '):'GPU NOT SPECIFIED';
+ const gpuLabel=gpu.length?gpu.map(function(x){var u=String(x).toUpperCase();return '<span class="'+(u==='NVIDIA'?'gpu-nvidia':u==='AMD'?'gpu-amd':'')+'">'+esc(x)+'</span>';}).join(' + '):'GPU NOT SPECIFIED';
  const fps=Number(t.fps??p.fps),fpsKnown=Number.isFinite(fps)&&fps>0;
  const playable=Number(t.playable)>0;
  const groundworkMetrics=[['LOADER',pctValue(g.loader)],['SHADERS',pctValue(g.shaders)],['GRAPHICS LAYER',pctValue(g.graphics)],['PROVEN ELSEWHERE',pctValue(g.proven)]];
@@ -1706,7 +1718,7 @@ function renderStandingsView(){
  scene.style.display='grid';
  $('#cardsScene').style.display='none';
  $('#projects').classList.add('standings-mode');
- $('#standingsBoard').innerHTML='<div class="standings-heading"><span>LIVE SCENE · LEADER</span><strong>STANDINGS</strong><small>TOP 4 · PORTWATCH LAB</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% MORE TO REACH 100% LAB SCORE</div>';
+ $('#standingsBoard').innerHTML='<div class="standings-heading"><span>🏆 THE TOP 4 · CLOSEST TO 100%</span><strong>LEADERBOARD</strong><small>PORTWATCH LAB · COMMUNITY TESTED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% LEFT FOR THE LEADER TO HIT 100% · WHO GETS THERE FIRST? 👀</div>';
  $('#gameplayTitle').textContent='🎮 REAL GAMEPLAY · VODKA v0.5.5';
  $('#gameplayProject').textContent=leader&&String(leader.name||'').toLowerCase()==='vodka'?'CURRENT #1 BUILD GAMEPLAY':'REFERENCE GAMEPLAY · VODKA BUILD';
  $('#gameplayCaption').textContent='PUBLIC YOUTUBE GAMEPLAY · VODKA v0.5.5 ON RTX 5080 · CREATOR-REPORTED BUILD';
@@ -1732,7 +1744,7 @@ function renderRaceTrack(){
  const challengers=top.slice(1).map((b,i)=>{const sc=Math.max(0,Math.min(100,scoreBuild(b)));const bamd=Array.isArray(b.gpu)&&b.gpu.some(x=>String(x).toUpperCase()==='AMD');return '<div class="challenger"><span class="ch-rank">#'+(i+2)+'</span><span class="ch-name">'+esc(b.name||b.id||b.repo||'BUILD')+(bamd?'<i class="amd-square" title="AMD"></i>':'')+'</span><span class="ch-bar"><em style="width:'+sc+'%"></em></span><b class="ch-score">'+sc.toFixed(1)+'%</b><span class="ch-gap">-'+(score-sc).toFixed(1)+'</span></div>';}).join('');
  track.innerHTML=
  '<div class="spot-sky" aria-hidden="true"><span>☁️&nbsp;&nbsp;&nbsp;🌙&nbsp;&nbsp;&nbsp;&nbsp;☁️&nbsp;&nbsp;🦩&nbsp;&nbsp;&nbsp;☁️</span></div>'+
- '<div class="spot-head"><span class="spot-title">⚡ ROAD TO 100% · LEADER SPOTLIGHT</span><span class="spot-legend">🛡️ DMCA BLOCKED · COMMUNITY TESTED · PORTWATCH LAB</span></div>'+
+ '<div class="spot-head"><span class="spot-title">⚡ ROAD TO 100% · LEADER SPOTLIGHT</span><span class="spot-legend">COMMUNITY TESTED · PORTWATCH LAB</span></div>'+
  '<div class="spot-main">'+
   '<div class="leader-ring" style="--ring:'+score+'"><div class="ring-inner"><strong>'+score.toFixed(1)+'%</strong><small>LAB SCORE</small></div></div>'+
   '<div class="leader-info"><div class="leader-tag">🎅 #1 · RACE LEADER'+(amd?' <i class="amd-square" title="AMD"></i>':'')+'</div>'+
@@ -1742,7 +1754,7 @@ function renderRaceTrack(){
   '<div class="leader-gap">ONLY <b>'+gap+'%</b> LEFT TO REACH 100% · CONSOLE-LEVEL PC PLAY</div></div>'+
   '<div class="challengers"><div class="ch-head">🔥 CHASING THE LEADER</div>'+challengers+'</div>'+
  '</div>'+
- '<div class="dmca-incoming" aria-hidden="true"><span class="dmca-badge d1">⛔ DMCA</span><span class="dmca-badge d2">⚖️ TAKEDOWN</span><span class="shield-pop s1">🛡️</span><span class="shield-pop s2">🛡️</span><span class="shield-pop s3">🛡️</span><span class="shield-pop s4">🛡️</span><span class="shield-label">DMCA BLOCKED</span></div>';
+ '<div class="dmca-incoming" aria-hidden="true"><span class="dmca-badge d1">⛔ DMCA</span><span class="dmca-badge d2">⚖️ TAKEDOWN</span><span class="shield-pop s1">🛡️</span><span class="shield-pop s2">🛡️</span><span class="shield-pop s3">🛡️</span><span class="shield-pop s4">🛡️</span><span class="shield-label"></span></div>';
 }
 function renderBuildPage(){
  renderRaceTrack();
@@ -1805,7 +1817,7 @@ function render(s){
   if(card){card.classList.remove("progress-flash");void card.offsetWidth;card.classList.add("progress-flash")}
   $("#radarStatus").textContent="BUILD PROGRESS DETECTED · "+String(biggest.project.name||"PROJECT").toUpperCase().slice(0,30);
   showProgressCelebration(biggest.project,biggest.from,biggest.to,biggest.stageChanged);
- }else{$("#radarStatus").textContent=(s.events||[]).length?"MONITORING GITHUB CHANGES":"SCANNING REPOSITORIES"}
+ }else{$("#radarStatus").textContent=(s.events||[]).length?"MONITORING GITHUB CHANGES":"WATCHING FOR NEW BUILDS & SCORES…"}
 
 
  const incomingGoals = s.goals || [];
