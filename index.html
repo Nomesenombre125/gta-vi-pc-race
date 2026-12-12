@@ -1099,6 +1099,114 @@ h1 span{color:var(--pink)}
 #stage .cards .project .big-metric b{font-size:13px!important;line-height:14px!important}
 #stage .cards .project .big-metric>i{height:6px!important;margin-top:2px!important}
 #stage .cards .project .card-footer{margin-top:auto!important;padding-top:5px!important}
+
+/* CARD GRID FIX v6: 7 real rows (main-progress included), everything inside */
+#stage .hero{height:128px!important}
+#stage .content{height:722px!important}
+#stage #raceTrack{flex-basis:182px!important;height:182px!important;min-height:182px!important}
+#stage #raceTrack .track-lane{flex-basis:34px!important;height:34px!important;min-height:34px!important}
+#stage .cards .project{display:grid!important;grid-template-rows:14px 38px 18px 26px 40px minmax(48px,1fr) 14px!important;gap:3px!important;padding:8px 13px!important;align-content:stretch!important}
+#stage .cards .project>.p-head{grid-row:1!important}
+#stage .cards .project .build-title-row{grid-row:2!important;height:38px!important;min-height:0!important}
+#stage .cards .project .build-title-row h3{font-size:20px!important}
+#stage .cards .project .build-score-stack{height:36px!important;flex-basis:126px!important;width:126px!important;min-width:126px!important;max-width:126px!important}
+#stage .cards .project .build-score-stack .build-score{height:36px!important;min-height:36px!important;flex-basis:36px!important;width:100%!important;border-radius:9px!important}
+#stage .cards .project .build-status-row{grid-row:3!important;height:18px!important;min-height:18px!important}
+#stage .cards .project .build-status-row .tag{height:16px!important;min-height:16px!important;font-size:9px!important}
+#stage .cards .project .main-progress{grid-row:4!important;margin:0!important;overflow:hidden!important}
+#stage .cards .project .main-progress>div{display:flex!important;justify-content:space-between!important;align-items:center!important;line-height:14px!important}
+#stage .cards .project .main-progress span{font-size:8.5px!important;letter-spacing:1px!important}
+#stage .cards .project .main-progress b{font-size:15px!important;line-height:14px!important}
+#stage .cards .project .main-progress>i{display:block!important;height:8px!important;margin-top:3px!important;border-radius:20px!important;background:#ffffff20!important;overflow:hidden!important}
+#stage .cards .project .main-progress>i em{display:block!important;height:100%!important;border-radius:20px!important;background:linear-gradient(90deg,#ff5fa2,#ffb347,#69edb1)!important}
+#stage .cards .project .priority-stats{grid-row:5!important;height:40px!important;margin:0!important}
+#stage .cards .project .priority-stats>div{overflow:hidden!important;padding:3px 8px!important;justify-content:center!important}
+#stage .cards .project .priority-stats span{font-size:8px!important;line-height:10px!important}
+#stage .cards .project .priority-stats strong{font-size:15px!important;line-height:18px!important;margin:0!important}
+#stage .cards .project .priority-stats .fps-focus strong{font-size:19px!important;line-height:20px!important}
+#stage .cards .project .card-metrics{grid-row:6!important;height:100%!important;min-height:0!important;overflow:hidden!important;gap:4px 9px!important;margin:0!important;align-content:stretch!important}
+#stage .cards .project .big-metric{height:100%!important;padding:2px 6px!important;justify-content:center!important;overflow:hidden!important}
+#stage .cards .project .big-metric span{font-size:8.5px!important;line-height:11px!important}
+#stage .cards .project .big-metric b{font-size:13px!important;line-height:13px!important}
+#stage .cards .project .big-metric>i{height:6px!important;flex:0 0 6px!important;margin-top:2px!important}
+#stage .cards .project .card-footer{grid-row:7!important;height:14px!important;min-height:14px!important;margin:0!important;padding:2px 0 0!important}
+#stage .cards .project .card-footer span{font-size:8.5px!important;line-height:11px!important}
+
+/* ===== v7 REDESIGN: leader spotlight + 6 build rows, no roads/runners/trucks ===== */
+#stage #raceTrack{flex-basis:186px!important;height:186px!important;min-height:186px!important;padding:10px 18px 12px!important;background:linear-gradient(115deg,#0a1f33f2,#141033f2 55%,#0d2b1df2)!important;border:1px solid #4d7fa8!important;border-radius:16px!important;overflow:hidden!important;position:relative!important;display:flex!important;flex-direction:column!important}
+#stage .spot-sky{position:absolute;top:0;left:0;right:0;overflow:hidden;pointer-events:none;opacity:.55;font-size:14px;white-space:nowrap}
+#stage .spot-sky span{display:inline-block;animation:skyDrift 30s linear infinite}
+#stage .spot-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+#stage .spot-title{font-size:15px;font-weight:1000;letter-spacing:1.6px;color:#ffe08a;text-shadow:0 0 14px #ffd36b77}
+#stage .spot-legend{font-size:10px;letter-spacing:1.2px;color:#9fe8c0;font-weight:900}
+#stage .spot-main{flex:1;display:grid;grid-template-columns:150px minmax(0,1fr) 470px;gap:22px;align-items:center;position:relative;z-index:2;min-height:0}
+#stage .leader-ring{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from -90deg,#69edb1 calc(var(--ring)*1%),#ffd36b calc(var(--ring)*1%),#26314a 0);box-shadow:0 0 34px #69edb155,inset 0 0 22px #0009;animation:ringPulse 2.6s ease-in-out infinite}
+@keyframes ringPulse{50%{box-shadow:0 0 52px #69edb188,inset 0 0 22px #0009;transform:scale(1.025)}}
+#stage .ring-inner{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1b2a4a,#070d1c 75%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#stage .ring-inner strong{font-size:30px;line-height:1;color:#a8ffd0;text-shadow:0 0 16px #69edb1aa}
+#stage .ring-inner small{font-size:9px;letter-spacing:2px;color:#aebbd2;margin-top:5px;font-weight:900}
+#stage .leader-tag{font-size:12px;font-weight:1000;letter-spacing:1.6px;color:#ffd36b}
+#stage .leader-name{font-size:44px;font-weight:1000;line-height:1.05;color:#fff;text-shadow:0 0 24px #36e6d066;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage .leader-meta{display:flex;gap:14px;align-items:center;font-size:12px;color:#aebbd2;font-weight:800;margin-top:2px}
+#stage .lm-fps{font-size:19px;color:#69edb1;font-weight:1000}
+#stage .leader-bar{position:relative;height:16px;border-radius:20px;background:#ffffff1c;overflow:hidden;margin-top:10px;box-shadow:inset 0 2px 5px #000a}
+#stage .leader-bar em{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff5fa2,#ffb347,#69edb1);box-shadow:0 0 18px #69edb188;position:relative;overflow:hidden}
+#stage .leader-bar em:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#ffffffcc,transparent);transform:translateX(-100%);animation:priorityShine 2.8s ease-in-out infinite}
+#stage .leader-gap{font-size:13px;letter-spacing:1.2px;color:#c9d9f2;font-weight:900;margin-top:8px}
+#stage .leader-gap b{color:#69edb1;font-size:16px}
+#stage .challengers{display:flex;flex-direction:column;gap:8px}
+#stage .ch-head{font-size:11px;letter-spacing:1.6px;font-weight:1000;color:#ff9ecb}
+#stage .challenger{display:grid;grid-template-columns:36px 128px minmax(0,1fr) 76px 52px;gap:10px;align-items:center;background:#05091488;border:1px solid #ffffff22;border-radius:11px;padding:8px 12px}
+#stage .ch-rank{font-size:17px;font-weight:1000;color:#ffd36b}
+#stage .ch-name{font-size:15px;font-weight:950;color:#eaf4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage .ch-bar{height:11px;border-radius:20px;background:#ffffff1c;overflow:hidden}
+#stage .ch-bar em{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#36e6d0,#69edb1);box-shadow:0 0 12px #36e6d088}
+#stage .challenger:nth-child(3) .ch-bar em{background:linear-gradient(90deg,#ff7ab8,#ffb347)}
+#stage .challenger:nth-child(4) .ch-bar em{background:linear-gradient(90deg,#7d9cff,#bd83ff)}
+#stage .ch-score{font-size:18px;color:#fff;text-align:right}
+#stage .ch-gap{font-size:12px;color:#ff9e9e;font-weight:900;text-align:right}
+#stage .dmca-incoming{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#stage .dmca-badge{position:absolute;right:-130px;font-size:13px;font-weight:1000;letter-spacing:.6px;color:#ffb3c0;border:2px solid #ff526f;border-radius:7px;padding:4px 9px;background:#2a0d16ee;box-shadow:0 0 18px #ff526f88;white-space:nowrap}
+#stage .dmca-badge.d1{top:34px;animation:dmcaAttack 6.5s ease-in infinite}
+#stage .dmca-badge.d2{top:118px;animation:dmcaAttack 8.5s ease-in infinite;animation-delay:-4s}
+@keyframes dmcaAttack{0%{right:-130px;opacity:0;transform:rotate(-7deg)}8%{opacity:1}42%{right:300px;opacity:1;transform:rotate(-7deg)}50%{right:330px;transform:rotate(16deg) scale(1.12)}62%{right:430px;top:8px;opacity:0;transform:rotate(95deg) scale(.85)}63%{right:-130px;opacity:0}100%{right:-130px;opacity:0}}
+#stage .shield-pop{position:absolute;right:292px;top:56px;font-size:34px;opacity:0;animation:shieldPop 6.5s ease-in-out infinite;filter:drop-shadow(0 0 14px #69edb1)}
+@keyframes shieldPop{0%,38%{opacity:0;transform:scale(.5)}46%{opacity:1;transform:scale(1.3)}58%,100%{opacity:0;transform:scale(.9)}}
+/* build rows: 6 per page, dense, no blank gaps */
+#stage .cards{display:flex!important;flex-direction:column!important;gap:8px!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+#stage #cardsScene{display:flex!important;flex-direction:column!important;gap:8px!important;flex:1 1 auto!important;min-height:0!important}
+#stage .cards .project{flex:1 1 0!important;min-height:0!important;height:auto!important;display:grid!important;grid-template-columns:118px 300px minmax(0,1fr) 196px 330px!important;grid-template-rows:1fr auto!important;gap:2px 16px!important;align-items:center!important;padding:8px 16px!important;border-radius:14px!important;overflow:hidden!important}
+#stage .cards .project>.p-head{grid-column:1!important;grid-row:1/3!important;display:flex!important;align-items:center!important}
+#stage .cards .project .rank{font-size:15px!important;font-weight:1000!important;line-height:1.25!important;letter-spacing:.5px!important;white-space:normal!important}
+#stage .cards .project .build-title-row{grid-column:2!important;grid-row:1!important;height:auto!important;min-height:0!important;display:block!important;margin:0!important}
+#stage .cards .project .build-title-row h3{font-size:24px!important;line-height:1.05!important;margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#stage .cards .project .repo{font-size:11px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#stage .cards .project .build-score-stack{display:none!important}
+#stage .cards .project .build-status-row{grid-column:2!important;grid-row:2!important;height:auto!important;min-height:0!important;margin:0!important}
+#stage .cards .project .build-status-row .tag{height:17px!important;min-height:17px!important;font-size:9px!important;padding:2px 8px!important}
+#stage .cards .project .main-progress{grid-column:3!important;grid-row:1/3!important;margin:0!important;align-self:center!important}
+#stage .cards .project .main-progress>div{display:flex!important;justify-content:space-between!important;align-items:baseline!important}
+#stage .cards .project .main-progress span{font-size:10px!important;letter-spacing:1.4px!important;font-weight:950!important;color:#aab8d1!important}
+#stage .cards .project .main-progress b{font-size:30px!important;line-height:1!important;color:#a8ffd0!important;text-shadow:0 0 14px #69edb177!important}
+#stage .cards .project .main-progress>i{display:block!important;height:14px!important;margin-top:6px!important;border-radius:20px!important;background:#ffffff1c!important;overflow:hidden!important}
+#stage .cards .project .main-progress>i em{display:block!important;height:100%!important;border-radius:20px!important;background:linear-gradient(90deg,#ff5fa2,#ffb347,#69edb1)!important;box-shadow:0 0 14px #69edb177!important}
+#stage .cards .project .priority-stats{grid-column:4!important;grid-row:1/3!important;height:auto!important;display:flex!important;flex-direction:column!important;gap:5px!important;margin:0!important}
+#stage .cards .project .priority-stats>div{padding:4px 10px!important;border:1px solid #ffffff24!important;border-radius:9px!important;background:#05091499!important;overflow:hidden!important}
+#stage .cards .project .priority-stats span{font-size:8.5px!important;line-height:10px!important;letter-spacing:.8px!important}
+#stage .cards .project .priority-stats strong{font-size:16px!important;line-height:19px!important;margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#stage .cards .project .priority-stats .fps-focus strong{font-size:23px!important;line-height:24px!important;color:#69edb1!important}
+#stage .cards .project .fps-bar{display:block;height:6px;border-radius:20px;background:#ffffff1c;overflow:hidden;margin-top:3px}
+#stage .cards .project .fps-bar em{display:block;height:100%;background:linear-gradient(90deg,#36e6d0,#69edb1)}
+#stage .cards .project .card-metrics{grid-column:5!important;grid-row:1/3!important;height:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:5px 12px!important;margin:0!important;align-content:center!important;overflow:hidden!important}
+#stage .cards .project .big-metric{height:100%!important;padding:3px 8px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;overflow:hidden!important;border-radius:8px!important;background:#ffffff0d!important}
+#stage .cards .project .big-metric>div{display:flex!important;justify-content:space-between!important;align-items:center!important;line-height:13px!important}
+#stage .cards .project .big-metric span{font-size:9px!important;letter-spacing:.4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#stage .cards .project .big-metric b{font-size:14px!important}
+#stage .cards .project .big-metric>i{display:block!important;height:7px!important;flex:0 0 7px!important;margin-top:3px!important;border-radius:20px!important;background:#ffffff1c!important;overflow:hidden!important}
+#stage .cards .project .big-metric>i em{display:block!important;height:100%!important;border-radius:20px!important}
+#stage .cards .project .card-footer{display:none!important}
+#stage .rotation-restart{flex:1 1 auto!important;min-height:90px!important}
+@media(prefers-reduced-motion:reduce){#stage .leader-ring,#stage .dmca-badge,#stage .shield-pop{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1428,12 +1536,25 @@ function renderStandingsView(){
 function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
  const top=buildList.slice(0,4);
- const runner=(color,leader)=>'<span class="runner-shadow"></span><span class="track-runner" style="color:'+color+'"><svg viewBox="0 0 28 26" aria-hidden="true"><circle cx="17" cy="4" r="3.2" fill="#ffd9b3"/><path d="M14 2 Q17 -1 20 2 L21 4 L13 4 Z" fill="#ff526f"/><line x1="16" y1="7" x2="13" y2="14" stroke="'+color+'" stroke-width="3.4" stroke-linecap="round"/><g class="limb arm-a"><line x1="15" y1="9" x2="20" y2="13" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"/></g><g class="limb arm-b"><line x1="15" y1="9" x2="10" y2="13" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round" opacity=".65"/></g><g class="limb leg-a"><line x1="13" y1="14" x2="18" y2="21" stroke="#e8eefc" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="21" x2="21" y2="21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g><g class="limb leg-b"><line x1="13" y1="14" x2="8" y2="20" stroke="#aebbd2" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="20" x2="11" y2="20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></span>';
- const obstacles='<span class="track-obstacle ob-a">⛔ DMCA</span><span class="track-obstacle ob-b">⚖️ TAKEDOWN</span><span class="track-obstacle truck ob-c">🚛</span><span class="punch-star">💥</span>';
- if(!top.length){track.innerHTML='<div class="track-sky" aria-hidden="true"><span class="sky-layer sky-a">☁️&nbsp;&nbsp;&nbsp;🌙&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;☁️&nbsp;&nbsp;&nbsp;🦩&nbsp;&nbsp;&nbsp;&nbsp;☁️</span><span class="sky-layer sky-b">🌴&nbsp;&nbsp;🎄&nbsp;&nbsp;&nbsp;🌴&nbsp;&nbsp;&nbsp;🏙️&nbsp;&nbsp;🌴&nbsp;&nbsp;🎄&nbsp;&nbsp;&nbsp;🌴</span></div><div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">WAITING FOR VERIFIED BUILDS</span></div>';return;}
- const colors=['#ffd36b','#36e6d0','#ff7ab8','#69edb1'];
- track.innerHTML='<div class="track-sky" aria-hidden="true"><span class="sky-layer sky-a">☁️&nbsp;&nbsp;&nbsp;🌙&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;☁️&nbsp;&nbsp;&nbsp;🦩&nbsp;&nbsp;&nbsp;&nbsp;☁️</span><span class="sky-layer sky-b">🌴&nbsp;&nbsp;🎄&nbsp;&nbsp;&nbsp;🌴&nbsp;&nbsp;&nbsp;🏙️&nbsp;&nbsp;🌴&nbsp;&nbsp;🎄&nbsp;&nbsp;&nbsp;🌴</span></div><div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">DODGE THE DMCA · 🏁 FINISH = 100% LAB SCORE</span></div>'+
- top.map((p,i)=>{const score=Math.max(0,Math.min(100,scoreBuild(p)));const amd=Array.isArray(p.gpu)&&p.gpu.some(x=>String(x).toUpperCase()==='AMD');return '<div class="track-lane '+(i===0?'leader-lane ':'')+(p.nuked?'towed-lane':'')+'"><span class="track-name">'+(i===0?'🎅 ':'')+(i+1)+'. '+esc(p.name||p.id||p.repo||'BUILD')+(amd?'<i class="amd-square" title="AMD"></i>':'')+'</span><div class="track-road">'+obstacles+'<div class="track-progress" style="--progress:'+score+'%">'+runner(p.nuked?'#ff647b':colors[i],i===0)+'</div></div><b class="track-percent">'+score.toFixed(1)+'%</b></div>';}).join('');
+ if(!top.length){track.innerHTML='<div class="spot-head"><span class="spot-title">⚡ ROAD TO 100%</span><span class="spot-legend">WAITING FOR VERIFIED BUILDS</span></div>';return;}
+ const leader=top[0],score=Math.max(0,Math.min(100,scoreBuild(leader)));
+ const fps=Number(leader.gta?.fps??leader.fps),fpsKnown=Number.isFinite(fps)&&fps>0;
+ const amd=Array.isArray(leader.gpu)&&leader.gpu.some(x=>String(x).toUpperCase()==='AMD');
+ const gap=Math.max(0,100-score).toFixed(1);
+ const challengers=top.slice(1).map((b,i)=>{const sc=Math.max(0,Math.min(100,scoreBuild(b)));const bamd=Array.isArray(b.gpu)&&b.gpu.some(x=>String(x).toUpperCase()==='AMD');return '<div class="challenger"><span class="ch-rank">#'+(i+2)+'</span><span class="ch-name">'+esc(b.name||b.id||b.repo||'BUILD')+(bamd?'<i class="amd-square" title="AMD"></i>':'')+'</span><span class="ch-bar"><em style="width:'+sc+'%"></em></span><b class="ch-score">'+sc.toFixed(1)+'%</b><span class="ch-gap">-'+(score-sc).toFixed(1)+'</span></div>';}).join('');
+ track.innerHTML=
+ '<div class="spot-sky" aria-hidden="true"><span>☁️&nbsp;&nbsp;&nbsp;🌙&nbsp;&nbsp;&nbsp;&nbsp;☁️&nbsp;&nbsp;🦩&nbsp;&nbsp;&nbsp;☁️</span></div>'+
+ '<div class="spot-head"><span class="spot-title">⚡ ROAD TO 100% · LEADER SPOTLIGHT</span><span class="spot-legend">🛡️ DMCA BLOCKED · COMMUNITY TESTED · PORTWATCH LAB</span></div>'+
+ '<div class="spot-main">'+
+  '<div class="leader-ring" style="--ring:'+score+'"><div class="ring-inner"><strong>'+score.toFixed(1)+'%</strong><small>LAB SCORE</small></div></div>'+
+  '<div class="leader-info"><div class="leader-tag">🎅 #1 · RACE LEADER'+(amd?' <i class="amd-square" title="AMD"></i>':'')+'</div>'+
+  '<div class="leader-name">'+esc(leader.name||leader.id||leader.repo||'BUILD')+'</div>'+
+  '<div class="leader-meta">'+(fpsKnown?'<span class="lm-fps">'+(fps%1?fps.toFixed(1):fps.toFixed(0))+' FPS</span>':'')+'<span>'+esc(leader.repo||'')+'</span>'+(leader.testers?'<span>'+Number(leader.testers).toLocaleString('en-GB')+' TESTERS</span>':'')+'</div>'+
+  '<div class="leader-bar"><em style="width:'+score+'%"></em><i class="bar-pulse"></i></div>'+
+  '<div class="leader-gap">ONLY <b>'+gap+'%</b> LEFT TO REACH 100% · CONSOLE-LEVEL PC PLAY</div></div>'+
+  '<div class="challengers"><div class="ch-head">🔥 CHASING THE LEADER</div>'+challengers+'</div>'+
+ '</div>'+
+ '<div class="dmca-incoming" aria-hidden="true"><span class="dmca-badge d1">⛔ DMCA</span><span class="dmca-badge d2">⚖️ TAKEDOWN</span><span class="shield-pop">🛡️</span></div>';
 }
 function renderBuildPage(){
  renderRaceTrack();
@@ -1445,12 +1566,12 @@ function renderBuildPage(){
  if(buildViewMode==='standings'){renderStandingsView();return;}
  projects.classList.remove('standings-mode');
  $('#standingsScene').style.display='none';
- $('#cardsScene').style.display='contents';
- const pageSize=4,pageCount=Math.max(1,Math.ceil(buildList.length/pageSize));
+ $('#cardsScene').style.display='flex';
+ const pageSize=6,pageCount=Math.max(1,Math.ceil(buildList.length/pageSize));
  buildPage=((buildPage%pageCount)+pageCount)%pageCount;
  const start=buildPage*pageSize;
  const page=buildList.slice(start,start+pageSize).map((project,i)=>({project,rankIndex:start+i}));
- $('#cardsScene').innerHTML=page.map(({project,rankIndex})=>projectCard(project,rankIndex)).join('')+(page.length<pageSize&&start>0?'<div class="rotation-restart"><span class="restart-arrow">⬇</span><span>ROTATION RESTARTS NEXT<small>BACK TO #1–#4 · TOP BUILDS COMING UP</small></span><span class="restart-arrow">⬇</span></div>':'');
+ $('#cardsScene').innerHTML=page.map(({project,rankIndex})=>projectCard(project,rankIndex)).join('')+(page.length<pageSize&&start>0?'<div class="rotation-restart"><span class="restart-arrow">⬇</span><span>ROTATION RESTARTS NEXT<small>BACK TO #1–#6 · TOP BUILDS COMING UP</small></span><span class="restart-arrow">⬇</span></div>':'');
  const firstRank=start+1,lastRank=start+page.length;
  $('#buildPageLabel').textContent='BUILDS #'+firstRank+(lastRank>firstRank?'–#'+lastRank:'')+' / '+buildList.length+' · RANKED BY LAB SCORE · AUTO ROTATION';
 }
@@ -1936,7 +2057,7 @@ document.addEventListener("keydown",startMusicOnInteraction,true);
 
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB'),1000);
 newsRotation=setInterval(rotateNewsItem,9000);
-buildRotation=setInterval(()=>{if(buildList.length){if(buildViewMode==='cards'&&buildList.length>4){buildPage=(buildPage+1)%Math.ceil(buildList.length/4);buildViewMode='standings'}else{buildViewMode=buildViewMode==='cards'?'standings':'cards'}renderBuildPage()}},15000);
+buildRotation=setInterval(()=>{if(buildList.length){if(buildViewMode==='cards'&&buildList.length>6){buildPage=(buildPage+1)%Math.ceil(buildList.length/6);buildViewMode='standings'}else{buildViewMode=buildViewMode==='cards'?'standings':'cards'}renderBuildPage()}},15000);
 poll();setInterval(poll,60000);setInterval(updateActivityTimes,30000);pollChat();
 </script>
 </body></html>
