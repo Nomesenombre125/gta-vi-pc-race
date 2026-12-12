@@ -1374,6 +1374,27 @@ h1 span{color:var(--pink)}
 #stage .memorial{padding:8px 14px!important}
 #stage .mem-row span{padding:5px 4px!important}
 #stage .rotation-restart{min-height:56px!important;font-size:18px!important;padding:8px!important}
+
+/* v12: DMCA/shields removed, top scene fully visible */
+#stage .dmca-incoming{display:none!important}
+#stage #raceTrack{flex-basis:192px!important;height:192px!important;min-height:192px!important;overflow:hidden!important}
+#stage .challengers{gap:7px!important;justify-content:center!important}
+#stage .challenger{padding:6px 14px!important}
+#stage .ch-rank{font-size:19px!important}
+#stage .ch-score{font-size:19px!important}
+#stage .leader-name{font-size:34px!important}
+
+/* v12b: progress bars violet-cyan palette, no candy pink/orange/green */
+#stage .leader-bar em,#stage .ch-bar em,#stage .cards .project .main-progress>i em{background:linear-gradient(90deg,#6d28d9,#2563eb 55%,#22d3ee)!important;background-size:100% 100%!important;animation:none!important;box-shadow:0 0 16px #2563eb88!important}
+#stage .cards .project .big-metric em,#stage .cards .project .fps-bar em{background:linear-gradient(90deg,#6d28d9,#22d3ee)!important}
+#stage .leader-ring{background:conic-gradient(#22d3ee calc(var(--p)*1%),#ffffff1c 0)!important}
+
+/* v12c: memorial beside #7-#9 in empty slots, same height */
+#stage #cardsScene:has(.memorial) .project{height:auto!important}
+#stage .memorial{flex:0 0 calc((100% - 80px)/6*2 + 16px)!important;align-self:stretch!important;display:flex!important;flex-direction:column!important}
+#stage .mem-row{flex-direction:column!important;flex:1!important;gap:8px!important}
+#stage .mem-row span{flex:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+#stage .rotation-restart{flex:0 0 calc((100% - 80px)/6)!important;align-self:stretch!important;flex-direction:column!important}
 </style>
 </head>
 <body>
