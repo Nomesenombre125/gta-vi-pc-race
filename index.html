@@ -851,6 +851,40 @@ h1 span{color:var(--pink)}
 #stage .hero-right b{font-size:23px!important}
 #stage .hero-right span{display:block;max-width:430px;line-height:1.45!important;color:#b9c6dc!important}
 
+
+/* CHRISTMAS JOY + VISUAL POLISH 2026-12-12 */
+#stage{background:radial-gradient(ellipse at 12% 8%,#3b1547 0,transparent 38%),radial-gradient(ellipse at 88% 6%,#0d3b2e 0,transparent 36%),radial-gradient(ellipse at 50% 112%,#123a5c 0,transparent 46%),linear-gradient(145deg,#0a0a18,#070711 70%)!important}
+#stage #snowLayer{display:block!important;z-index:23!important;opacity:.9}
+#stage #snowLayer .snowflake{position:absolute;top:-30px;color:#eaf8ff;text-shadow:0 0 8px #bdeaff;animation:snowFall var(--duration) linear infinite;animation-delay:var(--delay);font-size:var(--size);opacity:var(--opacity)}
+#stage #holidayLights{height:40px!important}
+#stage #holidayLights .bulb{width:12px!important;height:16px!important}
+#stage .brand:before{content:"🎄 ";filter:drop-shadow(0 0 10px #69edb188)}
+#stage .live:before{content:"🎅 "}
+#stage .kicker{color:#8af5b8!important}
+#stage h1 span{background:linear-gradient(92deg,#ff3b9d,#ff7a59 45%,#ffd36b);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 18px #ff3b9d33)}
+#stage .goals,#stage #newsPanel,#stage .milestones,#stage .command-hint{background:linear-gradient(155deg,#171a30d9,#0d1020e6)!important;backdrop-filter:blur(14px);border-color:#ffffff2b!important;border-radius:18px!important;box-shadow:0 18px 42px #0008,inset 0 1px #ffffff24,0 0 24px #36e6d012!important}
+#stage .goals h3:before{content:"🎁 "}
+#stage .milestones h3:before{content:"🔔 "}
+#stage .command-hint b:before{content:"💬 "}
+#stage .goal .bar{height:8px!important;background:#ffffff1c!important}
+#stage .goal .bar i{background:repeating-linear-gradient(115deg,#ff526f 0 14px,#fff3f6 14px 22px,#69edb1 22px 36px)!important;box-shadow:0 0 12px #ff526f66!important}
+#stage .cards .project{border-radius:20px!important;box-shadow:0 18px 40px #0008,inset 0 1px #ffffff26!important}
+#stage .cards .project.leader:after{content:"⭐";position:absolute;right:14px;bottom:10px;font-size:24px;filter:drop-shadow(0 0 12px #ffd36b);animation:starTwinkle 1.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes starTwinkle{from{transform:scale(.9) rotate(-8deg);opacity:.75}to{transform:scale(1.15) rotate(8deg);opacity:1}}
+#stage .section-title h2:before{content:"🏆 "}
+#stage #raceTrack{border-radius:16px!important;box-shadow:0 16px 36px #0008,inset 0 1px #ffffff22,0 0 26px #69edb118!important}
+#stage #raceTrack .track-title:before{content:"🛷 "}
+#stage .standings-board,#stage .gameplay-board{border-radius:18px!important;box-shadow:0 18px 42px #0009,inset 0 1px #ffffff24!important}
+#stage .bottom strong:before{content:"🎄 "}
+#stage .bottom strong:after{content:" · MERRY CHRISTMAS 🎁";color:#8af5b8}
+#stage #activityRadar{border-radius:14px!important;background:linear-gradient(100deg,#0d1f2bd9,#17112cd9)!important;backdrop-filter:blur(10px)}
+
+#stage .cards .project.leader .rank:before{content:"🎅 "}
+#stage .cards .project .rank:after{content:" 🎄";opacity:.85}
+#stage .standings-heading strong:after{content:" 🎄"}
+#stage .gameplay-head b:before{content:"🛷 "}
+#stage .section-title small:after{content:" · 🎁"}
+@media(prefers-reduced-motion:reduce){#stage #snowLayer .snowflake,#stage .cards .project.leader:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -909,15 +943,15 @@ const API='https://gta-vi-pc-race-api.nomesenombre17.workers.dev/api/public-stat
 const holidayLights=document.getElementById('holidayLights');
 const snowLayer=document.getElementById('snowLayer');
 if(holidayLights&&!holidayLights.children.length){
- const colors=['#ff526f','#ffd36b','#54e5ff','#7dffae','#c28cff'];
+ const colors=['#ff526f','#ffd36b','#54e5ff','#7dffae','#ff8a5c','#c28cff','#ffffff'];
  for(let i=0;i<48;i++){const bulb=document.createElement('i');bulb.className='bulb';bulb.style.left=(2+i*96/47)+'%';bulb.style.setProperty('--bulb-top',(15+Math.sin((i/47)*Math.PI*6)*7)+'px');bulb.style.setProperty('--bulb',colors[i%colors.length]);bulb.style.setProperty('--dur',(1.1+(i%7)*.23)+'s');bulb.style.setProperty('--delay',(-((i*0.37)%4))+'s');holidayLights.appendChild(bulb)}
 }
 if(snowLayer&&!snowLayer.children.length){
- for(let i=0;i<0;i++){const flake=document.createElement('i');flake.className='snowflake';flake.textContent=i%5===0?'❄':'·';flake.style.setProperty('--left',((i*37)%100)+'%');flake.style.setProperty('--size',(8+(i%5)*3)+'px');flake.style.setProperty('--opacity',(0.22+(i%6)*.1).toFixed(2));flake.style.setProperty('--duration',(12+(i%13)*1.7)+'s');flake.style.setProperty('--delay',(-((i*1.73)%25))+'s');flake.style.setProperty('--drift',(((i%9)-4)*22)+'px');snowLayer.appendChild(flake)}
+ for(let i=0;i<85;i++){const flake=document.createElement('i');flake.className='snowflake';flake.textContent=i%5===0?'❄':'·';flake.style.left=((i*37)%100)+'%';flake.style.setProperty('--size',(8+(i%5)*3)+'px');flake.style.setProperty('--opacity',(0.22+(i%6)*.1).toFixed(2));flake.style.setProperty('--duration',(12+(i%13)*1.7)+'s');flake.style.setProperty('--delay',(-((i*1.73)%25))+'s');flake.style.setProperty('--drift',(((i%9)-4)*22)+'px');snowLayer.appendChild(flake)}
 }
 
-const PORTWATCH_TRACKER_URLS=['https://portwatch-vi.xyz/data/tracker.json','https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json'];
-const PORTWATCH_COMMUNITY_URLS=['https://portwatch-vi.xyz/data/community.json','https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/community.json'];
+const PORTWATCH_TRACKER_URLS=['https://gta-vi-pc-race-api.nomesenombre17.workers.dev/api/portwatch-tracker','https://portwatch-vi.xyz/data/tracker.json','https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json'];
+const PORTWATCH_COMMUNITY_URLS=['https://gta-vi-pc-race-api.nomesenombre17.workers.dev/api/portwatch-community','https://portwatch-vi.xyz/data/community.json','https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/community.json'];
 let portWatchCache=null,portWatchCommunityCache=null,portWatchCacheAt=0;
 const $=s=>document.querySelector(s);
 function fit(){const scale=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${scale})`;$('#stage').style.left=((innerWidth-1920*scale)/2)+'px';$('#stage').style.top=((innerHeight-1080*scale)/2)+'px'}
@@ -1180,11 +1214,13 @@ function renderBuildPage(){
  projects.classList.remove('standings-mode');
  $('#standingsScene').style.display='none';
  $('#cardsScene').style.display='contents';
- const count=Math.min(4,buildList.length),start=(buildPage*count)%buildList.length;
- const page=[];for(let i=0;i<count;i++){const rankIndex=(start+i)%buildList.length;page.push({project:buildList[rankIndex],rankIndex});}
+ const pageSize=4,pageCount=Math.max(1,Math.ceil(buildList.length/pageSize));
+ buildPage=((buildPage%pageCount)+pageCount)%pageCount;
+ const start=buildPage*pageSize;
+ const page=buildList.slice(start,start+pageSize).map((project,i)=>({project,rankIndex:start+i}));
  $('#cardsScene').innerHTML=page.map(({project,rankIndex})=>projectCard(project,rankIndex)).join('');
- const firstRank=start+1,lastRank=((start+count-1)%buildList.length)+1;
- $('#buildPageLabel').textContent=(lastRank>=firstRank?'BUILDS #'+firstRank+'–#'+lastRank:'BUILDS #'+firstRank+'–#'+buildList.length+' + #1–#'+lastRank)+' / '+buildList.length+' · RANKED BY LAB SCORE · AUTO ROTATION';
+ const firstRank=start+1,lastRank=start+page.length;
+ $('#buildPageLabel').textContent='BUILDS #'+firstRank+(lastRank>firstRank?'–#'+lastRank:'')+' / '+buildList.length+' · RANKED BY LAB SCORE · AUTO ROTATION';
 }
 
 let newsItems=[],newsIndex=0,newsRotation=null;
@@ -1278,7 +1314,21 @@ function render(s){
   .replace(/Nueva actividad/gi,'New activity')
   .replace(/Actividad pública detectada\.?/gi,'Public repository activity detected.')
   .replace(/\bactividad\b/gi,'activity')
-  .replace(/\bARCHIVOS\b/g,'FILES');
+  .replace(/Nuevo commit/gi,'New commit')
+  .replace(/Nueva versión/gi,'New release')
+  .replace(/Versión publicada/gi,'Release published')
+  .replace(/Rama actualizada/gi,'Branch updated')
+  .replace(/Solicitud de extracción/gi,'Pull request')
+  .replace(/Incidencia cerrada/gi,'Issue closed')
+  .replace(/Incidencia/gi,'Issue')
+  .replace(/Repositorio/gi,'Repository')
+  .replace(/Seguimiento/gi,'Star')
+  .replace(/Actualización/gi,'Update')
+  .replace(/Cambios detectados/gi,'Changes detected')
+  .replace(/Sin cambios/gi,'No changes')
+  .replace(/\bARCHIVOS\b/g,'FILES')
+  .replace(/\barchivo\b/gi,'file')
+  .replace(/\bhace\b/gi,'ago');
  const events=(s.events||[])
   .filter(e=>!/HTTP\s*451|Error consultando/i.test([e.title,e.description,e.detail,e.category].join(' ')))
   .map(e=>({...e,title:cleanActivity(e.title),description:cleanActivity(e.description),detail:cleanActivity(e.detail),category:cleanActivity(e.category)}))
