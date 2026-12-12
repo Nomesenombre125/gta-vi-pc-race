@@ -1037,6 +1037,68 @@ h1 span{color:var(--pink)}
 #stage .standings-heading{margin-bottom:10px!important}
 #stage .standings-heading strong{font-size:27px!important}
 #stage .standings-foot{bottom:12px!important;padding-top:8px!important;font-size:12px!important}
+
+/* LIVELY RACE v4: surging runners, incoming DMCA punched away, parallax sky, cards fill space */
+#stage .content{height:690px!important}
+#stage #raceTrack .track-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#stage #raceTrack .sky-layer{position:absolute;left:0;white-space:nowrap;font-size:15px;opacity:.75;will-change:transform}
+#stage #raceTrack .sky-a{top:1px;animation:skyDrift 26s linear infinite}
+#stage #raceTrack .sky-b{bottom:1px;font-size:17px;opacity:.5;animation:skyDrift 11s linear infinite reverse}
+@keyframes skyDrift{from{transform:translateX(1050px)}to{transform:translateX(-620px)}}
+#stage #raceTrack .track-lane{position:relative;z-index:1}
+#stage #raceTrack .track-runner{animation:runnerSurge 4.6s ease-in-out infinite!important;will-change:transform}
+#stage #raceTrack .track-lane:nth-child(3) .track-runner{animation-duration:5.4s!important;animation-delay:-1.7s!important}
+#stage #raceTrack .track-lane:nth-child(4) .track-runner{animation-duration:4.1s!important;animation-delay:-2.9s!important}
+#stage #raceTrack .track-lane:nth-child(5) .track-runner{animation-duration:6s!important;animation-delay:-.8s!important}
+@keyframes runnerSurge{0%,100%{transform:translate(0,0)}16%{transform:translate(-42px,0)}27%{transform:translate(-50px,-9px) rotate(-5deg)}40%{transform:translate(-14px,0)}54%{transform:translate(13px,-4px) rotate(4deg)}63%{transform:translate(16px,0)}78%{transform:translate(-24px,-6px)}90%{transform:translate(-8px,0)}}
+#stage #raceTrack .track-runner .arm-a{transform-origin:0% 50%!important;animation:punchArm 1.15s ease-in-out infinite!important}
+@keyframes punchArm{0%,55%,100%{transform:rotate(24deg)}68%{transform:rotate(-78deg)}80%{transform:rotate(-30deg)}}
+#stage #raceTrack .track-runner:after{content:"💨";position:absolute;left:-20px;bottom:-2px;font-size:14px;opacity:0;animation:dustPuff 1.15s ease-out infinite}
+@keyframes dustPuff{0%{opacity:0;transform:translateX(6px) scale(.6)}35%{opacity:.85}100%{opacity:0;transform:translateX(-16px) scale(1.25)}}
+#stage #raceTrack .leader-lane .track-runner:before{content:"✨";position:absolute;right:-16px;top:-13px;font-size:14px;animation:sparklePop 1.4s ease-in-out infinite}
+@keyframes sparklePop{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(24deg)}}
+#stage #raceTrack .track-obstacle{left:auto!important;will-change:left,transform,opacity}
+#stage #raceTrack .ob-a{animation:obstacleIn 5.2s linear infinite!important}
+#stage #raceTrack .ob-b{animation:obstacleIn 7.1s linear infinite!important;animation-delay:-2.6s!important}
+#stage #raceTrack .ob-c{animation:obstacleIn 8.6s linear infinite!important;animation-delay:-5.1s!important}
+#stage #raceTrack .track-lane:nth-child(3) .ob-a{animation-duration:6.3s!important;animation-delay:-3.4s!important}
+#stage #raceTrack .track-lane:nth-child(3) .ob-b{animation-duration:5.6s!important;animation-delay:-1.2s!important}
+#stage #raceTrack .track-lane:nth-child(4) .ob-a{animation-duration:4.7s!important;animation-delay:-.6s!important}
+#stage #raceTrack .track-lane:nth-child(4) .ob-c{animation-duration:6.9s!important;animation-delay:-2.2s!important}
+#stage #raceTrack .track-lane:nth-child(5) .ob-b{animation-duration:8.2s!important;animation-delay:-4.4s!important}
+#stage #raceTrack .track-lane:nth-child(5) .ob-c{animation-duration:5.9s!important;animation-delay:-1.5s!important}
+@keyframes obstacleIn{0%{left:103%;opacity:0;transform:translateX(-50%) rotate(-6deg)}6%{opacity:1}52%{left:82%;opacity:1;transform:translateX(-50%) rotate(-6deg)}60%{left:88%;opacity:1;transform:translateX(-50%) translateY(-24px) rotate(42deg) scale(1.18)}70%{left:97%;opacity:0;transform:translateX(-50%) translateY(-46px) rotate(110deg) scale(.9)}71%{left:103%;opacity:0;transform:translateX(-50%) rotate(-6deg)}100%{left:103%;opacity:0}}
+#stage #raceTrack .punch-star{position:absolute;right:6%;bottom:16px;font-size:17px;opacity:0;pointer-events:none;z-index:4;animation:punchStar 5.2s linear infinite}
+#stage #raceTrack .track-lane:nth-child(3) .punch-star{animation-duration:6.3s;animation-delay:-3.4s}
+#stage #raceTrack .track-lane:nth-child(4) .punch-star{animation-duration:4.7s;animation-delay:-.6s}
+#stage #raceTrack .track-lane:nth-child(5) .punch-star{animation-duration:7.4s;animation-delay:-2s}
+@keyframes punchStar{0%,55%{opacity:0;transform:scale(.5) rotate(0deg)}60%{opacity:1;transform:scale(1.35) rotate(20deg)}68%,100%{opacity:0;transform:scale(.8) rotate(45deg)}}
+#stage .cards{flex:1 1 auto!important;min-height:0!important;align-content:stretch!important}
+#stage .cards .project{height:100%!important;justify-content:space-between!important}
+#stage .cards .project .card-metrics{flex:1 1 auto!important;align-content:center!important}
+#stage .cards .project .card-footer{margin-top:auto!important}
+@media(prefers-reduced-motion:reduce){#stage #raceTrack .track-runner,#stage #raceTrack .track-obstacle,#stage #raceTrack .sky-layer,#stage #raceTrack .punch-star{animation:none!important}}
+
+/* CARD FIT v5: every metric row inside the card, no clipping, no empty gaps */
+#stage .hero{height:148px!important}
+#stage .content{height:702px!important}
+#stage #raceTrack{flex-basis:198px!important;height:198px!important;min-height:198px!important}
+#stage #raceTrack .track-lane{flex-basis:37px!important;height:37px!important;min-height:37px!important}
+#stage .cards{gap:10px!important}
+#stage .cards .project{padding:10px 14px!important;overflow:hidden!important}
+#stage .cards .project .build-title-row{min-height:40px!important}
+#stage .cards .project .main-progress{margin-top:2px!important}
+#stage .cards .project .main-progress>i{height:10px!important}
+#stage .cards .project .priority-stats{height:44px!important;margin-top:5px!important}
+#stage .cards .project .priority-stats>div{overflow:visible!important;padding:4px 8px!important}
+#stage .cards .project .priority-stats span{line-height:11px!important}
+#stage .cards .project .priority-stats strong{line-height:20px!important;margin-top:1px!important}
+#stage .cards .project .card-metrics{height:auto!important;grid-template-rows:none!important;gap:5px 10px!important;margin-top:6px!important;overflow:visible!important;align-content:center!important}
+#stage .cards .project .big-metric{padding:2px 6px!important}
+#stage .cards .project .big-metric>div{line-height:14px!important}
+#stage .cards .project .big-metric b{font-size:13px!important;line-height:14px!important}
+#stage .cards .project .big-metric>i{height:6px!important;margin-top:2px!important}
+#stage .cards .project .card-footer{margin-top:auto!important;padding-top:5px!important}
 </style>
 </head>
 <body>
@@ -1367,10 +1429,10 @@ function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
  const top=buildList.slice(0,4);
  const runner=(color,leader)=>'<span class="runner-shadow"></span><span class="track-runner" style="color:'+color+'"><svg viewBox="0 0 28 26" aria-hidden="true"><circle cx="17" cy="4" r="3.2" fill="#ffd9b3"/><path d="M14 2 Q17 -1 20 2 L21 4 L13 4 Z" fill="#ff526f"/><line x1="16" y1="7" x2="13" y2="14" stroke="'+color+'" stroke-width="3.4" stroke-linecap="round"/><g class="limb arm-a"><line x1="15" y1="9" x2="20" y2="13" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"/></g><g class="limb arm-b"><line x1="15" y1="9" x2="10" y2="13" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round" opacity=".65"/></g><g class="limb leg-a"><line x1="13" y1="14" x2="18" y2="21" stroke="#e8eefc" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="21" x2="21" y2="21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g><g class="limb leg-b"><line x1="13" y1="14" x2="8" y2="20" stroke="#aebbd2" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="20" x2="11" y2="20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></span>';
- const obstacles='<span class="track-obstacle" style="left:30%">DMCA</span><span class="track-obstacle" style="left:56%">⚖️ TAKEDOWN</span><span class="track-obstacle truck" style="left:81%">🚛</span>';
- if(!top.length){track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">WAITING FOR VERIFIED BUILDS</span></div>';return;}
+ const obstacles='<span class="track-obstacle ob-a">⛔ DMCA</span><span class="track-obstacle ob-b">⚖️ TAKEDOWN</span><span class="track-obstacle truck ob-c">🚛</span><span class="punch-star">💥</span>';
+ if(!top.length){track.innerHTML='<div class="track-sky" aria-hidden="true"><span class="sky-layer sky-a">☁️&nbsp;&nbsp;&nbsp;🌙&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;☁️&nbsp;&nbsp;&nbsp;🦩&nbsp;&nbsp;&nbsp;&nbsp;☁️</span><span class="sky-layer sky-b">🌴&nbsp;&nbsp;🎄&nbsp;&nbsp;&nbsp;🌴&nbsp;&nbsp;&nbsp;🏙️&nbsp;&nbsp;🌴&nbsp;&nbsp;🎄&nbsp;&nbsp;&nbsp;🌴</span></div><div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">WAITING FOR VERIFIED BUILDS</span></div>';return;}
  const colors=['#ffd36b','#36e6d0','#ff7ab8','#69edb1'];
- track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">DODGE THE DMCA · 🏁 FINISH = 100% LAB SCORE</span></div>'+
+ track.innerHTML='<div class="track-sky" aria-hidden="true"><span class="sky-layer sky-a">☁️&nbsp;&nbsp;&nbsp;🌙&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;☁️&nbsp;&nbsp;&nbsp;🦩&nbsp;&nbsp;&nbsp;&nbsp;☁️</span><span class="sky-layer sky-b">🌴&nbsp;&nbsp;🎄&nbsp;&nbsp;&nbsp;🌴&nbsp;&nbsp;&nbsp;🏙️&nbsp;&nbsp;🌴&nbsp;&nbsp;🎄&nbsp;&nbsp;&nbsp;🌴</span></div><div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">DODGE THE DMCA · 🏁 FINISH = 100% LAB SCORE</span></div>'+
  top.map((p,i)=>{const score=Math.max(0,Math.min(100,scoreBuild(p)));const amd=Array.isArray(p.gpu)&&p.gpu.some(x=>String(x).toUpperCase()==='AMD');return '<div class="track-lane '+(i===0?'leader-lane ':'')+(p.nuked?'towed-lane':'')+'"><span class="track-name">'+(i===0?'🎅 ':'')+(i+1)+'. '+esc(p.name||p.id||p.repo||'BUILD')+(amd?'<i class="amd-square" title="AMD"></i>':'')+'</span><div class="track-road">'+obstacles+'<div class="track-progress" style="--progress:'+score+'%">'+runner(p.nuked?'#ff647b':colors[i],i===0)+'</div></div><b class="track-percent">'+score.toFixed(1)+'%</b></div>';}).join('');
 }
 function renderBuildPage(){
