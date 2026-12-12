@@ -952,6 +952,33 @@ h1 span{color:var(--pink)}
 #stage .rotation-restart small{display:block;margin-top:6px;font-size:12px;letter-spacing:1.2px;color:#aebbd2;font-weight:900}
 @keyframes restartBounce{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){#stage .rotation-restart .restart-arrow{animation:none!important}}
+
+/* RACE REDESIGN v2: grounded runners, parallax ground, DMCA obstacles on the floor */
+#stage #raceTrack{flex-basis:154px!important;height:154px!important;min-height:154px!important;padding:9px 16px 10px!important;background:linear-gradient(180deg,#0a1a2ef2 0%,#10162bf2 55%,#0d2419f2 100%)!important}
+#stage #raceTrack .track-lane{flex-basis:29px!important;height:29px!important;min-height:29px!important;grid-template-columns:178px minmax(0,1fr) 70px!important;border-top:0!important}
+#stage #raceTrack .track-road{height:26px!important;border-radius:6px!important;background:linear-gradient(180deg,transparent 0 17px,#26314a 17px 19px,#151c2c 19px 26px)!important;box-shadow:none!important;overflow:visible!important}
+#stage #raceTrack .track-road:before{left:0!important;right:16px!important;top:auto!important;bottom:4px!important;height:3px!important;transform:none!important;background:repeating-linear-gradient(90deg,#ffffffd9 0 20px,transparent 20px 38px)!important;background-size:38px 100%!important;animation:groundMove .45s linear infinite!important;opacity:.9!important}
+@keyframes groundMove{to{background-position-x:-38px}}
+#stage #raceTrack .track-road:after{top:1px!important;right:-3px!important;font-size:19px!important}
+#stage #raceTrack .track-progress{top:auto!important;bottom:7px!important;height:5px!important;border-radius:20px!important}
+#stage #raceTrack .track-progress:after{display:none!important}
+#stage #raceTrack .track-obstacle{top:auto!important;bottom:5px!important;transform:translateX(-50%) rotate(-6deg)!important}
+#stage #raceTrack .track-obstacle.truck{bottom:3px!important;font-size:18px!important}
+#stage #raceTrack .track-runner{right:-14px!important;bottom:5px!important;width:28px!important;height:26px!important;font-size:0!important;animation:runnerJump 1.15s ease-in-out infinite!important}
+#stage #raceTrack .track-runner svg{display:block;width:28px;height:26px;overflow:visible}
+#stage #raceTrack .track-runner .limb{transform-box:fill-box;transform-origin:50% 0%}
+#stage #raceTrack .track-runner .leg-a{animation:legSwing .38s ease-in-out infinite alternate}
+#stage #raceTrack .track-runner .leg-b{animation:legSwing .38s ease-in-out infinite alternate-reverse}
+#stage #raceTrack .track-runner .arm-a{animation:legSwing .38s ease-in-out infinite alternate-reverse}
+#stage #raceTrack .track-runner .arm-b{animation:legSwing .38s ease-in-out infinite alternate}
+@keyframes legSwing{from{transform:rotate(-34deg)}to{transform:rotate(34deg)}}
+@keyframes runnerJump{0%,72%,100%{transform:translateY(0)}84%{transform:translateY(-8px) rotate(-4deg)}}
+#stage #raceTrack .runner-shadow{position:absolute;right:-10px;bottom:3px;width:22px;height:4px;border-radius:50%;background:#000a;filter:blur(1px)}
+@media(prefers-reduced-motion:reduce){#stage #raceTrack .track-runner,#stage #raceTrack .track-runner .limb,#stage #raceTrack .track-road:before{animation:none!important}}
+
+#stage .rotation-restart{min-height:150px!important;font-size:24px!important;border-width:2.5px!important;background:linear-gradient(100deg,#123d28f2,#10162bf2)!important;z-index:5!important}
+#stage .rotation-restart .restart-arrow{font-size:52px!important}
+#stage .rotation-restart small{font-size:14px!important;color:#c9d9f2!important}
 </style>
 </head>
 <body>
@@ -1001,8 +1028,8 @@ h1 span{color:var(--pink)}
   </main>
   <div id="activityRadar"><span class="radar-dot"></span><span class="radar-label">LIVE ACTIVITY RADAR</span><div class="radar-bars"><i style="--h:7px;--speed:0.45s;--delay:-0s"></i><i style="--h:20px;--speed:0.5800000000000001s;--delay:-0.17s"></i><i style="--h:14px;--speed:0.71s;--delay:-0.34s"></i><i style="--h:8px;--speed:0.8400000000000001s;--delay:-0.51s"></i><i style="--h:21px;--speed:0.97s;--delay:-0.68s"></i><i style="--h:15px;--speed:1.1s;--delay:-0.8500000000000001s"></i><i style="--h:9px;--speed:1.23s;--delay:-1.02s"></i><i style="--h:22px;--speed:0.45s;--delay:-1.1900000000000002s"></i><i style="--h:16px;--speed:0.5800000000000001s;--delay:-1.36s"></i><i style="--h:10px;--speed:0.71s;--delay:-0s"></i><i style="--h:23px;--speed:0.8400000000000001s;--delay:-0.17s"></i><i style="--h:17px;--speed:0.97s;--delay:-0.34s"></i><i style="--h:11px;--speed:1.1s;--delay:-0.51s"></i><i style="--h:24px;--speed:1.23s;--delay:-0.68s"></i><i style="--h:18px;--speed:0.45s;--delay:-0.8500000000000001s"></i><i style="--h:12px;--speed:0.5800000000000001s;--delay:-1.02s"></i><i style="--h:25px;--speed:0.71s;--delay:-1.1900000000000002s"></i><i style="--h:19px;--speed:0.8400000000000001s;--delay:-1.36s"></i><i style="--h:13px;--speed:0.97s;--delay:-0s"></i><i style="--h:7px;--speed:1.1s;--delay:-0.17s"></i><i style="--h:20px;--speed:1.23s;--delay:-0.34s"></i><i style="--h:14px;--speed:0.45s;--delay:-0.51s"></i><i style="--h:8px;--speed:0.5800000000000001s;--delay:-0.68s"></i><i style="--h:21px;--speed:0.71s;--delay:-0.8500000000000001s"></i><i style="--h:15px;--speed:0.8400000000000001s;--delay:-1.02s"></i><i style="--h:9px;--speed:0.97s;--delay:-1.1900000000000002s"></i><i style="--h:22px;--speed:1.1s;--delay:-1.36s"></i><i style="--h:16px;--speed:1.23s;--delay:-0s"></i><i style="--h:10px;--speed:0.45s;--delay:-0.17s"></i><i style="--h:23px;--speed:0.5800000000000001s;--delay:-0.34s"></i><i style="--h:17px;--speed:0.71s;--delay:-0.51s"></i><i style="--h:11px;--speed:0.8400000000000001s;--delay:-0.68s"></i><i style="--h:24px;--speed:0.97s;--delay:-0.8500000000000001s"></i><i style="--h:18px;--speed:1.1s;--delay:-1.02s"></i><i style="--h:12px;--speed:1.23s;--delay:-1.1900000000000002s"></i><i style="--h:25px;--speed:0.45s;--delay:-1.36s"></i><i style="--h:19px;--speed:0.5800000000000001s;--delay:-0s"></i><i style="--h:13px;--speed:0.71s;--delay:-0.17s"></i><i style="--h:7px;--speed:0.8400000000000001s;--delay:-0.34s"></i><i style="--h:20px;--speed:0.97s;--delay:-0.51s"></i><i style="--h:14px;--speed:1.1s;--delay:-0.68s"></i><i style="--h:8px;--speed:1.23s;--delay:-0.8500000000000001s"></i></div><span class="radar-status" id="radarStatus">SCANNING REPOSITORIES</span></div>
   <div class="bottom"><strong>GTA VI PC RACE</strong><div id="refreshTimer"><div id="refreshLabel"><span>⏱ UPDATED</span><b id="refreshAgo">CHECKING…</b></div><div id="refreshBar"><i id="refreshFill"></i></div></div><span><a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">PORTWATCH VI</a> · <span id="clock">--:--:--</span></span></div>
-  <div id="toast"><div class="avatar" id="toastAvatar">?</div><div><div class="toast-user" id="toastUser">USUARIO</div><div class="toast-msg" id="toastMessage">Notificación</div></div><div class="toast-type">RACE ALERT</div></div>
-  <div id="commandToast"><div class="command-avatar" id="commandAvatar">?</div><div class="command-content"><div class="command-user" id="commandUser">USUARIO · !ESTADO</div><div class="command-message" id="commandMessage">Respuesta actualizada</div></div><div class="command-label">CHAT COMMAND</div></div>
+  <div id="toast"><div class="avatar" id="toastAvatar">?</div><div><div class="toast-user" id="toastUser">VIEWER</div><div class="toast-msg" id="toastMessage">Notification</div></div><div class="toast-type">RACE ALERT</div></div>
+  <div id="commandToast"><div class="command-avatar" id="commandAvatar">?</div><div class="command-content"><div class="command-user" id="commandUser">VIEWER · !STATUS</div><div class="command-message" id="commandMessage">Updated reply</div></div><div class="command-label">CHAT COMMAND</div></div>
   <div id="scene"><div class="goal-particles" id="goalParticles" aria-hidden="true"></div><div><small id="sceneKicker">VERIFIED MILESTONE</small><h2 id="sceneTitle">THE RACE<br>CHANGES</h2><p id="sceneDesc">NEW STAGE</p></div></div>
 </div>
 <script>
@@ -1281,7 +1308,7 @@ function renderStandingsView(){
 function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
  const top=buildList.slice(0,4);
- const runner=(color,leader)=>'<span class="track-runner" style="color:'+color+'">'+(leader?'🛷':'🏃')+'</span>';
+ const runner=(color,leader)=>'<span class="runner-shadow"></span><span class="track-runner" style="color:'+color+'"><svg viewBox="0 0 28 26" aria-hidden="true"><circle cx="17" cy="4" r="3.2" fill="#ffd9b3"/><path d="M14 2 Q17 -1 20 2 L21 4 L13 4 Z" fill="#ff526f"/><line x1="16" y1="7" x2="13" y2="14" stroke="'+color+'" stroke-width="3.4" stroke-linecap="round"/><g class="limb arm-a"><line x1="15" y1="9" x2="20" y2="13" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"/></g><g class="limb arm-b"><line x1="15" y1="9" x2="10" y2="13" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round" opacity=".65"/></g><g class="limb leg-a"><line x1="13" y1="14" x2="18" y2="21" stroke="#e8eefc" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="21" x2="21" y2="21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g><g class="limb leg-b"><line x1="13" y1="14" x2="8" y2="20" stroke="#aebbd2" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="20" x2="11" y2="20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></span>';
  const obstacles='<span class="track-obstacle" style="left:30%">DMCA</span><span class="track-obstacle" style="left:56%">⚖️ TAKEDOWN</span><span class="track-obstacle truck" style="left:81%">🚛</span>';
  if(!top.length){track.innerHTML='<div class="track-head"><span class="track-title">🏁 LIVE PC PORT RACE</span><span class="track-legend">WAITING FOR VERIFIED BUILDS</span></div>';return;}
  const colors=['#ffd36b','#36e6d0','#ff7ab8','#69edb1'];
@@ -1413,7 +1440,18 @@ function render(s){
   .replace(/Sin cambios/gi,'No changes')
   .replace(/\bARCHIVOS\b/g,'FILES')
   .replace(/\barchivo\b/gi,'file')
-  .replace(/\bhace\b/gi,'ago');
+  .replace(/\bhace\b/gi,'ago')
+  .replace(/nuevo seguimiento de/gi,'new star from')
+  .replace(/ha empezado a seguir/gi,'started following')
+  .replace(/ha creado/gi,'created')
+  .replace(/ha actualizado/gi,'updated')
+  .replace(/ha publicado/gi,'published')
+  .replace(/ha cerrado/gi,'closed')
+  .replace(/ha abierto/gi,'opened')
+  .replace(/en el repositorio/gi,'in the repository')
+  .replace(/del repositorio/gi,'of the repository')
+  .replace(/sin descripción/gi,'no description')
+  .replace(/descripción/gi,'description');
  const events=(s.events||[])
   .filter(e=>!/HTTP\s*451|Error consultando/i.test([e.title,e.description,e.detail,e.category].join(' ')))
   .map(e=>({...e,title:cleanActivity(e.title),description:cleanActivity(e.description),detail:cleanActivity(e.detail),category:cleanActivity(e.category)}))
@@ -1548,7 +1586,7 @@ const CHAT_API='https://gta-vi-pc-race-api.nomesenombre17.workers.dev/api/chat';
 function showCommandToast(user,command,message){
  const name=String(user||'VIEWER').slice(0,28);
  $('#commandAvatar').textContent=(name.trim()[0]||'?').toUpperCase();
- $('#commandUser').textContent=name.toUpperCase()+' · '+String(command||'').toUpperCase();
+ $('#commandUser').textContent=name.toUpperCase()+' · '+String(command||'').toUpperCase().replace('!ESTADO','!STATUS').replace('!AYUDA','!HELP').replace('!EQUIPO','!TEAMS').replace('!LIDER','!LEADER').replace('!PROGRESO','!PROGRESS');
  $('#commandMessage').textContent=message;
  const toast=$('#commandToast');
  toast.classList.remove('show');
@@ -1667,8 +1705,8 @@ function launchToastParticles(){
  const toast=$("#toast");if(!toast)return;
  toast.animate([{filter:"brightness(1)",transform:"translate(-50%,0) scale(1)"},{filter:"brightness(1.7)",transform:"translate(-50%,0) scale(1.025)"},{filter:"brightness(1)",transform:"translate(-50%,0) scale(1)"}],{duration:650,easing:"ease-out"});
 }
-function notify(user,message,type='COMANDO'){const name=String(user||'VIEWER').slice(0,28);$('#toastAvatar').textContent=(name.trim()[0]||'?').toUpperCase();$('#toastUser').textContent=name.toUpperCase();$('#toastMessage').textContent=message;$('#toast .toast-type').textContent=type;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),6500)}
-addEventListener('message',e=>{if(e.data?.type==='RACE_NOTIFY')notify(e.data.user,e.data.message,e.data.label);if(e.data?.type==='RACE_COMMAND')handleCommand(e.data.user,e.data.command);if(e.data?.type==='RACE_SCENE'){ $('#sceneKicker').textContent=e.data.kicker||'HITO VERIFICADO';$('#sceneTitle').innerHTML=esc(e.data.title||'LA CARRERA CAMBIA').replace(/\\n/g,'<br>');$('#sceneDesc').textContent=e.data.description||'';$('#scene').classList.add('show');setTimeout(()=>$('#scene').classList.remove('show'),8500)}});
+function notify(user,message,type='COMMAND'){const name=String(user||'VIEWER').slice(0,28);$('#toastAvatar').textContent=(name.trim()[0]||'?').toUpperCase();$('#toastUser').textContent=name.toUpperCase();$('#toastMessage').textContent=message;$('#toast .toast-type').textContent=type;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),6500)}
+addEventListener('message',e=>{if(e.data?.type==='RACE_NOTIFY')notify(e.data.user,e.data.message,e.data.label);if(e.data?.type==='RACE_COMMAND')handleCommand(e.data.user,e.data.command);if(e.data?.type==='RACE_SCENE'){ $('#sceneKicker').textContent=e.data.kicker||'VERIFIED MILESTONE';$('#sceneTitle').innerHTML=esc(e.data.title||'THE RACE CHANGES').replace(/\\n/g,'<br>');$('#sceneDesc').textContent=e.data.description||'';$('#scene').classList.add('show');setTimeout(()=>$('#scene').classList.remove('show'),8500)}});
 
 /* Música ambiental oculta: se activa automáticamente cuando el navegador lo permite.
    Si el navegador bloquea el autoplay, el primer clic en cualquier parte de la página la inicia. */
