@@ -1489,6 +1489,34 @@ h1 span{color:var(--pink)}
 #scene.goal-scene>div:not(.goal-particles){animation:goalContent .8s cubic-bezier(.16,1,.3,1) both,goalShake .5s .75s ease-in-out 2}
 @keyframes goalShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-.4deg)}75%{transform:translateX(7px) rotate(.4deg)}}
 @media(prefers-reduced-motion:reduce){#scene.goal-scene.show:before,#scene.goal-scene.show:after,#scene.goal-scene h2{animation:none!important}}
+
+/* v16: minimalist epic alerts — ONE full-screen overlay + queue, minor bubble bottom-left.
+   Legacy #scene (rays/confetti/trophy) retired so two texts can never stack. */
+#scene{display:none!important}
+#epicAlert{--accent:#a78bfa;position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),linear-gradient(180deg,rgba(4,6,16,.88),rgba(4,6,16,.72) 45%,rgba(4,6,16,.88));backdrop-filter:blur(14px)}
+#epicAlert.show{opacity:1;visibility:visible;animation:none}
+.epic-rays{display:none!important}
+.epic-ring{position:absolute;left:50%;top:46%;width:340px;height:340px;margin:-170px 0 0 -170px;border:1px solid var(--accent);border-radius:50%;opacity:0;pointer-events:none}
+#epicAlert.show .epic-ring{animation:epicRing 2.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes epicRing{0%{transform:scale(.45);opacity:.85}100%{transform:scale(2.6);opacity:0}}
+.epic-kicker{position:relative;font-size:21px;font-weight:900;letter-spacing:7px;color:var(--accent);text-transform:uppercase;line-height:1.4;max-width:1500px}
+.epic-title{position:relative;margin-top:26px;font-size:124px;font-weight:1000;letter-spacing:1px;line-height:1.04;color:#fff;text-shadow:0 0 46px color-mix(in srgb,var(--accent) 55%,transparent);max-width:1640px;overflow-wrap:break-word}
+.epic-line{position:relative;margin-top:34px;width:0;height:2px;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+#epicAlert.show .epic-line{animation:epicLine 1s .25s cubic-bezier(.16,1,.3,1) both}
+@keyframes epicLine{from{width:0}to{width:220px}}
+.epic-msg{position:relative;margin-top:30px;font-size:34px;font-weight:700;line-height:1.4;color:#e8e9f5;max-width:1320px;overflow-wrap:break-word}
+#epicAlert.show .epic-kicker{animation:epicRise .8s cubic-bezier(.16,1,.3,1) both}
+#epicAlert.show .epic-title{animation:epicRise .9s .08s cubic-bezier(.16,1,.3,1) both}
+#epicAlert.show .epic-msg{animation:epicRise .9s .2s cubic-bezier(.16,1,.3,1) both}
+@keyframes epicRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+/* Minor bubble: small glass pill, bottom-left (commandToast lives bottom-right) */
+#stage #toast{display:flex!important;left:48px!important;right:auto!important;bottom:92px!important;transform:translateY(18px);min-width:0!important;width:auto!important;max-width:580px;padding:15px 20px!important;gap:13px;align-items:center;background:rgba(13,16,32,.82)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:999px!important;box-shadow:0 14px 44px rgba(0,0,0,.55)!important;backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility .35s;z-index:55;pointer-events:none}
+#stage #toast.show{opacity:1;visibility:visible;transform:translateY(0);animation:none!important}
+#stage #toast .avatar{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:var(--toast-accent,#7dd3fc);box-shadow:0 0 14px var(--toast-accent,#7dd3fc);font-size:0}
+#stage #toast .toast-user{font-size:12px;font-weight:900;letter-spacing:2px;color:var(--toast-accent,#7dd3fc);text-transform:uppercase;line-height:1.3}
+#stage #toast .toast-msg{font-size:17px!important;font-weight:700;line-height:1.35;color:#f2f3fa;margin-top:2px;overflow-wrap:anywhere}
+#stage #toast .toast-type{display:none}
+@media(prefers-reduced-motion:reduce){#epicAlert.show .epic-ring,#epicAlert.show .epic-kicker,#epicAlert.show .epic-title,#epicAlert.show .epic-msg,#epicAlert.show .epic-line{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1538,7 +1566,7 @@ h1 span{color:var(--pink)}
   </main>
   <div id="activityRadar"><span class="radar-dot"></span><span class="radar-label">⚡ LAST ACTIVITY</span><div class="radar-bars"><i style="--h:7px;--speed:0.45s;--delay:-0s"></i><i style="--h:20px;--speed:0.5800000000000001s;--delay:-0.17s"></i><i style="--h:14px;--speed:0.71s;--delay:-0.34s"></i><i style="--h:8px;--speed:0.8400000000000001s;--delay:-0.51s"></i><i style="--h:21px;--speed:0.97s;--delay:-0.68s"></i><i style="--h:15px;--speed:1.1s;--delay:-0.8500000000000001s"></i><i style="--h:9px;--speed:1.23s;--delay:-1.02s"></i><i style="--h:22px;--speed:0.45s;--delay:-1.1900000000000002s"></i><i style="--h:16px;--speed:0.5800000000000001s;--delay:-1.36s"></i><i style="--h:10px;--speed:0.71s;--delay:-0s"></i><i style="--h:23px;--speed:0.8400000000000001s;--delay:-0.17s"></i><i style="--h:17px;--speed:0.97s;--delay:-0.34s"></i><i style="--h:11px;--speed:1.1s;--delay:-0.51s"></i><i style="--h:24px;--speed:1.23s;--delay:-0.68s"></i><i style="--h:18px;--speed:0.45s;--delay:-0.8500000000000001s"></i><i style="--h:12px;--speed:0.5800000000000001s;--delay:-1.02s"></i><i style="--h:25px;--speed:0.71s;--delay:-1.1900000000000002s"></i><i style="--h:19px;--speed:0.8400000000000001s;--delay:-1.36s"></i><i style="--h:13px;--speed:0.97s;--delay:-0s"></i><i style="--h:7px;--speed:1.1s;--delay:-0.17s"></i><i style="--h:20px;--speed:1.23s;--delay:-0.34s"></i><i style="--h:14px;--speed:0.45s;--delay:-0.51s"></i><i style="--h:8px;--speed:0.5800000000000001s;--delay:-0.68s"></i><i style="--h:21px;--speed:0.71s;--delay:-0.8500000000000001s"></i><i style="--h:15px;--speed:0.8400000000000001s;--delay:-1.02s"></i><i style="--h:9px;--speed:0.97s;--delay:-1.1900000000000002s"></i><i style="--h:22px;--speed:1.1s;--delay:-1.36s"></i><i style="--h:16px;--speed:1.23s;--delay:-0s"></i><i style="--h:10px;--speed:0.45s;--delay:-0.17s"></i><i style="--h:23px;--speed:0.5800000000000001s;--delay:-0.34s"></i><i style="--h:17px;--speed:0.71s;--delay:-0.51s"></i><i style="--h:11px;--speed:0.8400000000000001s;--delay:-0.68s"></i><i style="--h:24px;--speed:0.97s;--delay:-0.8500000000000001s"></i><i style="--h:18px;--speed:1.1s;--delay:-1.02s"></i><i style="--h:12px;--speed:1.23s;--delay:-1.1900000000000002s"></i><i style="--h:25px;--speed:0.45s;--delay:-1.36s"></i><i style="--h:19px;--speed:0.5800000000000001s;--delay:-0s"></i><i style="--h:13px;--speed:0.71s;--delay:-0.17s"></i><i style="--h:7px;--speed:0.8400000000000001s;--delay:-0.34s"></i><i style="--h:20px;--speed:0.97s;--delay:-0.51s"></i><i style="--h:14px;--speed:1.1s;--delay:-0.68s"></i><i style="--h:8px;--speed:1.23s;--delay:-0.8500000000000001s"></i></div><span class="radar-status" id="radarStatus">WATCHING FOR NEW BUILDS & SCORES…</span></div>
   <div class="bottom"><strong>GTA VI PC RACE</strong><div id="refreshTimer"><div id="refreshLabel"><span>⏱ UPDATED</span><b id="refreshAgo">CHECKING…</b></div><div id="refreshBar"><i id="refreshFill"></i></div></div><span><a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">PORTWATCH VI</a> · <span id="clock">--:--:--</span></span></div>
-  <div id="epicAlert"><div class="epic-rays"></div><div class="epic-title" id="epicTitle">🚀 NEW SCORE!</div><div class="epic-msg" id="epicMsg"></div></div><div id="toast"><div class="avatar" id="toastAvatar">?</div><div><div class="toast-user" id="toastUser">VIEWER</div><div class="toast-msg" id="toastMessage">Notification</div></div><div class="toast-type">RACE ALERT</div></div>
+  <div id="epicAlert" aria-live="polite"><div class="epic-ring"></div><div class="epic-kicker" id="epicKicker"></div><div class="epic-title" id="epicTitle"></div><div class="epic-line"></div><div class="epic-msg" id="epicMsg"></div></div><div id="toast"><div class="avatar" id="toastAvatar">?</div><div><div class="toast-user" id="toastUser">VIEWER</div><div class="toast-msg" id="toastMessage">Notification</div></div><div class="toast-type">RACE ALERT</div></div>
   <div id="commandToast"><div class="command-avatar" id="commandAvatar">?</div><div class="command-content"><div class="command-user" id="commandUser">VIEWER · !STATUS</div><div class="command-message" id="commandMessage">Updated reply</div></div><div class="command-label">CHAT COMMAND</div></div>
   <div id="scene"><div class="goal-particles" id="goalParticles" aria-hidden="true"></div><div><small id="sceneKicker">VERIFIED MILESTONE</small><h2 id="sceneTitle">THE RACE<br>CHANGES</h2><p id="sceneDesc">NEW STAGE</p></div></div>
 </div>
@@ -1666,20 +1694,82 @@ function launchGoalParticles() {
   }
 }
 
+/* v16 alert queue: a single full-screen overlay, shown one at a time.
+   Minor bubbles wait while a full-screen alert is up or queued. */
+const fullAlertQueue = [];
+let fullAlertActive = false;
+const minorBubbleQueue = [];
+let minorBubbleActive = false;
+function enqueueFullAlert(item) {
+  fullAlertQueue.push(item);
+  processFullAlertQueue();
+}
+function processFullAlertQueue() {
+  if (fullAlertActive || !fullAlertQueue.length) return;
+  const item = fullAlertQueue.shift();
+  const overlay = document.getElementById("epicAlert");
+  if (!overlay) return;
+  fullAlertActive = true;
+  overlay.style.setProperty("--accent", item.accent || "#a78bfa");
+  document.getElementById("epicKicker").textContent = item.kicker || "";
+  document.getElementById("epicTitle").textContent = item.title || "";
+  document.getElementById("epicMsg").textContent = item.desc || "";
+  overlay.classList.remove("show");
+  void overlay.offsetWidth;
+  overlay.classList.add("show");
+  if (item.sound) { try { item.sound(); } catch (_) {} }
+  setTimeout(() => {
+    overlay.classList.remove("show");
+    setTimeout(() => {
+      fullAlertActive = false;
+      processFullAlertQueue();
+      processMinorBubbleQueue();
+    }, 480);
+  }, item.duration || 6000);
+}
+function showMinorBubble(title, msg, accent) {
+  if (minorBubbleQueue.length < 6) minorBubbleQueue.push({title, msg, accent});
+  processMinorBubbleQueue();
+}
+function processMinorBubbleQueue() {
+  if (minorBubbleActive || fullAlertActive || fullAlertQueue.length || !minorBubbleQueue.length) return;
+  const item = minorBubbleQueue.shift();
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  minorBubbleActive = true;
+  toast.style.setProperty("--toast-accent", item.accent || "#7dd3fc");
+  document.getElementById("toastAvatar").textContent = "";
+  document.getElementById("toastUser").textContent = item.title || "UPDATE";
+  document.getElementById("toastMessage").textContent = item.msg || "";
+  toast.classList.remove("show");
+  void toast.offsetWidth;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => { minorBubbleActive = false; processMinorBubbleQueue(); }, 380);
+  }, 5000);
+}
+function nextLadderTarget(key, target) {
+  const ladder = GOAL_LADDERS[key] || [];
+  return ladder.find(t => t > Number(target)) || null;
+}
 function showGoalCelebration(name, target) {
-  $("#scene").classList.add("goal-scene");
-  $("#sceneKicker").textContent = "🎉 COMMUNITY GOAL SMASHED 🎉";
-  $("#sceneTitle").textContent = "🏆 " + name + "\nGOAL!";
-  $("#sceneDesc").textContent = `WE HIT ${Number(target).toLocaleString("en-GB")} ${name}! 🎆`;
-  launchGoalParticles();
-  playGoalSound();
-  $("#scene").classList.remove("show");
-  void $("#scene").offsetWidth;
-  $("#scene").classList.add("show");
-  clearTimeout(window.goalSceneTimer);
-  window.goalSceneTimer = setTimeout(() => {
-    $("#scene").classList.remove("show", "goal-scene");
-  }, 9500);
+  const raw = String(name || "").toUpperCase();
+  const key = raw.includes("SUBSCRIB") || raw.includes("SUSCRIP") ? "subscribers"
+    : raw.includes("LIKE") || raw.includes("GUSTA") ? "likes" : "views";
+  const n = Number(target).toLocaleString("en-GB");
+  const next = nextLadderTarget(key, target);
+  const nextFmt = next ? next.toLocaleString("en-GB") : null;
+  const variants = {
+    subscribers: {accent:"#a78bfa", kicker:"The crew keeps growing", title:n + " STRONG",
+      desc: nextFmt ? n + " subscribers — next stop, " + nextFmt + "." : n + " subscribers and counting."},
+    views: {accent:"#22d3ee", kicker:"All eyes on the race", title:n + " VIEWS",
+      desc: nextFmt ? "The race is getting noticed — next stop, " + nextFmt + " views." : "The race is getting noticed."},
+    likes: {accent:"#f472b6", kicker:"The crowd goes wild", title:n + " LIKES",
+      desc: nextFmt ? "Every tap pushes us closer to 100% — next stop, " + nextFmt + "." : "Every tap pushes us closer to 100%."}
+  };
+  const v = variants[key];
+  enqueueFullAlert({accent:v.accent, kicker:v.kicker, title:v.title, desc:v.desc, duration:6500, sound:playGoalSound});
 }
 
 
@@ -1702,15 +1792,14 @@ function detectProjectProgress(projects){
 }
 function showProgressCelebration(project,from,to,stageChanged){
  const name=String(project.name||project.repo||"BUILD");
- $("#scene").classList.remove("goal-scene","activity-scene");
- $("#scene").classList.add("progress-scene");
- $("#sceneKicker").textContent=stageChanged?"NEW TECHNICAL MILESTONE":"BUILD PROGRESS DETECTED";
- $("#sceneTitle").textContent=stageChanged?"NEW STAGE!":"BUILD PROGRESS";
- $("#sceneDesc").textContent=name+" · "+from.toFixed(1)+"% → "+to.toFixed(1)+"%";
- launchGoalParticles();playProgressSound();
- $("#scene").classList.remove("show");void $("#scene").offsetWidth;$("#scene").classList.add("show");
- clearTimeout(window.goalSceneTimer);
- window.goalSceneTimer=setTimeout(()=>$("#scene").classList.remove("show","progress-scene"),stageChanged?6500:4500);
+ enqueueFullAlert({
+  accent:"#38bdf8",
+  kicker:stageChanged?"A new chapter unlocks":"The build keeps climbing",
+  title:stageChanged?"NEW STAGE":"BUILD PROGRESS",
+  desc:name+" · "+from.toFixed(1)+"% → "+to.toFixed(1)+"%",
+  duration:stageChanged?6000:5000,
+  sound:playProgressSound
+ });
 }
 function playProgressSound(){
  try{
@@ -1901,7 +1990,7 @@ function render(s){
  const progressChanges=detectProjectProgress(sourceProjects);
  const ps=[...sourceProjects].sort((a,b)=>(b.verifiedProgress||0)-(a.verifiedProgress||0)||(b.testers||0)-(a.testers||0));
  updateNewsTicker(s,ps);
- if(window.__prevScores){ps.forEach(function(b){var old=window.__prevScores[b.name];var nw=scoreBuild(b);if(old!==undefined&&Math.abs(nw-old)>=0.05){epicAlert('🚀 NEW SCORE!',b.name+'  '+old.toFixed(1)+'% → '+nw.toFixed(1)+'%');}});}
+ if(window.__prevScores){ps.forEach(function(b){var old=window.__prevScores[b.name];var nw=scoreBuild(b);if(old!==undefined&&Math.abs(nw-old)>=0.05){epicAlert('NEW SCORE',b.name+'  '+old.toFixed(1)+'% → '+nw.toFixed(1)+'%');}});}
  window.__prevScores={};ps.forEach(function(b){window.__prevScores[b.name]=scoreBuild(b);});
  buildList=ps;renderBuildPage();
 
@@ -2002,16 +2091,26 @@ function trackGithubActivity(events){
  const fresh=events.filter(e=>e.id&&!seenGithubIds.has(e.id));
  for(const event of fresh){seenGithubIds.add(event.id);}
  if(fresh.length){
-   const latest=fresh[0];
-   const details=[latest.title||"Nueva actividad",latest.detail||"",...(Array.isArray(latest.files)?latest.files:[])].join(" ");
-   const category=String(latest.category||"");
-   const fileLike=/file|archivo|commit|push|release|pull request|merge/i.test(category+" "+String(latest.title||""));
-   const hasFiles=(Array.isArray(latest.files)&&latest.files.length>0)||/\.[a-z0-9]{1,8}(\s|$)/i.test(details);
-   const isFile=fileLike||hasFiles;
-   /* New build file/message: full-screen epic alert, never the old bottom bubble. */
-   $("#radarStatus").textContent=isFile?"NEW CHANGE DETECTED":"NEW ACTIVITY";
-   epicAlert(isFile?"📦 NEW BUILD DROP!":"💬 NEW MESSAGE!",String(latest.repo||"GITHUB")+" · "+String(latest.title||"New activity").slice(0,110),"epic-file");
-   playActivitySound(isFile);
+   let sawFile=false;
+   for(const latest of fresh.slice(0,3)){
+     const details=[latest.title||"Nueva actividad",latest.detail||"",...(Array.isArray(latest.files)?latest.files:[])].join(" ");
+     const category=String(latest.category||"");
+     const fileLike=/file|archivo|commit|push|release|pull request|merge/i.test(category+" "+String(latest.title||""));
+     const hasFiles=(Array.isArray(latest.files)&&latest.files.length>0)||/\.[a-z0-9]{1,8}(\s|$)/i.test(details);
+     const isFile=fileLike||hasFiles;
+     const label=String(latest.repo||"GITHUB")+" · "+String(latest.title||"New activity").slice(0,110);
+     if(isFile){
+       sawFile=true;
+       enqueueFullAlert({accent:"#34d399",kicker:"Fresh from the garage",title:"NEW BUILD DROP",desc:label,duration:6000,sound:()=>playActivitySound(true)});
+     }else{
+       const hay=(category+" "+String(latest.title||"")).toLowerCase();
+       const minorTitle=/star|seguimiento|follow/.test(hay)?"New star"
+         :/fork|bifurcad/.test(hay)?"Repository forked"
+         :/issue|incidencia/.test(hay)?"Issue update":"New message";
+       showMinorBubble(minorTitle,label,"#7dd3fc");
+     }
+   }
+   $("#radarStatus").textContent=sawFile?"NEW CHANGE DETECTED":"NEW ACTIVITY";
  }
  try{localStorage.setItem(githubSeenKey,JSON.stringify([...seenGithubIds].slice(-100)))}catch(_){}
 }
@@ -2347,6 +2446,10 @@ setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB'),1
 newsRotation=setInterval(rotateNewsItem,9000);
 buildRotation=setInterval(()=>{if(buildList.length){if(buildViewMode==='cards'&&buildList.length>6){buildPage=(buildPage+1)%Math.ceil(buildList.length/6);buildViewMode='standings'}else{buildViewMode=buildViewMode==='cards'?'standings':'cards'}renderBuildPage()}},15000);
 poll();setInterval(poll,60000);setInterval(updateActivityTimes,30000);pollChat();
-function epicAlert(title,msg,variant){var e=document.getElementById('epicAlert');if(!e)return;document.getElementById('epicTitle').textContent=title;document.getElementById('epicMsg').textContent=msg;e.classList.remove('show','epic-file');if(variant)e.classList.add(variant);void e.offsetWidth;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},6500);}
+function epicAlert(title,msg,variant){
+ const t=String(title||"");
+ if(/BUILD DROP/i.test(t)){enqueueFullAlert({accent:"#34d399",kicker:"Fresh from the garage",title:"NEW BUILD DROP",desc:String(msg||""),duration:6000,sound:()=>playActivitySound(true)});return;}
+ enqueueFullAlert({accent:"#f5c76a",kicker:"The leaderboard just moved",title:"NEW SCORE",desc:String(msg||""),duration:5500,sound:playProgressSound});
+}
 </script>
 </body></html>
