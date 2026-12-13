@@ -1473,6 +1473,8 @@ h1 span{color:var(--pink)}
 #epicAlert.epic-file .epic-rays{background:repeating-conic-gradient(from 0deg,#36e6d01f 0 6deg,transparent 6deg 14deg)}
 #epicAlert.epic-file .epic-title{color:#5ff2e0;text-shadow:0 0 44px #36e6d0,0 6px 0 #0b6b62}
 #epicAlert.epic-file .epic-msg{max-width:1500px;text-align:center;line-height:1.25;text-shadow:0 0 26px #765cff}
+/* v15.3: LAST ACTIVITY radar bar removed at Juan's request */
+#activityRadar{display:none!important}
 </style>
 </head>
 <body>
@@ -1486,13 +1488,12 @@ h1 span{color:var(--pink)}
     <div>
       <div class="kicker">THE RACE TO LEONIDA</div>
       <h1>WHO GETS <span>GTA VI RUNNING ON PC</span> FIRST?</h1>
-      <div class="subtitle">Community-tested builds · PortWatch Lab · Verified evidence</div>
     </div>
     <div class="hero-right"><b id="raceState">THE RACE IS LIVE</b><span id="updated">Waiting for project data</span></div>
   </section>
   <main class="content">
     <section class="race">
-      <div class="section-title"><h2>🏆 PROJECT LEADERBOARD</h2><small>RANKED BY PORTWATCH LAB SCORE</small></div>
+      <div class="section-title"><h2>🏆 PROJECT LEADERBOARD</h2><small>COMMUNITY-TESTED BUILDS · RANKED BY PORTWATCH LAB</small></div>
       <div class="build-page-label" id="buildPageLabel">SYNCING BUILD INTELLIGENCE</div>
       <div id="raceTrack" aria-label="Live project race track"></div>
       <div class="cards" id="projects">
