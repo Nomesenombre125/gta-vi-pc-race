@@ -1518,20 +1518,21 @@ h1 span{color:var(--pink)}
 #stage #toast .toast-type{display:none}
 @media(prefers-reduced-motion:reduce){#epicAlert.show .epic-ring,#epicAlert.show .epic-kicker,#epicAlert.show .epic-title,#epicAlert.show .epic-msg,#epicAlert.show .epic-line{animation:none!important}}
 
-/* v18: ONLY the outer background frame, per Juan (v17 panel borders removed).
-   Gradient ring hugging the stage edge: inset 2px so the subtle wobble
-   displacement (scale 2.5, +/-1.25px) never clips against overflow:hidden,
-   yet the 3px stroke sits right on the top/bottom/left/right edge.
-   Gradient starts soft at the top-left corner and gains strength. */
+/* v19: ONLY the outer background frame (v17 panel borders removed).
+   Like the Muse tab frame in Juan's screenshot: a vertical TRANSPARENCY
+   gradient — violet present and diffuse (soft glow) along the top edge and
+   top corners, fading down the sides to almost transparent at the bottom.
+   inset 2px so the subtle wobble displacement (scale 2.5, +/-1.25px) never
+   clips against overflow:hidden, yet the 3px stroke hugs the stage edge. */
 #frameBorder{position:absolute!important;inset:2px;z-index:45;pointer-events:none;
-  border:3px solid rgba(168,85,247,.85);border-radius:22px;
-  background:linear-gradient(135deg,rgba(167,139,250,.22) 0%,rgba(139,92,246,.5) 20%,rgba(192,132,252,.95) 46%,rgba(124,58,237,.95) 68%,rgba(34,211,238,.8) 88%,rgba(139,92,246,.9) 100%) border-box;
+  border:3px solid transparent;border-radius:22px;
+  background:linear-gradient(180deg,rgba(196,141,255,.95) 0%,rgba(168,85,247,.78) 16%,rgba(147,51,234,.42) 42%,rgba(147,51,234,.16) 72%,rgba(147,51,234,.04) 100%) border-box;
   -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
   mask-composite:exclude;
-  filter:url(#wobbleBorder) drop-shadow(0 0 7px rgba(168,85,247,.5));
+  filter:url(#wobbleBorder) drop-shadow(0 0 10px rgba(168,85,247,.55)) drop-shadow(0 0 24px rgba(147,51,234,.3));
   animation:frameBreath 6s ease-in-out infinite alternate}
-@keyframes frameBreath{from{opacity:.88}to{opacity:1}}
+@keyframes frameBreath{from{opacity:.92}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#frameBorder{animation:none}}
 </style>
 </head>
