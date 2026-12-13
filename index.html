@@ -1467,6 +1467,12 @@ h1 span{color:var(--pink)}
 /* v15.1: metric labels never truncate (MEMORY showed as MEMO… at smaller viewports) */
 #stage .cards .project .big-metric span{font-size:8.5px!important;letter-spacing:0!important}
 #stage .cards .project .big-metric b{font-size:12.5px!important}
+/* v15.2: new build file/message = full-screen epic alert, old bottom bubble retired */
+#toast{display:none!important}
+#epicAlert.epic-file{background:radial-gradient(circle at 50% 45%,#36e6d040,transparent 55%),linear-gradient(180deg,#050914d9,#0d1030a6 40%,#050914d9)}
+#epicAlert.epic-file .epic-rays{background:repeating-conic-gradient(from 0deg,#36e6d01f 0 6deg,transparent 6deg 14deg)}
+#epicAlert.epic-file .epic-title{color:#5ff2e0;text-shadow:0 0 44px #36e6d0,0 6px 0 #0b6b62}
+#epicAlert.epic-file .epic-msg{max-width:1500px;text-align:center;line-height:1.25;text-shadow:0 0 26px #765cff}
 </style>
 </head>
 <body>
@@ -1987,9 +1993,10 @@ function trackGithubActivity(events){
    const fileLike=/file|archivo|commit|push|release|pull request|merge/i.test(category+" "+String(latest.title||""));
    const hasFiles=(Array.isArray(latest.files)&&latest.files.length>0)||/\.[a-z0-9]{1,8}(\s|$)/i.test(details);
    const isFile=fileLike||hasFiles;
-   /* GitHub file/message activity no longer pops a notification bubble (2026-12-13).
-      The epic NEW SCORE alert and chat-command toast are separate and stay. */
+   /* New build file/message: full-screen epic alert, never the old bottom bubble. */
    $("#radarStatus").textContent=isFile?"NEW CHANGE DETECTED":"NEW ACTIVITY";
+   epicAlert(isFile?"📦 NEW BUILD DROP!":"💬 NEW MESSAGE!",String(latest.repo||"GITHUB")+" · "+String(latest.title||"New activity").slice(0,110),"epic-file");
+   playActivitySound(isFile);
  }
  try{localStorage.setItem(githubSeenKey,JSON.stringify([...seenGithubIds].slice(-100)))}catch(_){}
 }
@@ -2212,7 +2219,7 @@ function launchToastParticles(){
  const toast=$("#toast");if(!toast)return;
  toast.animate([{filter:"brightness(1)",transform:"translate(-50%,0) scale(1)"},{filter:"brightness(1.7)",transform:"translate(-50%,0) scale(1.025)"},{filter:"brightness(1)",transform:"translate(-50%,0) scale(1)"}],{duration:650,easing:"ease-out"});
 }
-function notify(user,message,type='COMMAND'){const name=String(user||'VIEWER').slice(0,28);$('#toastAvatar').textContent=(name.trim()[0]||'?').toUpperCase();$('#toastUser').textContent=name.toUpperCase();$('#toastMessage').textContent=message;$('#toast .toast-type').textContent=type;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),6500)}
+function notify(user,message,type='RACE ALERT'){epicAlert('🚀 '+String(type||'RACE ALERT').toUpperCase(),String(user||'VIEWER')+': '+String(message||''),'epic-file')}
 addEventListener('message',e=>{if(e.data?.type==='RACE_NOTIFY')notify(e.data.user,e.data.message,e.data.label);if(e.data?.type==='RACE_COMMAND')handleCommand(e.data.user,e.data.command);if(e.data?.type==='RACE_SCENE'){ $('#sceneKicker').textContent=e.data.kicker||'VERIFIED MILESTONE';$('#sceneTitle').innerHTML=esc(e.data.title||'THE RACE CHANGES').replace(/\\n/g,'<br>');$('#sceneDesc').textContent=e.data.description||'';$('#scene').classList.add('show');setTimeout(()=>$('#scene').classList.remove('show'),8500)}});
 
 /* Música ambiental oculta: se activa automáticamente cuando el navegador lo permite.
@@ -2325,6 +2332,6 @@ setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB'),1
 newsRotation=setInterval(rotateNewsItem,9000);
 buildRotation=setInterval(()=>{if(buildList.length){if(buildViewMode==='cards'&&buildList.length>6){buildPage=(buildPage+1)%Math.ceil(buildList.length/6);buildViewMode='standings'}else{buildViewMode=buildViewMode==='cards'?'standings':'cards'}renderBuildPage()}},15000);
 poll();setInterval(poll,60000);setInterval(updateActivityTimes,30000);pollChat();
-function epicAlert(title,msg){var e=document.getElementById('epicAlert');if(!e)return;document.getElementById('epicTitle').textContent=title;document.getElementById('epicMsg').textContent=msg;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');if(typeof launchToastParticles==='function')launchToastParticles();setTimeout(function(){e.classList.remove('show')},6500);}
+function epicAlert(title,msg,variant){var e=document.getElementById('epicAlert');if(!e)return;document.getElementById('epicTitle').textContent=title;document.getElementById('epicMsg').textContent=msg;e.classList.remove('show','epic-file');if(variant)e.classList.add(variant);void e.offsetWidth;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},6500);}
 </script>
 </body></html>
