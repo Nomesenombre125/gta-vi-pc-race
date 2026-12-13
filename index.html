@@ -1410,6 +1410,60 @@ h1 span{color:var(--pink)}
 
 /* v14 every bar violet-cyan */
 #stage .big-metric em,#stage .goal-bar em,#stage .updated-bar em,#stage .community-goals em{background:linear-gradient(90deg,#6d28d9,#2563eb 55%,#22d3ee)!important}
+
+/* ===== v15 2026-12-13: chasing raised + bottom margin, air above builds, race-intel video screen, no GitHub panel ===== */
+/* Top strip: challengers sit higher, clear margin below them inside the strip */
+#stage #raceTrack{flex-basis:186px!important;height:186px!important;min-height:186px!important;padding:10px 20px 18px!important}
+#stage .challengers{align-self:start!important;gap:5px!important;margin-top:-4px!important}
+#stage .ch-head{line-height:14px!important}
+#stage .challenger{padding:5px 14px!important}
+#stage .challengers:after{content:"❄ · ✦ · ❄ · ✦ · ❄";text-align:center;font-size:10px;line-height:12px;letter-spacing:6px;color:#a5f3fc99;margin-top:0;animation:twinkle 2.4s ease-in-out infinite alternate}
+#stage .leader-ring{width:126px!important;height:126px!important}
+#stage .ring-inner{width:100px!important;height:100px!important}
+/* Builds lowered: clear air between the top strip and the build columns */
+#stage #projects{margin-top:16px!important}
+#stage .cards .project{gap:5px!important;padding:19px 14px 10px!important}
+#stage .cards .project .rank{font-size:32px!important}
+#stage .cards .project .build-title-row h3{font-size:16px!important;min-height:30px!important}
+#stage .cards .project .repo{min-height:14px!important}
+#stage .cards .project .main-progress b{font-size:25px!important}
+#stage .cards .project .gpu-focus strong span{display:inline!important}
+#stage .cards .project .priority-stats strong{font-size:12.5px!important;letter-spacing:0!important;line-height:16px!important;white-space:normal!important}
+#stage .cards .project .priority-stats .fps-focus strong{font-size:22px!important;line-height:23px!important}
+#stage .cards .project .big-metric{min-height:32px!important}
+#stage .cards .project .big-metric span{font-size:8.5px!important;letter-spacing:.2px!important}
+/* Video rotation screen: key-info tiles with generous margins */
+#stage .standings-board{display:flex!important;flex-direction:column!important;padding:20px 22px 18px!important}
+#stage .intel-heading{margin-bottom:14px!important}
+#stage .intel-grid{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:13px;min-height:0}
+#stage .intel-tile{position:relative;border:1px solid #22d3ee3d;border-top:4px solid #22d3ee;border-radius:15px;background:linear-gradient(160deg,#ffffff10,#ffffff05);padding:11px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow:hidden;min-height:0}
+#stage .intel-tile:before{content:"❄";position:absolute;top:6px;right:12px;font-size:13px;color:#dff6ff88;pointer-events:none}
+#stage .intel-tile span{font-size:12px;font-weight:1000;letter-spacing:1.6px;color:#a5f3fc}
+#stage .intel-tile strong{font-size:24px;line-height:1.15;font-weight:1000;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage .intel-tile small{font-size:12px;line-height:1.3;font-weight:850;letter-spacing:.4px;color:#c3d5ff}
+#stage .intel-tile.tile-gold{border-top-color:#ffd36b}
+#stage .intel-tile.tile-gold span{color:#ffe08a}
+#stage .intel-tile.tile-violet{border-top-color:#8b5cf6}
+#stage .intel-tile.tile-violet span{color:#c4b5fd}
+#stage .intel-foot{position:static!important;margin-top:14px!important;text-align:center}
+#stage .gameplay-board{padding:20px 22px 18px!important}
+/* Right column without the GitHub panel: briefing breathes, festive card fills the space */
+#stage .right{display:flex!important;flex-direction:column!important;gap:14px!important}
+#stage .goals{flex:0 0 auto!important;padding:18px 20px!important}
+#stage .goal{padding:8px 10px 10px!important;margin-top:8px!important}
+#stage #newsPanel{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:20px 22px!important}
+#stage #newsHeadline{font-size:19px!important;line-height:1.3!important}
+#stage #newsBody{font-size:14px!important;line-height:1.5!important;max-height:none!important}
+#stage #newsSource{font-size:11px!important;margin-top:10px!important}
+#stage .xmas-card{flex:0 0 auto;display:flex;align-items:center;gap:16px;border:1px solid #22d3ee44;border-radius:14px;background:linear-gradient(120deg,#0d2b1fd9,#141b38d9 60%,#1d1030d9);padding:16px 20px;box-shadow:0 12px 30px #0006,inset 0 1px #ffffff12;overflow:hidden;position:relative}
+#stage .xmas-tree{font-size:46px;animation:twinkle 2.2s ease-in-out infinite alternate}
+#stage .xmas-santa{font-size:42px;margin-left:auto;animation:santaBob 2.6s ease-in-out infinite}
+#stage .xmas-text{display:flex;flex-direction:column;gap:3px}
+#stage .xmas-text b{font-size:19px;letter-spacing:2px;color:#ffe08a;text-shadow:0 0 14px #ffd36b66}
+#stage .xmas-text span{font-size:13.5px;font-weight:850;color:#d9ffe9}
+#stage .xmas-text small{font-size:11px;letter-spacing:4px;color:#a5f3fc99}
+#stage .command-hint{flex:0 0 auto!important}
+@media(prefers-reduced-motion:reduce){#stage .challengers:after,#stage .xmas-tree,#stage .xmas-santa{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1445,11 +1499,12 @@ h1 span{color:var(--pink)}
         <div class="news-top"><span class="news-label">▸ LIVE INTELLIGENCE BRIEFING</span><span class="news-counter" id="newsCounter">UPDATING</span></div>
         <div id="newsHeadline">Waiting for the latest project intelligence</div>
         <div id="newsBody">The briefing rotates through verified milestones, repository activity, hardware support and reported performance.</div>
-        <div id="newsSource">DATA: PORTWATCH LAB + GITHUB</div>
+        <div id="newsSource">DATA: PORTWATCH LAB</div>
       </section>
-      <section class="milestones">
-        <h3>⚡ LATEST GITHUB ACTIVITY</h3>
-        <div id="events"><div class="empty">Waiting for verified evidence.</div></div>
+      <section class="xmas-card" aria-hidden="true">
+        <div class="xmas-tree">🎄</div>
+        <div class="xmas-text"><b>MERRY CHRISTMAS</b><span>The race to Leonida continues 🎁</span><small>❄ · ✦ · ❄ · ✦ · ❄</small></div>
+        <div class="xmas-santa">🎅</div>
       </section>
       <section class="command-hint">
         <b>LIVE CHAT COMMANDS</b>
@@ -1682,7 +1737,7 @@ function projectCard(p,i){
  const groundworkMetrics=[['LOADER',pctValue(g.loader)],['SHADERS',pctValue(g.shaders)],['GRAPHICS LAYER',pctValue(g.graphics)],['PROVEN ELSEWHERE',pctValue(g.proven)]];
  const qualityMetrics=[['STORY',pctValue(t.story)],['RENDERING',pctValue(t.render)],['PERFORMANCE',fpsKnown?Math.min(100,fps/30*100):null],['STABILITY',typeof t.stability==='number'?pctValue(t.stability):null]];
  const labTracks=p.labTracks||null;
- const labMetrics=labTracks?[['FRAME RATE',pctValue(labTracks.perf)],['FIDELITY',pctValue(labTracks.render)],['MEMORY FIT',pctValue(labTracks.memory)],['WORKS FOR TESTERS',pctValue(p.worksShare)]]:[];
+ const labMetrics=labTracks?[['FPS',pctValue(labTracks.perf)],['FIDELITY',pctValue(labTracks.render)],['MEMORY',pctValue(labTracks.memory)],['WORKS',pctValue(p.worksShare)]]:[];
  const metrics=(labMetrics.length?labMetrics:(playable?[...qualityMetrics,...groundworkMetrics]:groundworkMetrics)).filter(x=>x[1]!==null&&x[1]>0).slice(0,4);
  const status=p.nuked?'REPOSITORY REMOVED':p.labScore!==undefined?'PORTWATCH LAB ✓ TESTED':p.verification==='portwatch'?'PORTWATCH VERIFIED':p.verification==='self-reported'?'SELF-REPORTED':'UNDER REVIEW';
  const scoreText=score>0?score.toFixed(1)+'%':'NOT SCORED';
@@ -1709,19 +1764,33 @@ function videoEmbedFor(p){
 }
 function renderStandingsView(){
  const top=buildList.slice(0,4);
- const leader=top[0];
+ const leader=top[0],second=top[1];
  // Curated real gameplay only: never embed another race/tracker stream in Juan's own live.
  const curatedGameplay={url:'https://www.youtube.com/watch?v=evi8JCodQrs',projectName:'vodka v0.5.5'};
  const video=videoEmbedFor({gameplayUrl:curatedGameplay.url});
  const footageProject=curatedGameplay.projectName;
  const videoId=(video.match(/embed\/([A-Za-z0-9_-]{11})/)||[])[1]||'';
- const rows=top.map((p,i)=>{const fps=Number(p.gta?.fps??p.fps);const meta=[Number.isFinite(fps)&&fps>0?fps.toFixed(1)+' FPS':null,p.testers?Number(p.testers).toLocaleString('en-GB')+' testers':null,p.rt?'RT '+(p.rt==='on'?'ON':'OFF'):null].filter(Boolean).join(' · ');return '<div class="standing-row standing-'+(i+1)+'"><span class="standing-rank">'+(i+1)+'</span><strong>'+esc(p.name||p.id||p.repo||'Unnamed build')+(meta?'<small class="standing-meta">'+esc(meta)+'</small>':'')+'</strong><b>'+scoreBuild(p).toFixed(1)+'%</b><i><em style="width:'+scoreBuild(p)+'%"></em></i></div>'}).join('');
+ const leaderScore=leader?scoreBuild(leader):0;
+ const gapTo100=leader?Math.max(0,100-leaderScore):0;
+ const fpsOf=b=>Number(b?.gta?.fps??b?.fps);
+ const fastest=[...buildList].filter(b=>Number.isFinite(fpsOf(b))&&fpsOf(b)>0).sort((a,b)=>fpsOf(b)-fpsOf(a))[0];
+ const totals=latestPublicState?.portwatchTotals||null;
+ const totalTesters=totals?.testers?Number(totals.testers):buildList.reduce((a,b)=>a+(Number(b.testers)||0),0);
+ const totalReports=totals?.reports?Number(totals.reports):buildList.reduce((a,b)=>a+(Number(b.reports)||0),0);
+ const tile=(icon,label,value,sub,cls)=>'<div class="intel-tile '+(cls||'')+'"><span>'+icon+' '+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';
+ const tiles=
+  tile('🏆','RACE LEADER',leader?esc(leader.name||leader.id||'BUILD')+' · '+leaderScore.toFixed(1)+'%':'--',leader?'ONLY '+gapTo100.toFixed(1)+'% LEFT TO REACH 100%':'WAITING FOR DATA','tile-gold')+
+  tile('🔥','CLOSEST CHALLENGER',second?esc(second.name||second.id||'BUILD')+' · '+scoreBuild(second).toFixed(1)+'%':'--',second?(leaderScore-scoreBuild(second)).toFixed(1)+' POINTS BEHIND THE LEADER':'NO CHALLENGER YET','tile-cyan')+
+  tile('⚡','FASTEST REPORTED',fastest?esc(fastest.name||fastest.id||'BUILD')+' · '+(fpsOf(fastest)%1?fpsOf(fastest).toFixed(1):fpsOf(fastest).toFixed(0))+' FPS':'--','TARGET: 30 FPS · CONSOLE LEVEL','tile-violet')+
+  tile('🧪','COMMUNITY TESTING',totalTesters.toLocaleString('en-GB')+' TESTERS',totalReports.toLocaleString('en-GB')+' REPORTS IN PORTWATCH LAB','tile-cyan')+
+  tile('🎯','WHAT 100% MEANS','30 FPS · CONSOLE','CONSOLE LOOKS ON A MID-RANGE PC · 1440p→4K · NO FRAME GEN','tile-violet')+
+  tile('📏','HOW SCORES COUNT','LADDER = 30%','PLAYABLE LADDER · FPS + FIDELITY + MEMORY = 70% · MIN. 25 TESTERS','tile-gold');
  const scene=$('#standingsScene');
  if(!scene)return;
  scene.style.display='grid';
  $('#cardsScene').style.display='none';
  $('#projects').classList.add('standings-mode');
- $('#standingsBoard').innerHTML='<div class="standings-heading"><span>🏆 THE TOP 4 · CLOSEST TO 100%</span><strong>LEADERBOARD</strong><small>PORTWATCH LAB · COMMUNITY TESTED</small></div>'+rows+'<div class="standings-foot">#1 NEEDS '+(leader?Math.max(0,100-scoreBuild(leader)).toFixed(1):'--')+'% LEFT FOR THE LEADER TO HIT 100% · WHO GETS THERE FIRST? 👀</div>';
+ $('#standingsBoard').innerHTML='<div class="standings-heading intel-heading"><span>🎄 RACE INTEL</span><strong>WHAT MATTERS NOW</strong><small>PORTWATCH LAB · LIVE</small></div><div class="intel-grid">'+tiles+'</div><div class="standings-foot intel-foot">❄ SCORES CHECKED EVERY 60 SECONDS · COMMUNITY-TESTED, NOT SELF-REPORTED ❄</div>';
  $('#gameplayTitle').textContent='🎮 REAL GAMEPLAY · VODKA v0.5.5';
  $('#gameplayProject').textContent=leader&&String(leader.name||'').toLowerCase()==='vodka'?'CURRENT #1 BUILD GAMEPLAY':'REFERENCE GAMEPLAY · VODKA BUILD';
  $('#gameplayCaption').textContent='PUBLIC YOUTUBE GAMEPLAY · VODKA v0.5.5 ON RTX 5080 · CREATOR-REPORTED BUILD';
@@ -1734,7 +1803,7 @@ function renderStandingsView(){
  }else if(!frame){
   screen.innerHTML='<div class="gameplay-placeholder"><span>COMMUNITY GAMEPLAY</span><strong>NO MATCHING VIDEO FOUND</strong><p>Searching public YouTube footage related to tracked projects with available repositories. The panel will update when a suitable public video is found.</p><small>COMMUNITY FOOTAGE IS NOT AUTOMATICALLY VERIFIED AS A WORKING BUILD</small></div>';
  }
- $('#buildPageLabel').textContent='LIVE STANDINGS + REAL GAMEPLAY FOOTAGE · AUTO ROTATION';
+ $('#buildPageLabel').textContent='RACE INTEL + REAL GAMEPLAY FOOTAGE · AUTO ROTATION';
 }
 function renderRaceTrack(){
  const track=$('#raceTrack');if(!track)return;
@@ -1783,8 +1852,6 @@ let newsItems=[],newsIndex=0,newsRotation=null;
 function updateNewsTicker(state,projects){
  const items=[],add=(kind,title,body,source)=>items.push({kind,title,body,source}),events=Array.isArray(state.events)?state.events:[];
  (state.portwatchNews||[]).slice(0,12).forEach(n=>add(String(n.category||'PORTWATCH NEWS').toUpperCase(),n.title||'Project update',n.dek||((n.body||[])[0])||'New PortWatch report.', 'PORTWATCH · '+(n.date||'LATEST REPORT')));
- const latest=events[0];
- if(latest)add('GITHUB ACTIVITY',(latest.repo||'GitHub')+' · '+(latest.title||'Repository update'),latest.description||latest.detail||'A new public repository event has been detected.',latest.createdAt?'GITHUB · '+ago(latest.createdAt):'GITHUB');
  const leader=projects[0];
  if(leader){
   if(leader.summary)add('PROJECT INTELLIGENCE',(leader.name||leader.repo)+' · BUILD OVERVIEW',leader.summary,'PORTWATCH · '+(leader.assessedAt||leader.updatedAt||'LATEST ASSESSMENT'));
@@ -1820,7 +1887,7 @@ function render(s){
   if(card){card.classList.remove("progress-flash");void card.offsetWidth;card.classList.add("progress-flash")}
   $("#radarStatus").textContent="BUILD PROGRESS DETECTED · "+String(biggest.project.name||"PROJECT").toUpperCase().slice(0,30);
   showProgressCelebration(biggest.project,biggest.from,biggest.to,biggest.stageChanged);
- }else{$("#radarStatus").textContent=(s.events||[]).length?"MONITORING GITHUB CHANGES":"WATCHING FOR NEW BUILDS & SCORES…"}
+ }else{$("#radarStatus").textContent="WATCHING FOR NEW BUILDS & SCORES…"}
 
 
  const incomingGoals = s.goals || [];
@@ -1898,12 +1965,6 @@ function render(s){
   .replace(/del repositorio/gi,'of the repository')
   .replace(/sin descripción/gi,'no description')
   .replace(/descripción/gi,'description');
- const events=(s.events||[])
-  .filter(e=>!/HTTP\s*451|Error consultando/i.test([e.title,e.description,e.detail,e.category].join(' ')))
-  .map(e=>({...e,title:cleanActivity(e.title),description:cleanActivity(e.description),detail:cleanActivity(e.detail),category:cleanActivity(e.category)}))
-  .slice(0,7);
- $('#events').innerHTML=events.length?events.map((e,i)=>`<article class="activity-item" style="animation-delay:${i*70}ms"><div class="activity-head"><b><a href="${esc(e.url||'#')}" target="_blank" rel="noopener">${esc(e.title||'GitHub activity')}</a></b><span class="activity-kind">${esc((e.category||'activity').toUpperCase())}</span></div><div class="activity-repo">${esc(e.repo||'Repository')} · ${esc(e.actor||'GitHub')}</div><p>${esc(e.description||'Public repository activity detected.')}</p>${e.detail?'<div class="activity-files">'+esc(e.detail)+'</div>':''}${Array.isArray(e.files)&&e.files.length?'<div class="activity-files">FILES: '+e.files.map(esc).join(' · ')+'</div>':''}<time data-date="${esc(e.createdAt)}">${ago(e.createdAt)}</time></article>`).join(''):'<div class="empty">Waiting for public repository activity…</div>';
- trackGithubActivity(events);
  const labWhen=s.portwatchUpdated?new Date(s.portwatchUpdated):null;
  $('#updated').textContent=labWhen&&!Number.isNaN(labWhen)?'PORTWATCH LAB UPDATED '+labWhen.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+(s.portwatchTotals?.testers?' · '+Number(s.portwatchTotals.testers).toLocaleString('en-GB')+' TESTERS':''):s.lastUpdated?'UPDATED '+new Date(s.lastUpdated).toLocaleTimeString('en-GB'):'Waiting for data';
  $('#raceState').textContent=ps.length?`${ps.length} LAB BUILDS RANKED`:'THE RACE IS LIVE';
