@@ -1518,51 +1518,27 @@ h1 span{color:var(--pink)}
 #stage #toast .toast-type{display:none}
 @media(prefers-reduced-motion:reduce){#epicAlert.show .epic-ring,#epicAlert.show .epic-kicker,#epicAlert.show .epic-title,#epicAlert.show .epic-msg,#epicAlert.show .epic-line{animation:none!important}}
 
-/* v17: purple wobbly borders — Juan asked for the bright violet, slightly
-   distorted frame he sees around his tab while Quillo works, on EVERYTHING.
-   Technique: a border-only pseudo-element per panel displaced by one shared
-   SVG feTurbulence/feDisplacementMap filter (#wobbleBorder), plus a violet
-   outline + glow on the panel itself. Where both pseudos were busy, the
-   least important decoration was repurposed (card shine sweep, goals glow
-   blob, news gradient tick, stage ambient glow); lights/star/corner marks
-   are untouched. Static displacement (no per-frame filter animation) so OBS
-   only rasterises each frame once; only the outer frame glow breathes. */
-#stage #raceTrack,#stage .cards .project,#stage .goals,#stage #newsPanel,
-#stage .xmas-card,#stage .command-hint,#stage .standings-board,
-#stage .gameplay-board,#stage #toast,#stage #commandToast{
-  outline:1px solid rgba(192,132,252,.55)!important;outline-offset:1px;
-  box-shadow:0 0 0 1px rgba(168,85,247,.35),0 0 22px rgba(168,85,247,.28),0 14px 36px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.14)!important}
-#stage #raceTrack,#stage .cards .project,#stage .goals,#stage #newsPanel,
-#stage .xmas-card,#stage .command-hint,#stage .standings-board,
-#stage .gameplay-board{position:relative}
-/* Shared wobbly frame */
-#stage:after,#stage #raceTrack:after,#stage .cards .project:not(.leader):after,
-#stage .goals:after,#stage #newsPanel:after,#stage .xmas-card:before,
-#stage .command-hint:after,#stage .standings-board:before,
-#stage .gameplay-board:before,#stage #toast:before,#stage #commandToast:before{
-  content:""!important;position:absolute!important;inset:2px!important;
-  width:auto!important;height:auto!important;right:2px!important;bottom:2px!important;
-  border:2px solid rgba(196,141,255,.9)!important;border-radius:inherit;
-  background:none!important;pointer-events:none!important;z-index:4!important;
-  filter:url(#wobbleBorder) drop-shadow(0 0 6px rgba(168,85,247,.75))!important;
-  animation:none!important;transform:none!important;opacity:1!important}
-/* Outer stage frame: the big one, like the tab frame Juan sees */
-#stage:after{inset:12px!important;right:12px!important;bottom:12px!important;
-  border-width:3px!important;border-radius:26px!important;z-index:40!important;
-  animation:wobbleGlow 5s ease-in-out infinite alternate!important}
-@keyframes wobbleGlow{from{opacity:.82}to{opacity:1}}
-/* Leader card keeps its star (:after); give it a stronger violet outline */
-#stage .cards .project.leader{outline:2px solid rgba(216,180,254,.95)!important;
-  box-shadow:0 0 0 1px rgba(168,85,247,.6),0 0 34px rgba(168,85,247,.5),0 14px 36px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.16)!important}
-/* Bubble is a pill: frame follows the pill radius */
-#stage #toast:before{border-radius:999px!important}
-@media(prefers-reduced-motion:reduce){#stage:after{animation:none!important}}
+/* v18: ONLY the outer background frame, per Juan (v17 panel borders removed).
+   Gradient ring hugging the stage edge: inset 2px so the subtle wobble
+   displacement (scale 2.5, +/-1.25px) never clips against overflow:hidden,
+   yet the 3px stroke sits right on the top/bottom/left/right edge.
+   Gradient starts soft at the top-left corner and gains strength. */
+#frameBorder{position:absolute!important;inset:2px;z-index:45;pointer-events:none;
+  border:3px solid rgba(168,85,247,.85);border-radius:22px;
+  background:linear-gradient(135deg,rgba(167,139,250,.22) 0%,rgba(139,92,246,.5) 20%,rgba(192,132,252,.95) 46%,rgba(124,58,237,.95) 68%,rgba(34,211,238,.8) 88%,rgba(139,92,246,.9) 100%) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  filter:url(#wobbleBorder) drop-shadow(0 0 7px rgba(168,85,247,.5));
+  animation:frameBreath 6s ease-in-out infinite alternate}
+@keyframes frameBreath{from{opacity:.88}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#frameBorder{animation:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wobbleBorder" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs></svg>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wobbleBorder" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs></svg>
 <div id="stage">
+  <div id="frameBorder" aria-hidden="true"></div>
   <div id="holidayLights" aria-hidden="true"></div><div id="snowLayer" aria-hidden="true"></div>
   <header class="top">
     <div class="brand">🏁 GTA VI <span>PC RACE</span></div>
