@@ -1987,12 +1987,9 @@ function trackGithubActivity(events){
    const fileLike=/file|archivo|commit|push|release|pull request|merge/i.test(category+" "+String(latest.title||""));
    const hasFiles=(Array.isArray(latest.files)&&latest.files.length>0)||/\.[a-z0-9]{1,8}(\s|$)/i.test(details);
    const isFile=fileLike||hasFiles;
-   notify(latest.repo||"GITHUB",latest.title||"Nueva actividad",isFile?"NUEVO ARCHIVO / BUILD":"NUEVO MENSAJE");
-   const toast=$("#toast");
-   toast.classList.remove("activity-file","activity-message");
-   toast.classList.add(isFile?"activity-file":"activity-message");
-   $("#radarStatus").textContent=isFile?"NEW CHANGE DETECTED":"NEW GITHUB ACTIVITY";
-   playActivitySound(isFile);launchToastParticles();
+   /* GitHub file/message activity no longer pops a notification bubble (2026-12-13).
+      The epic NEW SCORE alert and chat-command toast are separate and stay. */
+   $("#radarStatus").textContent=isFile?"NEW CHANGE DETECTED":"NEW ACTIVITY";
  }
  try{localStorage.setItem(githubSeenKey,JSON.stringify([...seenGithubIds].slice(-100)))}catch(_){}
 }
